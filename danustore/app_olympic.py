@@ -1890,7 +1890,7 @@ with tab_plan:
                     es_107 = sel_a["product_id"] == 107                       # el ejemplo del guion va primero cuando está en el filtro
                     sel_a = pd.concat([sel_a[es_107], sel_a[~es_107]]).head(40 if mas_a else 15)
                     pts_a = pd.DataFrame({"nombre": sel_a["Producto"] + " · " + sel_a["Región"],
-                                          "producto": np.where(sel_a["product_id"] == 107, "★ " + sel_a["Producto"], sel_a["Producto"]), "region": sel_a["Región"],
+                                          "producto": sel_a["Producto"], "region": sel_a["Región"],
                                           "dem": sel_a["units_expected"], "c0": sel_a["meses_inv"], "c1": sel_a["meses_fut"], "c2": sel_a["meses_con"],
                                           "valor": sel_a["valor_inv"], "nivel0": sel_a["nivel_obs"].astype(int), "nivel1": sel_a["nivel_sin"], "nivel2": sel_a["nivel_con"]})
                     pts_a = agregar_detalle(pts_a, mes_fut, False)
