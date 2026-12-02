@@ -2272,16 +2272,7 @@ with tab_diag:
             s_ant, s_act = s_dims.loc[0:11].tolist(), s_dims.loc[12:23].tolist()
             n_peor = int(sum(b_ > a_ + .05 for a_, b_ in zip(s_ant, s_act)))
             st.html(tarjeta("% del inventario en riesgo por mes", "Rojo = 2025 · gris = 2024",
-                            f'<div style="display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;">'
-                            f'<div style="display:flex;flex-direction:column;gap:10px;">'
-                            f'<span class="hx-num" style="font-size:56px;line-height:1;color:{COL_NIVEL[3] if n_peor >= 6 else NAVY};">{n_peor} de 12</span>'
-                            f'<span class="hx-sub" style="font-size:14px;">meses de 2025 con más inventario en riesgo que el mismo mes de 2024</span>'
-                            f'<div style="display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid #EEF1F4;">'
-                            f'<span style="font-size:12px;color:{GRIS};">Promedio del año</span>'
-                            f'<span style="font-size:24px;font-weight:800;color:#8A96A3;">{np.mean(s_ant):.1f}% <span style="font-size:16px;">→</span> '
-                            f'<span style="color:{COL_NIVEL[3]};">{np.mean(s_act):.1f}%</span></span>'
-                            f'<span style="font-size:12px;color:{COL_NIVEL[3]};font-weight:700;">+{np.mean(s_act) - np.mean(s_ant):.1f} pts vs 2024</span></div></div>'
-                            f'<div style="max-height:400px;">{tendencia_svg(s_ant, s_act, 2024, 2025)}</div></div>'))
+                            tendencia_svg(s_ant, s_act, 2024, 2025)))
             with st.expander("Ver evolución mensual de ventas y del inventario en riesgo"):
                 st.plotly_chart(grafica_tendencia(por_mes, alto=320), width="stretch", key="diag_tend", config={"displayModeBar": False})
 
