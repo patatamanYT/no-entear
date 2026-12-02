@@ -1877,11 +1877,26 @@ with tab_plan:
             izq, der = st.columns([2.05, 1])
             with izq.container(border=True, key="reloj_box"):
                 a_, b_, c_ = st.columns([3, 1.3, .6], vertical_alignment="bottom")
-                vista_a = a_.segmented_control("Ver por", ["Región", "Subcategoría", "Producto–región"],
+                vista_a = a_.segmented_control("Ver por", ["Región", "Subcategoría", "Producto–región", "P107"],
                                                default=dim_mapa, key="reloj_vista") or dim_mapa
                 base_a = base_escenario(plan, None)
                 base_a["nivel_sin"] = base_a["nivel_pred"].astype(int)
-                if vista_a == "Producto–región":
+                if vista_a == "P107":
+                    sel_a = base_a[base_a["product_id"] == 107].sort_values("meses_fut", ascending=False)
+                    if sel_a.empty:
+                        st.info(f"{nombre_p107()} no está en los filtros actuales.")
+                    else:
+                        pts_a = pd.DataFrame({"nombre": sel_a["Producto"] + " · " + sel_a["Región"],
+                                              "producto": sel_a["Región"].map(lambda r: CORTO.get(r, r)),
+                                              "region": [f"{NIVELES[int(k)]} · {a}" for k, a in zip(sel_a["nivel_pred"], sel_a["Acción"])],
+                                              "dem": sel_a["units_expected"], "c0": sel_a["meses_inv"], "c1": sel_a["meses_fut"], "c2": sel_a["meses_con"],
+                                              "valor": sel_a["valor_inv"], "nivel0": sel_a["nivel_obs"].astype(int), "nivel1": sel_a["nivel_sin"], "nivel2": sel_a["nivel_con"]})
+                        pts_a = agregar_detalle(pts_a, mes_fut, False)
+                        st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;font-size:15px;color:{TINTA};margin:2px 0 4px;">'
+                                f'<b style="color:{NAVY};">{esc(nombre_p107())}</b> · el mismo producto en cada región: nivel pronosticado y acción recomendada</div>')
+                        st.html(leyenda_movimiento(mes_hoy, mes_fut, False))
+                        st.plotly_chart(ranking_movimiento(pts_a, mes_hoy, mes_fut, False), width="stretch", key="reloj_p107", config={"displayModeBar": False})
+                elif vista_a == "Producto–región":
                     orden_a = b_.selectbox("Ordenar por", ["Valor del inventario", "Mayor deterioro", "Mayor mejora"], key="reloj_orden")
                     mas_a = c_.toggle("Ver 40", key="reloj_mas")
                     d_a = base_a["meses_fut"] - base_a["meses_inv"]
