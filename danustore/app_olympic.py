@@ -1911,22 +1911,37 @@ with tab_plan:
         # ══════════════════════════════════════════════════════════════════════════════
         # B · Olympic: anticipar, recomendar, simular
         # ══════════════════════════════════════════════════════════════════════════════
-        encabezado_seccion("B", "star", "Acción recomendada por producto y región",
-                           f"Modelo Olympic · pronóstico a {mes_fut}", "plan-olympic")
-        capac = [("Pronóstico", f"Nivel de sobrestock por producto y región a 3 meses.", "clock"),
-                 ("Recomendación", "Reducir compras, transferir, reabastecer o mantener, según pronóstico y demanda.", "check"),
-                 ("Simulación", "Efecto de cada acción sobre el inventario sano.", "sliders")]
-        st.html(grid([f'<div style="padding:16px 18px;border-radius:12px;background:#FFFFFF;border:1px solid #E3E7ED;border-left:5px solid {NAVY};display:flex;gap:14px;'
-                      f'align-items:flex-start;font-family:Segoe UI,Inter,sans-serif;"><span style="width:38px;height:38px;border-radius:10px;background:#EEF3F9;'
-                      f'display:flex;align-items:center;justify-content:center;flex:none;">{icono(ic)}</span><span style="display:flex;flex-direction:column;gap:4px;">'
-                      f'<b style="font-size:17px;color:{NAVY};">{t}</b><span style="font-size:13px;color:{GRIS};line-height:1.45;">{d}</span></span></div>'
-                      for t, d, ic in capac], 3))
+        encabezado_seccion("B", "star", "Olympic · una acción para cada producto en cada región",
+                           f"Pronostica → recomienda → simula · {mes_hoy} → {mes_fut}", "plan-olympic")
         req = plan[plan["accion"] <= 2]
-        st.html(f'<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 2px 8px;font-family:Segoe UI,Inter,sans-serif;">'
-                f'<span style="font-size:40px;font-weight:800;color:{NAVY};line-height:1;">{len(req):,}</span>'
-                f'<span style="font-size:17px;color:{TINTA};">de <b>{len(plan):,}</b> combinaciones producto–región necesitan actuar</span>'
-                f'<span style="font-size:17px;font-weight:800;color:{COL_NIVEL[3]};">{dinero(req["valor_inv"].sum())}</span>'
-                f'<span style="font-size:14px;color:{GRIS};">de inventario · {int((plan["accion"] == 3).sum()):,} se mantienen</span></div>')
+        _t_ol = dp[dp["t"] == T1].copy()
+        _t_ol["meses_con"], _, _ = simular(_t_ol, dest_map, {0}, .50, .50)
+        base_ol = base_escenario(plan, _t_ol["meses_con"])
+        sano0, sano_plan = pct_sano(cierre), pct_sano_futuro(base_ol, "meses_con")
+        n_fut = int((plan["nivel_pred"] >= 2).sum())
+        paso = lambda n, ic, verbo, grande, txt, sub: (
+            f'<div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#FFFFFF;border-radius:12px;min-width:0;">'
+            f'<span style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:9px;background:#EEF3F9;display:flex;'
+            f'align-items:center;justify-content:center;flex:none;">{icono(ic)}</span>'
+            f'<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#8A96A3;">{n} · {verbo}</span></span>'
+            f'<span style="font-size:38px;font-weight:800;color:{NAVY};line-height:1.05;">{grande}</span>'
+            f'<span style="font-size:14px;font-weight:700;color:{TINTA};">{txt}</span>'
+            f'<span style="font-size:12.5px;color:{GRIS};line-height:1.4;">{sub}</span></div>')
+        flecha = f'<span style="align-self:center;font-size:30px;color:#A9C4E4;font-weight:300;flex:none;">→</span>'
+        st.html(f'<div style="display:flex;gap:14px;align-items:stretch;padding:16px;border-radius:16px;background:{NAVY};font-family:Segoe UI,Inter,sans-serif;">'
+                f'<div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding:4px 10px;width:210px;flex:none;">'
+                f'<span style="font-size:30px;font-weight:800;color:#FFFFFF;letter-spacing:.02em;">Olympic</span>'
+                f'<span style="font-size:13px;color:#C9D6E6;line-height:1.45;">Modelo predictivo de Nexxus para decidir qué hacer con cada producto en cada región.</span></div>'
+                + paso(1, "clock", "PRONOSTICA", f"{n_fut:,}", f"producto–región en Alto o Crítico en {mes_fut}",
+                       f"De {len(plan):,} combinaciones, con 3 meses de anticipación.")
+                + flecha
+                + paso(2, "check", "RECOMIENDA", f"{len(req):,}", "necesitan una acción",
+                       f"{dinero(req['valor_inv'].sum())} de inventario · reducir, transferir o reabastecer.")
+                + flecha
+                + paso(3, "sliders", "SIMULA", f'{sano0:.0f}% <span style="font-size:22px;color:#A9B8CB;">→</span> '
+                                              f'<span style="color:{"#1E7A47" if sano_plan > sano0 else NAVY};">{sano_plan:.0f}%</span>',
+                       "inventario sano con el plan", f"Meta: {META_SANO:.0f}% · antes de mover una sola pieza.")
+                + '</div>')
         tarjetas = []
         for k, nombre in enumerate(ACCIONES):
             g = plan[plan["accion"] == k]
@@ -1943,39 +1958,51 @@ with tab_plan:
         st.html(grid(tarjetas, 4))
 
         ancla("plan-p107-danu")
-        izq, der = st.columns([1.35, 1])
-        with izq.container(border=True, key="olympic_p107"):
+        with st.container(border=True, key="olympic_p107"):
             bota = plan[plan["product_id"] == 107].set_index("Región")
             st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:flex;flex-direction:column;gap:2px;">'
-                    f'<b style="font-size:16px;color:{NAVY};">De la predicción a la acción · {esc(nombre_p107())}</b>'
-                    f'<span style="font-size:12px;color:{GRIS};">Mismo producto, una decisión distinta en cada región · pronóstico a {mes_fut}</span></div>')
+                    f'<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#8A96A3;">ASÍ SE VE EN UN PRODUCTO</span>'
+                    f'<b style="font-size:20px;color:{NAVY};">{esc(nombre_p107())}: el mismo producto, una decisión distinta en cada región</b>'
+                    f'<span style="font-size:12.5px;color:{GRIS};">Pronóstico a {mes_fut} · elige una región para ver el detalle</span></div>')
             if bota.empty:
                 st.html(f'<span style="font-size:13px;color:{GRIS};">{esc(nombre_p107())} no está en los filtros actuales.</span>')
             else:
                 orden_b = [r for r in ["Sureste", "Ciudad de México", "Bajío"] if r in bota.index] + [r for r in ORDEN_BARCO if r in bota.index and r not in ("Sureste", "Ciudad de México", "Bajío")]
                 if st.session_state.get("p107_reg") not in orden_b:
                     st.session_state["p107_reg"] = orden_b[0]
-                reg_b = st.segmented_control("Región", orden_b, key="p107_reg", format_func=lambda r: CORTO.get(r, r)) or orden_b[0]
+                sel_b = st.session_state["p107_reg"]
+                tiles = []
+                for r in orden_b:
+                    f = bota.loc[r]
+                    k, acc = int(f["nivel_pred"]), int(f["accion"])
+                    on = r == sel_b
+                    tiles.append(f'<div style="padding:12px 12px 14px;border-radius:10px;background:{"#FFFFFF" if on else "#F7F8FA"};'
+                                 f'border:{"2px solid " + NAVY if on else "1px solid #E3E7ED"};border-top:5px solid {COL_ACCION[acc]};display:flex;flex-direction:column;gap:6px;'
+                                 f'font-family:Segoe UI,Inter,sans-serif;box-sizing:border-box;height:100%;">'
+                                 f'<b style="font-size:14px;color:{NAVY};">{esc(CORTO.get(r, r))}</b>'
+                                 f'<span style="font-size:11.5px;color:{GRIS};">{f["meses_inv"]:.1f} → <b style="color:{COL_NIVEL[k]};">{f["meses_fut"]:.1f} meses</b></span>'
+                                 f'<span>{pill(k, chico=True)}</span>'
+                                 f'<span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:{TINTA};margin-top:4px;">'
+                                 f'{punto(COL_ACCION[acc], 10)}{esc(f["Acción"])}</span></div>')
+                st.html(grid(tiles, len(tiles), 10))
+                reg_b = st.segmented_control("Detalle de la región", orden_b, key="p107_reg", format_func=lambda r: CORTO.get(r, r)) or orden_b[0]
                 f = bota.loc[reg_b]
                 k, acc = int(f["nivel_pred"]), int(f["accion"])
                 probs = [f[f"p_{n}"] for n in NIVELES]
                 segs = "".join(f'<div style="width:{p_ * 100:.2f}%;background:{COL_NIVEL[q]};color:#FFFFFF;font-size:11px;font-weight:700;display:flex;'
                                f'align-items:center;justify-content:center;">{f"{p_:.0%}" if p_ >= .08 else ""}</div>' for q, p_ in enumerate(probs))
-                st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start;">'
+                st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start;">'
                         f'<div style="display:flex;flex-direction:column;gap:8px;">'
-                        f'<span style="font-size:13px;color:{GRIS};">El modelo pronostica <b style="font-size:22px;color:{COL_NIVEL[k]};">{NIVELES[k]}</b> '
-                        f'con <b style="font-size:22px;color:{TINTA};">{probs[k]:.0%}</b></span>'
+                        f'<span style="font-size:13px;color:{GRIS};">{esc(CORTO.get(reg_b, reg_b))}: el modelo pronostica <b style="font-size:22px;color:{COL_NIVEL[k]};">{NIVELES[k]}</b> '
+                        f'con <b style="font-size:22px;color:{TINTA};">{probs[k]:.0%}</b> de probabilidad</span>'
                         f'<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;background:#F0F2F5;">{segs}</div>'
                         f'<span style="font-size:12px;color:{GRIS};">Cobertura hoy: <b style="color:{TINTA};">{f["meses_inv"]:.1f} meses</b> · '
                         f'demanda esperada: <b style="color:{TINTA};">{int(f["units_expected"]):,} uds/mes</b></span></div>'
                         f'<div style="padding:12px 14px;border-radius:10px;background:#F4F6F9;border-left:5px solid {COL_ACCION[acc]};display:flex;flex-direction:column;gap:4px;">'
                         f'<span style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:{TINTA};">{punto(COL_ACCION[acc], 12)}{esc(f["Acción"])}</span>'
                         f'<span style="font-size:12.5px;color:#3D4752;">{QUE_HACER[acc]}</span></div></div>')
-            st.button(f"Ver todo el detalle en Explorar →", on_click=ir_a, args=("p107",), key="btn_p107")
-        with der.container(border=True, key="danu"):
-            st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:flex;flex-direction:column;gap:2px;">'
-                    f'<b style="font-size:16px;color:{NAVY};">Vista por región y categoría</b>'
-                    f'<span style="font-size:12px;color:{GRIS};">Filtra todo el tablero.</span></div>')
+            st.button("Ver todo el detalle en Explorar →", on_click=ir_a, args=("p107",), key="btn_p107")
+        with st.container(border=True, key="danu"):
             st.session_state["danu_reg"] = f_reg
             st.session_state["danu_cat"] = f_cat
 
@@ -1985,10 +2012,13 @@ with tab_plan:
             def _danu_cat():
                 st.session_state["f_cat"] = st.session_state.get("danu_cat") or "Todas"
                 st.session_state["f_sub"], st.session_state["f_prod"] = "Todas", "Todos"
-            st.selectbox("Mi región", ["Todas"] + REGIONES, key="danu_reg", on_change=_danu_reg)
-            st.selectbox("Mi categoría", ["Todas"] + ORDEN_CATEGORIA, key="danu_cat", on_change=_danu_cat)
-            st.button("Restablecer filtros", on_click=limpiar_filtros, key="danu_rst",
-                      help="Regresa región, categoría, subcategoría, producto y fechas a 'Todas' · no toca el simulador")
+            t_, r_, c_, b_ = st.columns([1.6, 1, 1, .7], vertical_alignment="bottom")
+            t_.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:flex;flex-direction:column;gap:2px;padding-bottom:6px;">'
+                    f'<b style="font-size:16px;color:{NAVY};">Vista por región y categoría</b>'
+                    f'<span style="font-size:12px;color:{GRIS};">Cada director ve su parte: filtra todo el tablero.</span></div>')
+            r_.selectbox("Mi región", ["Todas"] + REGIONES, key="danu_reg", on_change=_danu_reg)
+            c_.selectbox("Mi categoría", ["Todas"] + ORDEN_CATEGORIA, key="danu_cat", on_change=_danu_cat)
+            b_.button("Restablecer filtros", on_click=limpiar_filtros, key="danu_rst", width="stretch")
 
         with st.expander("Lista de prioridades y transferencias recomendadas"):
             a, b = st.columns([3, 1], vertical_alignment="center")
@@ -2035,7 +2065,14 @@ with tab_plan:
                 g = plan[plan["accion"] == k]
                 return (f'<div style="font-family:Segoe UI,Inter,sans-serif;font-size:11.5px;color:{GRIS};margin:-6px 0 0;">'
                         f'{len(g):,} casos · <b style="color:{TINTA};">{dinero(g["valor_inv"].sum())}</b></div>')
+            def _plan_olympic():
+                st.session_state.update(sim_red=True, sim_tra=False, sim_rea=False, sim_red_pct=50)   # mismo plan que el bloque D: reducir 50 %
+
+            def _sin_acciones():
+                st.session_state.update(sim_red=False, sim_tra=False, sim_rea=False)
             with c_ctrl:
+                st.button("▶ Aplicar plan Olympic", on_click=_plan_olympic, key="sim_plan", type="primary", width="stretch")
+                st.button("Quitar acciones", on_click=_sin_acciones, key="sim_quitar", width="stretch")
                 st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;font-size:13px;font-weight:800;color:{TINTA};">Acciones</div>')
                 with st.container(border=True, key="simcard_red"):
                     ap_red = st.checkbox(":red[●] **Reducir compras**", key="sim_red")
@@ -2122,6 +2159,23 @@ with tab_plan:
                     extra = (f'<div style="font-size:12px;color:{GRIS};line-height:1.5;padding-top:8px;">Transferido: <b style="color:{TINTA};">{dinero(val_trans)}</b>'
                              f' · sin región con espacio: <b style="color:#B03A2E;">{dinero(val_sin_dest)}</b></div>')
                 nota = ("" if con_acc else f'<div style="font-size:12px;color:{GRIS};padding-top:8px;">Marca una acción para ver el resultado con acciones.</div>')
+                s0, s1, s2 = pct_sano(cierre), pct_sano_futuro(base, "meses_fut"), pct_sano_futuro(base, "meses_con")
+                s_fin = s2 if con_acc else s1
+                esc_ = lambda x: min(max(x, 0), 100)
+                falta = META_SANO - s_fin
+                st.html(f'<div style="padding:16px 18px;border-radius:12px;background:{NAVY};color:#FFFFFF;font-family:Segoe UI,Inter,sans-serif;display:flex;flex-direction:column;gap:8px;">'
+                        f'<span style="font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#A9C4E4;">INVENTARIO SANO · {mes_fut.upper()}</span>'
+                        f'<span style="display:flex;align-items:baseline;gap:10px;"><span style="font-size:46px;font-weight:800;line-height:1;'
+                        f'color:{"#7FD6A0" if con_acc and s2 > s1 else "#FFFFFF"};">{s_fin:.1f}%</span>'
+                        f'<span style="font-size:13px;color:#C9D6E6;">{"con acciones" if con_acc else "sin acciones"}'
+                        + (f' · <b style="color:#7FD6A0;">+{s2 - s1:.1f} pts</b>' if con_acc and s2 > s1 else "") + '</span></span>'
+                        f'<div style="position:relative;height:14px;border-radius:7px;background:#34507A;">'
+                        f'<div style="position:absolute;left:0;top:0;height:14px;border-radius:7px;width:{esc_(s_fin):.1f}%;background:{"#3DBE73" if con_acc and s2 > s1 else "#A9C4E4"};"></div>'
+                        f'<div style="position:absolute;left:{esc_(s1):.1f}%;top:-4px;width:2px;height:22px;background:#FFFFFF;opacity:.6;"></div>'
+                        f'<div style="position:absolute;left:{esc_(META_SANO):.1f}%;top:-6px;width:3px;height:26px;background:#F2C14E;"></div></div>'
+                        f'<span style="font-size:12px;color:#C9D6E6;">Hoy {s0:.1f}% · sin acciones {s1:.1f}% · '
+                        f'<b style="color:#F2C14E;">meta {META_SANO:.0f}%</b>'
+                        + (f' · faltan <b>{falta:.1f} pts</b>' if falta > 0 else ' · <b style="color:#7FD6A0;">¡meta alcanzada!</b>') + '</span></div>')
                 st.html(tarjeta(f"Escenario {mes_fut}", f"{len(base):,} producto–región con los filtros actuales",
                                 f'<div style="font-family:Segoe UI,Inter,sans-serif;">{cab_k}{bloques}{extra}{nota}</div>'))
 
@@ -2198,8 +2252,7 @@ with tab_diag:
             crec_inv = (inv / cierre_prev["valor_inv"].sum() - 1) * 100 if len(cierre_prev) and cierre_prev["valor_inv"].sum() else None
 
             # 01 · KPIs generales ─────────────────────────────────────────────────────────────
-            encabezado_seccion("01", "check", "Indicadores clave",
-                               "Periodo filtrado", "sa-kpis")
+            ancla("sa-kpis")
             st.html(grid([
                 kpi_html("Ventas", dinero(ventas).replace(" M", "").replace(" K", ""), "M" if ventas >= 1e6 else "K",
                          var(cur["sales_amount"].sum(), prev["sales_amount"].sum()), True),
@@ -2213,39 +2266,22 @@ with tab_diag:
             ], 5))
 
             # 02 · Tendencia histórica ───────────────────────────────────────────────────────
-            encabezado_seccion("02", "trend", "Ventas vs inventario · tendencia",
-                               "Crecimiento anual y % de inventario en riesgo por mes", "sa-tendencia")
+            encabezado_seccion("02", "trend", "Inventario en riesgo · 2025 vs 2024",
+                               "% del valor del inventario en Alto o Crítico, mes por mes", "sa-tendencia")
             s_dims = dims.groupby("t").apply(en_riesgo, include_groups=False).reindex(range(24), fill_value=0)
             s_ant, s_act = s_dims.loc[0:11].tolist(), s_dims.loc[12:23].tolist()
             n_peor = int(sum(b_ > a_ + .05 for a_, b_ in zip(s_ant, s_act)))
-            izq, der = st.columns([1, 2.1])
-            doce = (f'<div style="display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid #EEF1F4;">'
-                    f'<span class="hx-num" style="font-size:40px;line-height:1;color:{COL_NIVEL[3] if n_peor >= 6 else NAVY};">{n_peor} de 12</span>'
-                    f'<span class="hx-sub" style="font-size:13px;">meses de 2025 con más inventario en riesgo que el mismo mes de 2024 · promedio '
-                    f'<b>{np.mean(s_ant):.1f}%</b> → <b style="color:{COL_NIVEL[3]};">{np.mean(s_act):.1f}%</b></span></div>')
-            if crec_uds is not None and crec_inv is not None:
-                mx = max(abs(crec_uds), abs(crec_inv), 1e-9)
-                barra_c = lambda nom, v, c: (f'<div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;color:{GRIS};">{nom}</span>'
-                                             f'<div style="display:flex;align-items:center;gap:12px;"><div style="flex:1;height:18px;border-radius:9px;background:#EEF1F4;">'
-                                             f'<div style="height:18px;border-radius:9px;width:{abs(v) / mx * 100:.0f}%;background:{c};"></div></div>'
-                                             f'<b style="font-size:26px;color:{c};min-width:96px;text-align:right;">{v:+.1f}%</b></div></div>')
-                veces = (f'<span class="hx-sub" style="font-size:14px;">El inventario creció <b style="color:{COL_NIVEL[3]};">{crec_inv / crec_uds:.0f} veces</b> '
-                         f'más rápido que las piezas vendidas.</span>' if crec_uds > 0 and crec_inv > crec_uds else "")
-                AÑO_ANT = 2023 + T1 // 12
-                u0, u1 = prev["units_sold"].sum(), cur["units_sold"].sum()
-                i0 = cierre_prev["valor_inv"].sum()
-                fu = lambda x: f"{x / 1e6:.2f} M uds" if x >= 1e6 else f"{x / 1e3:,.0f} K uds"
-                izq.html(tarjeta("Unidades vendidas vs inventario", f"Cambio contra el año anterior · línea punteada = {AÑO_ANT}",
-                                 pendiente_svg([("Valor del inventario al cierre", i0, inv, dinero(i0), dinero(inv), COL_NIVEL[3]),
-                                                ("Unidades vendidas", u0, u1, fu(u0), fu(u1), "#8A96A3")], AÑO_ANT, AÑO_ANT + 1)
-                                 + f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:{GRIS};">'
-                                   f'<span>Inventario<br><b style="color:{TINTA};font-size:14px;">{dinero(i0)} → {dinero(inv)}</b></span>'
-                                   f'<span>Unidades<br><b style="color:{TINTA};font-size:14px;">{fu(u0)} → {fu(u1)}</b></span></div>'
-                                 + doce, alto=548))
-            else:
-                izq.info("Selecciona un rango que incluya 2025 para comparar contra el año anterior.")
-            der.html(tarjeta("% inventario en riesgo · 2025 vs 2024", "% del valor del inventario en Alto o Crítico, mes por mes · rojo = 2025 · gris = 2024",
-                             tendencia_svg(s_ant, s_act, 2024, 2025), alto=548))
+            st.html(tarjeta("% del inventario en riesgo por mes", "Rojo = 2025 · gris = 2024",
+                            f'<div style="display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;">'
+                            f'<div style="display:flex;flex-direction:column;gap:10px;">'
+                            f'<span class="hx-num" style="font-size:56px;line-height:1;color:{COL_NIVEL[3] if n_peor >= 6 else NAVY};">{n_peor} de 12</span>'
+                            f'<span class="hx-sub" style="font-size:14px;">meses de 2025 con más inventario en riesgo que el mismo mes de 2024</span>'
+                            f'<div style="display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid #EEF1F4;">'
+                            f'<span style="font-size:12px;color:{GRIS};">Promedio del año</span>'
+                            f'<span style="font-size:24px;font-weight:800;color:#8A96A3;">{np.mean(s_ant):.1f}% <span style="font-size:16px;">→</span> '
+                            f'<span style="color:{COL_NIVEL[3]};">{np.mean(s_act):.1f}%</span></span>'
+                            f'<span style="font-size:12px;color:{COL_NIVEL[3]};font-weight:700;">+{np.mean(s_act) - np.mean(s_ant):.1f} pts vs 2024</span></div></div>'
+                            f'<div style="max-height:400px;">{tendencia_svg(s_ant, s_act, 2024, 2025)}</div></div>'))
             with st.expander("Ver evolución mensual de ventas y del inventario en riesgo"):
                 st.plotly_chart(grafica_tendencia(por_mes, alto=320), width="stretch", key="diag_tend", config={"displayModeBar": False})
 
@@ -2302,11 +2338,25 @@ with tab_diag:
             izq.html(tarjeta("Ventas y riesgo por subcategoría", ("Todas las subcategorías · resaltado: " + esc(f_sub if f_sub != "Todas" else f_cat if f_cat != "Todas" else f_prod)
                                                                   if filtrado else "Resaltadas: las dos que más venden") + " · en riesgo = % de combinaciones producto–región en Alto o Crítico",
                              f'<div style="display:flex;flex-direction:column;gap:6px;">{cab_s}{filas_s}</div>'))
-            cat_r = cierre_c[cierre_c["nivel_obs"] >= 2].groupby("Categoría")["valor_inv"].sum().reindex(ORDEN_CATEGORIA).dropna()
-            tot_r = cat_r.sum()
-            der.html(tarjeta("Concentración del dinero en riesgo", "Valor en Alto o Crítico por categoría · % del total en riesgo",
-                             barras_h([(c_, v, f"{dinero(v)} · {v / tot_r * 100:.0f}%") for c_, v in cat_r.sort_values(ascending=False).items()], color=COL_NIVEL[3])
-                             if tot_r else f'<span style="font-size:13px;color:{GRIS};">Sin inventario en riesgo con estos filtros.</span>'))
+            cat_p = cierre_c.groupby("Categoría")["nivel_obs"].apply(lambda x: (x >= 2).mean() * 100).sort_values(ascending=False)
+            cat_d = cierre_c[cierre_c["nivel_obs"] >= 2].groupby("Categoría")["valor_inv"].sum()
+            cat_cob = cierre_c.groupby("Categoría")["Dias_Cobertura_Inventario"].median() / 30.4
+            tot_r = cat_d.sum()
+            filas_c = ""
+            for pos, (c_, p_) in enumerate(cat_p.items(), 1):
+                on = c_ == f_cat
+                filas_c += (f'<div style="display:grid;grid-template-columns:22px 170px 1fr 46px;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;'
+                            f'{"background:#FBF1EE;" if on else ""}"><b style="color:{"#B03A2E" if pos == 1 else "#8A96A3"};font-size:15px;">{pos}</b>'
+                            f'<span style="display:flex;flex-direction:column;font-size:13px;{"font-weight:800;color:" + NAVY + ";" if on else "color:#3D4752;"}">{esc(c_)}'
+                            f'<span style="font-size:11px;font-weight:400;color:#8A96A3;">{dinero(cat_d.get(c_, 0))} · {cat_cob.get(c_, 0):.1f} meses</span></span>'
+                            f'<div style="height:12px;background:#F0F2F5;border-radius:6px;"><div style="height:12px;border-radius:6px;width:{p_:.0f}%;'
+                            f'background:{COL_NIVEL[3] if on or (f_cat == "Todas" and pos == 1) else "#D9A79F"};"></div></div>'
+                            f'<b style="text-align:right;font-size:15px;color:{TINTA};">{p_:.0f}%</b></div>')
+            sub_cat = (f"{esc(f_cat)} es la #{list(cat_p.index).index(f_cat) + 1} de {len(cat_p)} categorías más atoradas"
+                       if f_cat in cat_p.index else "Ordenadas de más a menos atorada")
+            der.html(tarjeta("¿Qué categoría está más atorada?", sub_cat + " · % de sus producto–región en Alto o Crítico · $ en riesgo · cobertura mediana",
+                             f'<div style="display:flex;flex-direction:column;gap:4px;">{filas_c}</div>' if len(cat_p)
+                             else f'<span style="font-size:13px;color:{GRIS};">Sin datos con estos filtros.</span>'))
             top_r = sub_r.sort_values(ascending=False).head(6)
             if len(top_r):
                 der.html(tarjeta("Subcategorías con mayor % en riesgo", "% de sus combinaciones producto–región en Alto o Crítico",
