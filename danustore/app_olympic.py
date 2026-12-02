@@ -127,10 +127,13 @@ st.markdown(f"""
   .hx-puente {{ display:flex; flex-direction:column; gap:10px; padding:16px 20px; border-radius:12px; background:#F4F6F9; font-family:'Segoe UI',Inter,sans-serif; font-size:13px; color:#8A96A3; }}
 
   /* Modo presentación: barra fija abajo al centro */
-  .st-key-presbar {{ position:fixed; bottom:14px; left:calc(50% + 150px); transform:translateX(-50%); z-index:1001; width:auto !important;
-                    background:{NAVY}; border-radius:16px; box-shadow:0 12px 34px rgba(20,32,46,.35); padding:8px 10px; }}
-  .st-key-presbar button {{ border-radius:10px !important; }}
-  .st-key-presbar button p {{ font-size:14px !important; font-weight:800 !important; }}
+  .st-key-presbar {{ position:fixed; bottom:10px; right:12px; z-index:1001; width:auto !important; gap:2px !important;
+                    background:rgba(255,255,255,.55); border:1px solid rgba(0,0,0,.06); border-radius:999px; padding:2px 6px;
+                    opacity:.35; transition:opacity .2s; }}
+  .st-key-presbar:hover {{ opacity:1; }}
+  .st-key-presbar button {{ min-height:0 !important; height:22px !important; padding:0 6px !important; border:none !important;
+                           background:transparent !important; box-shadow:none !important; }}
+  .st-key-presbar button p {{ font-size:11px !important; font-weight:600 !important; color:#6B7785 !important; }}
   .st-key-pres_iniciar button, .st-key-pres_iniciar_lat button {{ background:{NAVY} !important; border-color:{NAVY} !important; }}
   .st-key-pres_iniciar button p, .st-key-pres_iniciar_lat button p {{ color:#FFFFFF !important; font-weight:800 !important; font-size:15px !important; }}
 
@@ -859,11 +862,8 @@ def barra_presentacion():
     paso = PRES[i]
     with st.container(key="presbar", horizontal=True, vertical_alignment="center", width="content"):
         st.button("◀", on_click=pres_ir, args=(i - 1,), key="pres_ant", disabled=i == 0)
-        st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;color:#FFFFFF;padding:0 10px;line-height:1.25;white-space:nowrap;">'
-                f'<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A9C4E4;">{esc(paso["exp"])} · {i + 1} de {len(PRES)}</div>'
-                f'<div style="font-size:15px;font-weight:800;">{esc(paso["tit"])}</div></div>')
-        if i + 1 < len(PRES):
-            st.button(f"Siguiente · {PRES[i + 1]['tit']} ▶", on_click=pres_ir, args=(i + 1,), key="pres_sig", type="primary")
+        st.html(f'<span style="font-family:Segoe UI,Inter,sans-serif;font-size:11px;color:#8A96A3;white-space:nowrap;">{i + 1}/{len(PRES)}</span>')
+        st.button("▶", on_click=pres_ir, args=(i + 1,), key="pres_sig", disabled=i + 1 >= len(PRES))
         st.button("✕", on_click=pres_salir, key="pres_salir")
     componentes.html("""<script>
       const w = window.parent;
