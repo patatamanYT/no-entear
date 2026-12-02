@@ -1923,12 +1923,13 @@ with tab_plan:
         # B · Olympic: anticipar, recomendar, simular
         # ══════════════════════════════════════════════════════════════════════════════
         encabezado_seccion("B", "star", "Olympic · una acción para cada producto en cada región",
-                           f"Pronostica → recomienda → simula · {mes_hoy} → {mes_fut}", "plan-olympic")
+                           f"Pronostica → recomienda → simula · {mes_hoy} → {mes_fut}"
+                           + "".join(f" · {v}" for v in (f_reg, f_cat, f_sub, f_prod) if v not in ("Todas", "Todos")), "plan-olympic")
         req = plan[plan["accion"] <= 2]
         _t_ol = dp[dp["t"] == T1].copy()
         _t_ol["meses_con"], _, _ = simular(_t_ol, dest_map, {0}, .50, .50)
         base_ol = base_escenario(plan, _t_ol["meses_con"])
-        sano0, sano_plan = pct_sano(cierre), pct_sano_futuro(base_ol, "meses_con")
+        sano0, sano_plan = pct_sano_futuro(base_ol, "meses_fut"), pct_sano_futuro(base_ol, "meses_con")   # sin acciones → con el plan, ambos a 3 meses
         n_fut = int((plan["nivel_pred"] >= 2).sum())
         paso = lambda n, ic, verbo, grande, txt, sub: (
             f'<div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#FFFFFF;border-radius:12px;min-width:0;">'
@@ -1951,7 +1952,7 @@ with tab_plan:
                 + flecha
                 + paso(3, "sliders", "SIMULA", f'{sano0:.0f}% <span style="font-size:22px;color:#A9B8CB;">→</span> '
                                               f'<span style="color:{"#1E7A47" if sano_plan > sano0 else NAVY};">{sano_plan:.0f}%</span>',
-                       "inventario sano con el plan", f"Meta: {META_SANO:.0f}% · antes de mover una sola pieza.")
+                       f"inventario sano en {mes_fut}: sin acciones → con el plan", f"Meta: {META_SANO:.0f}% · antes de mover una sola pieza.")
                 + '</div>')
         tarjetas = []
         for k, nombre in enumerate(ACCIONES):
