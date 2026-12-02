@@ -564,7 +564,7 @@ def ranking_movimiento(pts: pd.DataFrame, mes_hoy: str, mes_fut: str, con_accion
         fig.add_trace(go.Scatter(x=xs_sin, y=ys_sin, mode="lines", line=dict(color="rgba(20,32,46,.18)", width=1, dash="dot"),
                                  hoverinfo="skip", showlegend=False))
     fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", line=dict(color="rgba(20,32,46,.35)", width=1.6), hoverinfo="skip", showlegend=False))
-    fig.add_trace(go.Scatter(x=pts["c0"], y=y, mode="markers", name=f"Hoy · {mes_hoy}", text=pts["nombre"],
+    fig.add_trace(go.Scatter(x=pts["c0"], y=y, mode="markers", name=f"Hoy · {mes_hoy}", text=pts["nombre"], customdata=pts[["nombre"]].values,
                              marker=dict(size=12, color="#FFFFFF", line=dict(color="#8A96A3", width=2.2)),
                              hovertemplate="<b>%{text}</b><br>Hoy: %{x:.1f} meses<extra></extra>"))
     if con_acciones:
@@ -574,7 +574,7 @@ def ranking_movimiento(pts: pd.DataFrame, mes_hoy: str, mes_fut: str, con_accion
                                  hovertemplate="<b>%{text}</b><br>Sin acciones: %{x:.1f} meses<extra></extra>"))
     fig.add_trace(go.Scatter(x=pts["c2"], y=y, mode="markers", showlegend=False,
                              marker=dict(size=16, color=[MAPA_NIVEL[k] for k in pts["nivel2"]], line=dict(color="#FFFFFF", width=1.5)),
-                             customdata=pts[["detalle"]].values, hovertemplate="%{customdata[0]}<extra></extra>"))
+                             customdata=pts[["detalle", "nombre"]].values, hovertemplate="%{customdata[0]}<extra></extra>"))
     fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=f"{mes_fut} · color según nivel",
                              marker=dict(size=10, color=MAPA_NIVEL[1], line=dict(color="#FFFFFF", width=1))))
 
@@ -771,6 +771,11 @@ def filtrar_por_clic(clave: str):
         for v in candidatos:
             if isinstance(v, str) and v in REGIONES:
                 st.session_state["f_reg"] = v
+                return
+            if isinstance(v, str) and v in SUB_A_CAT:               # subcategoría: se filtra y se baja a sus productos
+                st.session_state["f_cat"], st.session_state["f_sub"], st.session_state["f_prod"] = SUB_A_CAT[v], v, "Todos"
+                if clave == "reloj_mapa":
+                    st.session_state["reloj_vista"] = "Producto–región"
                 return
 
 
@@ -1709,6 +1714,7 @@ def pestaña_historia():
 mes_hoy, mes_fut = etiqueta_mes(T1), etiqueta_mes(T1 + 3)
 plan = dims[dims["t"] == T1].copy()                      # un renglón por producto–región del mes base
 dest_map = destinos(dp, T1)
+SUB_A_CAT = dp.groupby("Subcategoría")["Categoría"].first().to_dict()
 plan["Acción"] = [texto_accion(f, dest_map) for _, f in plan.iterrows()]
 rango = dims[dims["t"].between(T0, T1)]                  # flujos: se acumulan en el rango
 cierre = dims[dims["t"] == T1]                           # inventario: solo el último mes del rango
@@ -1880,8 +1886,11 @@ with tab_plan:
                     mas_a = c_.toggle("Ver 40", key="reloj_mas")
                     d_a = base_a["meses_fut"] - base_a["meses_inv"]
                     col_a, asc_a = {"Valor del inventario": (base_a["valor_inv"], False), "Mayor deterioro": (d_a, False), "Mayor mejora": (d_a, True)}[orden_a]
-                    sel_a = base_a.assign(_o=col_a).sort_values("_o", ascending=asc_a).head(40 if mas_a else 15)
-                    pts_a = pd.DataFrame({"nombre": sel_a["Producto"] + " · " + sel_a["Región"], "producto": sel_a["Producto"], "region": sel_a["Región"],
+                    sel_a = base_a.assign(_o=col_a).sort_values("_o", ascending=asc_a)
+                    es_107 = sel_a["product_id"] == 107                       # el ejemplo del guion va primero cuando está en el filtro
+                    sel_a = pd.concat([sel_a[es_107], sel_a[~es_107]]).head(40 if mas_a else 15)
+                    pts_a = pd.DataFrame({"nombre": sel_a["Producto"] + " · " + sel_a["Región"],
+                                          "producto": np.where(sel_a["product_id"] == 107, "★ " + sel_a["Producto"], sel_a["Producto"]), "region": sel_a["Región"],
                                           "dem": sel_a["units_expected"], "c0": sel_a["meses_inv"], "c1": sel_a["meses_fut"], "c2": sel_a["meses_con"],
                                           "valor": sel_a["valor_inv"], "nivel0": sel_a["nivel_obs"].astype(int), "nivel1": sel_a["nivel_sin"], "nivel2": sel_a["nivel_con"]})
                     pts_a = agregar_detalle(pts_a, mes_fut, False)
@@ -1892,6 +1901,8 @@ with tab_plan:
                     fig_a, filas_a = grafica_movimiento(pts_a, mes_hoy, mes_fut, False, alto=500)
                     if filas_a:
                         st.html(leyenda_movimiento(mes_hoy, mes_fut, False))
+                    if vista_a == "Subcategoría":
+                        st.caption("Clic en una subcategoría: se filtra el tablero y se muestran sus productos por región.")
                     st.plotly_chart(fig_a, width="stretch", key="reloj_mapa", on_select=lambda: filtrar_por_clic("reloj_mapa"),
                                     selection_mode="points", config={"displayModeBar": False})
             kpis_a = (flecha_kpi("Dinero en riesgo (Alto o Crítico)", r_hoy, r_mar, dinero)
