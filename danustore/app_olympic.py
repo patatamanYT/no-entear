@@ -817,8 +817,8 @@ PRES = [   # recorrido lineal: solo 3 cambios de pestaña; dentro de cada pesta�
     dict(exp="Aldahir", tit="05 · Lo que se atora, se queda", tab="Diagnóstico", ancla="sa-cumplimiento", filtros="reset"),
     dict(exp="Jaime", tit="06 · El reloj · pronóstico y matriz", tab="Plan de acción", ancla="plan-reloj", sim=SIM_OFF, vista="Región"),
     dict(exp="Jaime", tit="06 · Compartimentos a 3 meses", tab="Plan de acción", ancla="plan-reloj-barco"),
-    dict(exp="Samuel", tit="07 · Botas P107: una decisión por región", tab="Plan de acción", ancla="plan-reloj", vista="P107"),
     dict(exp="Samuel", tit="07 · Nuestra solución: Olympic", tab="Plan de acción", ancla="plan-olympic"),
+    dict(exp="Samuel", tit="07 · Ejemplo: Botas P107 en cada región", tab="Plan de acción", ancla="plan-reloj", vista="P107"),
     dict(exp="Samuel", tit="07 · Es para ti, Danu", tab="Plan de acción", ancla="plan-p107-danu"),
     dict(exp="Samuel", tit="07 · Simulador de decisiones", tab="Plan de acción", ancla="plan-simulador", filtros="reset", sim=SIM_OFF),
     dict(exp="Samuel", tit="Escenario 1 · Transferir", tab="Plan de acción", ancla="plan-simulador",
@@ -1935,7 +1935,7 @@ with tab_plan:
         # B · Olympic: anticipar, recomendar, simular
         # ══════════════════════════════════════════════════════════════════════════════
         encabezado_seccion("B", "star", "Olympic · una acción para cada producto en cada región",
-                           f"Pronostica → recomienda → simula · {mes_hoy} → {mes_fut}"
+                           f"Anticipa → recomienda → simula · {mes_hoy} → {mes_fut}"
                            + "".join(f" · {v}" for v in (f_reg, f_cat, f_sub, f_prod) if v not in ("Todas", "Todos")), "plan-olympic")
         req = plan[plan["accion"] <= 2]
         _t_ol = dp[dp["t"] == T1].copy()
@@ -1956,7 +1956,7 @@ with tab_plan:
                 f'<div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding:4px 10px;width:210px;flex:none;">'
                 f'<span style="font-size:30px;font-weight:800;color:#FFFFFF;letter-spacing:.02em;">Olympic</span>'
                 f'<span style="font-size:13px;color:#C9D6E6;line-height:1.45;">Modelo predictivo de Nexxus para decidir qué hacer con cada producto en cada región.</span></div>'
-                + paso(1, "clock", "PRONOSTICA", f"{n_fut:,}", f"producto–región en Alto o Crítico en {mes_fut}",
+                + paso(1, "clock", "ANTICIPA", f"{n_fut:,}", f"producto–región en Alto o Crítico en {mes_fut}",
                        f"De {len(plan):,} combinaciones, con 3 meses de anticipación.")
                 + flecha
                 + paso(2, "check", "RECOMIENDA", f"{len(req):,}", "necesitan una acción",
