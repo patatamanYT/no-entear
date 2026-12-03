@@ -798,7 +798,7 @@ PASO = {p_[0]: p_ for p_ in PASOS}
 ESCENAS = {"hx-02": "02 · Situación actual", "hx-03": "03 · Tendencia", "hx-04": "04 · Dónde", "hx-05": "05 · Qué",
            "hx-06": "06 · El reloj", "hx-07": "07 · Olympic", "hx-07s": "07 · Simulación", "hx-08": "08 · Impacto", "hx-09": "09 · Cierre"}
 # Controles que deben sobrevivir al cambio de pestaña (Streamlit borra el estado de los controles que no se dibujan)
-PERSISTIR = ["reloj_vista", "reloj_orden", "reloj_mas", "p107_reg", "sim_red", "sim_tra", "sim_rea", "sim_red_pct", "sim_tra_pct", "mapa_vista", "rank_orden", "rank_mas", "plan_lista", "plan_todas",
+PERSISTIR = ["reloj_vista", "reloj_orden", "reloj_mas", "sim_red", "sim_tra", "sim_rea", "sim_red_pct", "sim_tra_pct", "mapa_vista", "rank_orden", "rank_mas", "plan_lista", "plan_todas",
              "diag_todas", "q_prod", "q_reg", "q_mes", "r_reg", "r_mes", "h03_reg", "h03_cat", "h04_cat", "h05_reg", "h06_cat",
              "h07_reg", "h07_cat", "h_esc", "h_red"]
 for _k in PERSISTIR:
@@ -815,12 +815,10 @@ PRES = [   # recorrido lineal: solo 3 cambios de pestaña; dentro de cada pesta�
     dict(exp="Aldahir", tit="04 · ¿Dónde está el problema?", tab="Diagnóstico", ancla="sa-regional"),
     dict(exp="Aldahir", tit="05 · ¿Qué se está atorando? · Calzado", tab="Diagnóstico", ancla="sa-categorias", filtros={"f_cat": "Calzado"}),
     dict(exp="Aldahir", tit="05 · Lo que se atora, se queda", tab="Diagnóstico", ancla="sa-cumplimiento", filtros="reset"),
-    dict(exp="Jaime", tit="06 · El reloj · pronóstico y matriz", tab="Plan de acción", ancla="plan-reloj", sim=SIM_OFF),
+    dict(exp="Jaime", tit="06 · El reloj · pronóstico y matriz", tab="Plan de acción", ancla="plan-reloj", sim=SIM_OFF, vista="Región"),
     dict(exp="Jaime", tit="06 · Compartimentos a 3 meses", tab="Plan de acción", ancla="plan-reloj-barco"),
     dict(exp="Samuel", tit="07 · Nuestra solución: Olympic", tab="Plan de acción", ancla="plan-olympic"),
-    dict(exp="Samuel", tit="07 · Botas P107 · Sureste", tab="Plan de acción", ancla="plan-p107-danu", p107="Sureste"),
-    dict(exp="Samuel", tit="07 · Botas P107 · Ciudad de México", tab="Plan de acción", ancla="plan-p107-danu", p107="Ciudad de México"),
-    dict(exp="Samuel", tit="07 · Botas P107 · Bajío", tab="Plan de acción", ancla="plan-p107-danu", p107="Bajío"),
+    dict(exp="Samuel", tit="07 · Botas P107 en cada región", tab="Plan de acción", ancla="plan-reloj", vista="P107"),
     dict(exp="Samuel", tit="07 · Es para ti, Danu", tab="Plan de acción", ancla="plan-p107-danu"),
     dict(exp="Samuel", tit="07 · Simulador de decisiones", tab="Plan de acción", ancla="plan-simulador", filtros="reset", sim=SIM_OFF),
     dict(exp="Samuel", tit="Escenario 1 · Transferir", tab="Plan de acción", ancla="plan-simulador",
@@ -848,8 +846,7 @@ def pres_ir(i: int):
         st.session_state.update(paso["filtros"])
     for k, v in paso.get("sim", {}).items():
         st.session_state[k] = v
-    if paso.get("p107"):
-        st.session_state["p107_reg"] = paso["p107"]
+    st.session_state["reloj_vista"] = paso.get("vista", st.session_state.get("reloj_vista", "Región"))
     st.session_state["pestana"] = paso["tab"]
     st.session_state["_scroll"] = paso["ancla"]
     st.session_state["_scroll_n"] = st.session_state.get("_scroll_n", 0) + 1
@@ -1985,50 +1982,6 @@ with tab_plan:
         st.html(grid(tarjetas, 4))
 
         ancla("plan-p107-danu")
-        with st.container(border=True, key="olympic_p107"):
-            bota = plan[plan["product_id"] == 107].set_index("Región")
-            st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:flex;flex-direction:column;gap:2px;">'
-                    f'<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#8A96A3;">ASÍ SE VE EN UN PRODUCTO</span>'
-                    f'<b style="font-size:20px;color:{NAVY};">{esc(nombre_p107())}: el mismo producto, una decisión distinta en cada región</b>'
-                    f'<span style="font-size:12.5px;color:{GRIS};">Pronóstico a {mes_fut} · elige una región para ver el detalle</span></div>')
-            if bota.empty:
-                st.html(f'<span style="font-size:13px;color:{GRIS};">{esc(nombre_p107())} no está en los filtros actuales.</span>')
-            else:
-                orden_b = [r for r in ["Sureste", "Ciudad de México", "Bajío"] if r in bota.index] + [r for r in ORDEN_BARCO if r in bota.index and r not in ("Sureste", "Ciudad de México", "Bajío")]
-                if st.session_state.get("p107_reg") not in orden_b:
-                    st.session_state["p107_reg"] = orden_b[0]
-                sel_b = st.session_state["p107_reg"]
-                tiles = []
-                for r in orden_b:
-                    f = bota.loc[r]
-                    k, acc = int(f["nivel_pred"]), int(f["accion"])
-                    on = r == sel_b
-                    tiles.append(f'<div style="padding:12px 12px 14px;border-radius:10px;background:{"#FFFFFF" if on else "#F7F8FA"};'
-                                 f'border:{"2px solid " + NAVY if on else "1px solid #E3E7ED"};border-top:5px solid {COL_ACCION[acc]};display:flex;flex-direction:column;gap:6px;'
-                                 f'font-family:Segoe UI,Inter,sans-serif;box-sizing:border-box;height:100%;">'
-                                 f'<b style="font-size:14px;color:{NAVY};">{esc(CORTO.get(r, r))}</b>'
-                                 f'<span style="font-size:11.5px;color:{GRIS};">{f["meses_inv"]:.1f} → <b style="color:{COL_NIVEL[k]};">{f["meses_fut"]:.1f} meses</b></span>'
-                                 f'<span>{pill(k, chico=True)}</span>'
-                                 f'<span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:{TINTA};margin-top:4px;">'
-                                 f'{punto(COL_ACCION[acc], 10)}{esc(f["Acción"])}</span></div>')
-                st.html(grid(tiles, len(tiles), 10))
-                reg_b = st.segmented_control("Detalle de la región", orden_b, key="p107_reg", format_func=lambda r: CORTO.get(r, r)) or orden_b[0]
-                f = bota.loc[reg_b]
-                k, acc = int(f["nivel_pred"]), int(f["accion"])
-                probs = [f[f"p_{n}"] for n in NIVELES]
-                segs = "".join(f'<div style="width:{p_ * 100:.2f}%;background:{COL_NIVEL[q]};color:#FFFFFF;font-size:11px;font-weight:700;display:flex;'
-                               f'align-items:center;justify-content:center;">{f"{p_:.0%}" if p_ >= .08 else ""}</div>' for q, p_ in enumerate(probs))
-                st.html(f'<div style="font-family:Segoe UI,Inter,sans-serif;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start;">'
-                        f'<div style="display:flex;flex-direction:column;gap:8px;">'
-                        f'<span style="font-size:13px;color:{GRIS};">{esc(CORTO.get(reg_b, reg_b))}: el modelo pronostica <b style="font-size:22px;color:{COL_NIVEL[k]};">{NIVELES[k]}</b> '
-                        f'con <b style="font-size:22px;color:{TINTA};">{probs[k]:.0%}</b> de probabilidad</span>'
-                        f'<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;background:#F0F2F5;">{segs}</div>'
-                        f'<span style="font-size:12px;color:{GRIS};">Cobertura hoy: <b style="color:{TINTA};">{f["meses_inv"]:.1f} meses</b> · '
-                        f'demanda esperada: <b style="color:{TINTA};">{int(f["units_expected"]):,} uds/mes</b></span></div>'
-                        f'<div style="padding:12px 14px;border-radius:10px;background:#F4F6F9;border-left:5px solid {COL_ACCION[acc]};display:flex;flex-direction:column;gap:4px;">'
-                        f'<span style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:{TINTA};">{punto(COL_ACCION[acc], 12)}{esc(f["Acción"])}</span>'
-                        f'<span style="font-size:12.5px;color:#3D4752;">{QUE_HACER[acc]}</span></div></div>')
-            st.button("Ver todo el detalle en Explorar →", on_click=ir_a, args=("p107",), key="btn_p107")
         with st.container(border=True, key="danu"):
             st.session_state["danu_reg"] = f_reg
             st.session_state["danu_cat"] = f_cat
