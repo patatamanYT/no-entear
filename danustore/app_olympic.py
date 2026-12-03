@@ -817,8 +817,8 @@ PRES = [   # recorrido lineal: solo 3 cambios de pestaña; dentro de cada pesta�
     dict(exp="Aldahir", tit="05 · Lo que se atora, se queda", tab="Diagnóstico", ancla="sa-cumplimiento", filtros="reset"),
     dict(exp="Jaime", tit="06 · El reloj · pronóstico y matriz", tab="Plan de acción", ancla="plan-reloj", sim=SIM_OFF, vista="Región"),
     dict(exp="Jaime", tit="06 · Compartimentos a 3 meses", tab="Plan de acción", ancla="plan-reloj-barco"),
+    dict(exp="Samuel", tit="07 · Botas P107: una decisión por región", tab="Plan de acción", ancla="plan-reloj", vista="P107"),
     dict(exp="Samuel", tit="07 · Nuestra solución: Olympic", tab="Plan de acción", ancla="plan-olympic"),
-    dict(exp="Samuel", tit="07 · Botas P107 en cada región", tab="Plan de acción", ancla="plan-reloj", vista="P107"),
     dict(exp="Samuel", tit="07 · Es para ti, Danu", tab="Plan de acción", ancla="plan-p107-danu"),
     dict(exp="Samuel", tit="07 · Simulador de decisiones", tab="Plan de acción", ancla="plan-simulador", filtros="reset", sim=SIM_OFF),
     dict(exp="Samuel", tit="Escenario 1 · Transferir", tab="Plan de acción", ancla="plan-simulador",
@@ -1962,8 +1962,8 @@ with tab_plan:
                 + paso(2, "check", "RECOMIENDA", f"{len(req):,}", "necesitan una acción",
                        f"{dinero(req['valor_inv'].sum())} de inventario · reducir, transferir o reabastecer.")
                 + flecha
-                + paso(3, "sliders", "SIMULA", f'{sano0:.0f}% <span style="font-size:22px;color:#A9B8CB;">→</span> '
-                                              f'<span style="color:{"#1E7A47" if sano_plan > sano0 else NAVY};">{sano_plan:.0f}%</span>',
+                + paso(3, "sliders", "SIMULA", f'{sano0:.1f}% <span style="font-size:22px;color:#A9B8CB;">→</span> '
+                                              f'<span style="color:{"#1E7A47" if sano_plan > sano0 else NAVY};">{sano_plan:.1f}%</span>',
                        f"inventario sano en {mes_fut}: sin acciones → con el plan", f"Meta: {META_SANO:.0f}% · antes de mover una sola pieza.")
                 + '</div>')
         tarjetas = []
