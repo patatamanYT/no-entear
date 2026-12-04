@@ -12,7 +12,7 @@ Estructura sugerida por persona (≈3 min):
 
 ---
 
-## 1 · Librerías, carga de datos y estructura general · (a, b)
+## 1 · Librerías, carga de datos, estructura y navegación · (a, b)
 **Código**
 - Líneas 14–30: imports y `st.set_page_config(layout="wide")`.
 - Líneas 172–188: `cargar_datos()` con `@st.cache_data`.
@@ -25,7 +25,9 @@ Estructura sugerida por persona (≈3 min):
 - `@st.cache_data`: el CSV se lee una sola vez y no se recarga en cada clic.
 - Si falta el archivo, `st.error` + `st.stop()`.
 
-**En el navegador:** abrir la app, encabezado, filtros de la barra lateral y las 5 pestañas (`st.tabs`, línea 1744).
+- Navegación: `st.tabs` (línea 1744), `@st.fragment` (líneas 1443–1530: solo se recalcula la escena que cambió) y modo presentación (`PRES`, `pres_ir`, líneas 811–958: cada paso guarda pestaña, sección, filtros y escenario).
+
+**En el navegador:** abrir la app, encabezado, filtros de la barra lateral, las 5 pestañas y avanzar 2 pasos del modo presentación.
 
 ## 2 · Modelo de Machine Learning · (g)
 **Código**
@@ -83,23 +85,23 @@ Estructura sugerida por persona (≈3 min):
 3. Mover los sliders de reducir y transferir.
 4. Clic en "Quitar acciones".
 
-## 5 · Interacción: filtros, clics en gráficas y modo presentación · (f)
+## 5 · Matriz de pronóstico a 3 meses (Jaime) · (d, f)
 **Código**
+- Líneas 1873–1925: bloque de la matriz en Plan de acción.
+- Líneas 450–542: `mapa_cuadrante()`.
+- Líneas 543–606: `ranking_movimiento()`.
+- Líneas 675–714: `grafica_movimiento`, `puntos_agrupados` y `agregar_detalle`.
 - Líneas 761–780: `filtrar_por_clic()`.
-- Líneas ≈1873–1925: matriz con `segmented_control` "Ver por" (Región, Subcategoría, Producto–región, P107) y `st.plotly_chart(on_select=..., selection_mode="points")`.
-- Línea 801: `PERSISTIR` (estado de widgets en `st.session_state`).
-- Líneas 1443–1530: `@st.fragment` (solo se recalcula la escena que cambió).
-- Líneas 811–958: modo presentación (`PRES`, `pres_ir`, `barra_presentacion`, `bajar_a_ancla`).
 
-**Puntos a explicar**
-- Cómo un clic en un punto de la gráfica lee `customdata` y escribe los filtros en `session_state`; Streamlit vuelve a correr el script y **todas las gráficas se actualizan con el filtro nuevo**.
-- Por qué callbacks (`on_click`, `on_select`): cambian el estado antes de que se dibujen los widgets.
-- Modo presentación: cada paso guarda pestaña, sección, filtros y escenario del simulador.
-
-**En el navegador:**
-1. Clic en una subcategoría de la matriz y ver cómo se filtra todo el tablero.
-2. Cambiar "Ver por" a P107.
-3. Iniciar la presentación y avanzar 2–3 pasos.
+**Guion de 3 min (puntos, no para leer)**
+| Tiempo | En el código | En el navegador | Qué decir |
+|---|---|---|---|
+| 0:00–0:20 | Línea 1877 (`segmented_control` "Ver por") | Plan de acción → la matriz | "La matriz es el centro del pronóstico: dónde está cada región hoy y a dónde va en 3 meses si no hacemos nada." |
+| 0:20–1:00 | `puntos_agrupados` (685) | Vista Región | Agrupa el pronóstico del modelo por región o subcategoría. La cobertura se **pondera por el valor del inventario**, para que pese más lo que más dinero tiene. `c0` = hoy (`meses_inv`), `c1` = en 3 meses (`meses_fut`, que sale de las probabilidades de la red). |
+| 1:00–1:40 | `mapa_cuadrante` (450) | Pasar el mouse por los puntos | Eje X = cobertura en meses; eje Y = demanda esperada en escala logarítmica. Los cortes dividen 4 cuadrantes (alta rotación, exceso con salida, equilibrado, estancado). Círculo hueco = hoy, círculo de color = en 3 meses, con el color del nivel. El tooltip sale de `agregar_detalle`. |
+| 1:40–2:10 | `grafica_movimiento` (675) y `ranking_movimiento` (543) | Cambiar a Subcategoría | Con más de 8 puntos el cuadrante se amontona, así que cambia a una fila por elemento sobre franjas de nivel (Bajo → Crítico). Decidimos esto por legibilidad. |
+| 2:10–2:45 | `on_select` (línea 1918) y `filtrar_por_clic` (761) | Clic en una subcategoría (ej. Botas) | El clic regresa `customdata`; el callback escribe la categoría y la subcategoría en `st.session_state`, Streamlit vuelve a correr el script y **todo el tablero se filtra**. La matriz baja sola a Producto–región. |
+| 2:45–3:00 | Rama `vista_a == "P107"` (1885) | Ver por → P107 | El mismo producto en cada región con su nivel y su acción: el modelo convertido en decisión. Pasa a Olympic. |
 
 ---
 
