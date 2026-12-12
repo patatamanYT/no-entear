@@ -1,0 +1,117 @@
+{
+  "csv": "jugadores_corregido.csv",
+  "salida": "mediocampistas_min{min}_{formato}.png",
+  "marca": "catálisis",
+  "formato": "ig",
+  "lamina": "2/3",
+  "posiciones": [
+    "DM",
+    "CM",
+    "AM",
+    "MF"
+  ],
+  "min_minutos": 600,
+  "min_solido": 900,
+  "x": {
+    "col": "interceptions",
+    "sumar": [
+      "tackles"
+    ],
+    "por90": true,
+    "eje": "RECUPERA | entradas + intercepciones por partido"
+  },
+  "y": {
+    "col": "chances_created",
+    "por90": true,
+    "eje": "CREA | pases que terminan en tiro por partido"
+  },
+  "diagonal": null,
+  "poisson": false,
+  "grupos": [
+    {
+      "clave": "completos",
+      "color": "morado",
+      "label": "RECUPERAN Y CREAN · LOS MÁS COMPLETOS",
+      "regla": "(x >= 3.0) & (y >= 1.5)"
+    },
+    {
+      "clave": "recuperan",
+      "color": "verde",
+      "label": "RECUPERAN MUCHO, CREAN POCO",
+      "regla": "(x >= 4.0) & (y < 1.5)"
+    },
+    {
+      "clave": "crean",
+      "color": "ambar",
+      "label": "CREAN MUCHO, RECUPERAN POCO",
+      "regla": "(x < 2.5) & (y >= 3.0)"
+    }
+  ],
+  "texto": {
+    "encabezado": "LIGA MX APERTURA 2026 · MEDIOCAMPISTAS",
+    "titulo": [
+      "Recuperador",
+      "vs",
+      "Creador"
+    ],
+    "pildora": "{min}+ MIN",
+    "sub1": "{n} mediocampistas con {min}+ minutos · contenciones, interiores y mediapuntas",
+    "sub2": "A la derecha: los que más balones recuperan · arriba: los que más ocasiones dan a sus compañeros",
+    "referencia": "mediocampista típico",
+    "pie": [
+      "Datos: FotMob / FootyMetrics · fase regular J1–17 · escudos: Wikipedia",
+      "Recuperar también depende del equipo: quien defiende más tiempo tiene más balones que ganar"
+    ]
+  },
+  "etiquetas_grises": [
+    "Érick Sánchez",
+    "Rubén González",
+    "Iván Tona",
+    "Rodrigo Echeverría",
+    "Danny Leyva",
+    "Fran Villalba",
+    "Luís Esteves",
+    "José Paradela",
+    "Mateo Coronel",
+    "Roberto Alvarado",
+    "Alan Cervantes",
+    "Elías Montiel",
+    "Óscar Macías",
+    "Nicolás Castro",
+    "Gilberto Mora"
+  ],
+  "filtro_equipos": [],
+  "equipo_manual": {},
+  "label_manual": {
+    "Fernando Gorriarán": [
+      -14,
+      -4,
+      "right",
+      false
+    ],
+    "Christian Rivera": [
+      12,
+      7,
+      "left",
+      false
+    ],
+    "Érick Gutiérrez": [
+      12,
+      -8,
+      "left",
+      false
+    ],
+    "Alonso Ramírez": [
+      12,
+      7,
+      "left",
+      false
+    ],
+    "Salvador Mariscal": [
+      22,
+      12,
+      "left",
+      true
+    ]
+  }
+}
