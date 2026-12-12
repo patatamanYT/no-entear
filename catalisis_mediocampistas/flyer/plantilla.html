@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrusel: Recuperador vs Creador</title>
+<meta name="claude:search" content="Storyboard de un carrusel de Instagram de siete láminas 1080×1350 sobre mediocampistas de la Liga MX Apertura 2026: quién recupera balones, quién crea ocasiones y quién hace las dos cosas. Láminas tipo flyer con fondos de color sólido, letra grande e ilustraciones planas. Un botón exporta cada lámina como PNG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --scale: .3; }
+  body { margin: 0; padding: 32px; background: #f2f3f5; font-family: system-ui, sans-serif; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .note { max-width: 70ch; margin: 0 0 24px; line-height: 1.5; }
+  .bar { display: flex; gap: 12px; margin: 0 0 24px; flex-wrap: wrap; align-items: center; }
+  .bar button, #out button { font: inherit; font-weight: 600; padding: 12px 18px; border: 0; background: #111; color: #fff; cursor: pointer; }
+  #msg { font-size: 14px; }
+  .board { display: flex; flex-wrap: wrap; gap: 20px; }
+  .cell { width: calc(1080px * var(--scale)); height: calc(1350px * var(--scale)); overflow: hidden; position: relative; }
+  .cell .slide { transform: scale(var(--scale)); transform-origin: 0 0; }
+  .cap { font-size: 13px; margin-top: 6px; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; box-sizing: border-box; }
+  #out { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  #out img { width: 216px; height: 270px; display: block; }
+  #out a, #out button { font-size: 13px; }
+  #out button { padding: 8px 12px; margin-top: 6px; }
+  /* Láminas */
+  .slide { font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-weight: 500; }
+  .slide > * { position: absolute; margin: 0; }
+  .slide .d { font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+  .slide p { line-height: 1.22; margin: 0; }
+  .slide .art > svg { width: 100%; height: 100%; display: block; }
+  .slide .foot { left: 60px; right: 60px; bottom: 60px; height: 40px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 700; }
+  .slide .foot span { width: 330px; } .slide .foot span:last-child { text-align: right; }
+  .slide .logo { font-family: Inter, Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+  .slide .foot .logo { font-size: 34px; }
+  .slide ul { list-style: none; padding: 0; }
+  .slide li { display: flex; align-items: center; gap: 24px; font-size: 44px; font-weight: 700; line-height: 1.15; margin-bottom: 44px; }
+  .slide .tk { width: 64px; height: 64px; flex: none; border: 5px solid; box-sizing: border-box; padding: 6px; }
+  .slide .tk svg { width: 100%; height: 100%; display: block; }
+  .slide .card { background: #fff; color: #16151a; }
+  .slide .card > * { position: absolute; }
+  .slide .row { left: 50px; right: 50px; display: flex; align-items: center; gap: 40px; }
+  .slide .n { font-size: 190px; line-height: 1; }
+  .slide .big { font-size: 44px; font-weight: 700; line-height: 1.12; }
+  .slide .who { font-size: 32px; margin-top: 10px; }
+  .slide .rule { left: 50px; right: 50px; height: 4px; background: #16151a; }
+</style>
+</head>
+<body>
+<h1>Recuperador vs Creador · storyboard</h1>
+<p class="note">Siete láminas para Instagram sobre los mediocampistas de la Liga MX en el Apertura 2026: casi nadie recupera balones y crea ocasiones a la vez. La portada lo dice con un mediocampista de cuatro piernas. Después vienen el dato (11 de 61), el que más recupera (Sanabria), el que más crea (Brunetta), el más completo (Óliver Torres), el caso Tigres y el cierre con la pregunta para comentar.</p>
+<div class="bar">
+  <button id="all">Exportar todas las láminas en PNG</button><span id="msg"></span>
+</div>
+<div class="board"><!--BOARD-->
+</div>
+<div id="out"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+// Exporta cada lámina a 1080×1350 en PNG. Dentro de Claude usa la descarga de la página
+// (pide confirmación); fuera de Claude descarga con un enlace normal. Las imágenes también
+// quedan abajo para guardarlas con clic derecho o pulsación larga.
+let dl = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => {}); } catch (e) {}
+const msg = document.getElementById('msg');
+async function guardar(blob, name) {
+  if (dl) {
+    try { await dl.save({ filename: name, data: blob }); return true; }
+    catch (e) { msg.textContent = e && e.code === 'declined' ? 'Descarga cancelada.' : 'No se pudo descargar aquí: guarda las imágenes de abajo con clic derecho o pulsación larga.'; return false; }
+  }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); return true; } catch (e) { return false; }
+}
+async function exportSlide(slide, i) {
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px;height:1350px;';
+  const copy = slide.cloneNode(true);
+  copy.style.transform = 'none';
+  holder.appendChild(copy);
+  document.body.appendChild(holder);
+  await document.fonts.ready;
+  const canvas = await html2canvas(copy, { width: 1080, height: 1350, scale: 1, backgroundColor: null, useCORS: true });
+  holder.remove();
+  const url = canvas.toDataURL('image/png');
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+  const name = `${String(i + 1).padStart(2, '0')}-${slide.dataset.name || 'slide'}.png`;
+  const box = document.createElement('div');
+  const img = document.createElement('img'); img.alt = name; img.src = url;
+  const b = document.createElement('button'); b.textContent = 'Guardar ' + name;
+  b.addEventListener('click', () => guardar(blob, name));
+  box.append(img, b);
+  document.getElementById('out').appendChild(box);
+  return { blob, name };
+}
+document.getElementById('all').addEventListener('click', async (e) => {
+  const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Exportando…'; msg.textContent = '';
+  document.getElementById('out').innerHTML = '';
+  const slides = [...document.querySelectorAll('.slide')];
+  const files = [];
+  try { for (let i = 0; i < slides.length; i++) files.push(await exportSlide(slides[i], i)); }
+  catch (err) { msg.textContent = 'No se pudo exportar aquí. Abre el archivo en Chrome, Safari, Edge o Firefox.'; }
+  for (const f of files) { if (!(await guardar(f.blob, f.name))) break; }
+  btn.disabled = false; btn.textContent = 'Exportar todas las láminas en PNG';
+});
+}
+</script>
+</body>
+</html>
