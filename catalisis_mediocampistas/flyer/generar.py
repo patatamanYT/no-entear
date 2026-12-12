@@ -69,7 +69,7 @@ navaja=f'''<svg viewBox="0 0 560 800" preserveAspectRatio="xMaxYMid meet">
 <g transform="rotate(-100 130 520)"><rect x="120" y="508" width="290" height="24" fill="#e9e9ef" stroke="{INK}" stroke-width="8"/></g>
 <g transform="rotate(-128 130 520)"><rect x="120" y="508" width="240" height="24" fill="#e9e9ef" stroke="{INK}" stroke-width="8"/></g>
 <g transform="rotate(-25 430 520)"><rect x="150" y="508" width="290" height="24" fill="#e9e9ef" stroke="{INK}" stroke-width="8"/></g>
-<rect x="80" y="455" width="420" height="130" rx="65" fill="#e63946" stroke="{INK}" stroke-width="8"/>
+<rect x="80" y="455" width="420" height="130" rx="65" fill="#e0603c" stroke="{INK}" stroke-width="8"/>
 <rect x="276" y="490" width="22" height="60" fill="#fff"/><rect x="257" y="509" width="60" height="22" fill="#fff"/>
 <circle cx="130" cy="520" r="14" fill="{INK}"/><circle cx="450" cy="520" r="14" fill="{INK}"/>
 </g>
