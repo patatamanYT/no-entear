@@ -410,9 +410,9 @@ pie = [p.format(**fmt) for p in T.get('pie', [])]
 if excluidos and not IG:
     pie.append(f"Sin {', '.join(excluidos)}: faltan datos")
 for i, linea in enumerate(pie[:2]):
-    fig.text(L, 0.030 - 0.016 * i, linea, family=MONO, fontsize=8.5 if IG else 9, color=C.INK_MUTED,
+    fig.text(L, 0.030 - 0.016 * i, linea, family=MONO, fontsize=9.5 if IG else 9, color=C.INK_MUTED,
              ha='left', va='baseline')
-fig.text(1 - L, 0.014, MARCA, family=MONO, fontsize=8.5 if IG else 9, color=C.INK_MUTED, ha='right', va='baseline')
+fig.text(1 - L, 0.014, MARCA, family=MONO, fontsize=9.5 if IG else 9, color=C.INK_MUTED, ha='right', va='baseline')
 if excluidos:
     print(f'Excluidos por falta de datos: {excluidos}')
 

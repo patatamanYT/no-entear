@@ -63,12 +63,12 @@ def barra(s, x, y, w, h, color):
 def fila_club(s, r, y):
     s.escudo(r.club, L + 0.02, y, alto_pt=24)
     s.texto(L + 0.05, y + 0.006, r.club, fontsize=13.5, fontweight='bold', va='center')
-    s.texto(L + 0.05, y - 0.013, f'{r.anios} · {r.n} partidos', fontsize=9.5, color=C.INK_MUTED, family=MONO,
+    s.texto(L + 0.05, y - 0.013, f'{r.anios} · {r.n} partidos', fontsize=10.5, color=C.INK_MUTED, family=MONO,
             va='center')
 
 
 # ── Lámina 4: ¿mejora a sus equipos? (mismo club, con él vs sin él) ─────────
-D = R[R.n_sin > 0].reset_index(drop=True)
+D = R[R.n_sin > 0].sort_values('n', ascending=False).reset_index(drop=True)
 mejor = D[D.ppg - D.ppg_sin >= 0.25].club.tolist()
 igual = D[(D.ppg - D.ppg_sin).abs() < 0.10].club.tolist()
 assert mejor == ['Athletico'] and set(igual) == {'Ceará', 'LDU Quito'}, (mejor, igual)
@@ -122,7 +122,7 @@ s.texto(L, 0.727, 'Pero no la sube: en sus etapas largas, el club tenía más ba
 x0, x1, vmin, vmax = 0.36, 0.88, 40, 65
 xp = lambda v: x0 + (x1 - x0) * (v - vmin) / (vmax - vmin)  # noqa: E731
 top, paso = 0.665, 0.067
-for i, r in R.iterrows():
+for i, r in R.sort_values('n', ascending=False).reset_index(drop=True).iterrows():
     y = top - i * paso
     fila_club(s, r, y)
     barra(s, x0, y, xp(r.pos) - x0, 0.026, AZUL if r.pos > r.pos_liga else NARANJA)
@@ -184,7 +184,7 @@ y = top - len(P) * paso - 0.01
 s.fig.add_artist(Line2D([L, 1 - L], [y + 0.042] * 2, transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
 s.escudo('UANL', L + 0.02, y, alto_pt=24)
 s.texto(L + 0.05, y + 0.006, 'Tigres hoy', fontsize=13.5, fontweight='bold', va='center')
-s.texto(L + 0.05, y - 0.013, 'Apertura 2026, sin Nunes', fontsize=9.5, color=C.INK_MUTED, family=MONO, va='center')
+s.texto(L + 0.05, y - 0.013, 'Apertura 2026, sin Nunes', fontsize=10.5, color=C.INK_MUTED, family=MONO, va='center')
 pct_t = 1 - (lug_t - 1) / (len(E) - 1)
 barra(s, x0, y, (x1 - x0), 0.026, '#ebe6dd')
 barra(s, x0, y, (x1 - x0) * pct_t, 0.026, AMBAR)
@@ -195,7 +195,7 @@ s.texto(L + 0.025, 0.122, 'En LDU y en su segundo año en Athletico, de los que 
 s.texto(L + 0.025, 0.093, 'En la U. Católica, de los que menos. Tigres ya llega con esa costumbre.',
         fontsize=12, color=C.INK_SUB)
 s.pie(['Datos: FotMob · recuperaciones por partido en el último tercio · temporadas donde dirigió al menos la mitad',
-       'Es el promedio de toda la temporada (incluye partidos de otros técnicos). No mide cada intento de presión.'])
+       'Promedio de toda la temporada (mezcla técnicos). En Liga MX incluye la liguilla de quien la jugó.'])
 s.guardar('carrusel/l7_presion.png')
 
 # ── Lámina 6: ataque y defensa contra su liga (mismo estilo que la 4) ────────
@@ -267,7 +267,7 @@ filas8 = [
      'Dos torneos son unos 34 partidos de liga. Sus etapas', 'buenas fueron de 35 o más.'),
 ]
 y = 0.690
-alto8 = 0.143
+alto8 = 0.128
 for col, num, sub, pill, tit, l1, l2 in filas8:
     s.fig.add_artist(Line2D([L, 1 - L], [y, y], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
     yc = y - alto8 / 2
@@ -281,6 +281,9 @@ for col, num, sub, pill, tit, l1, l2 in filas8:
     s.texto(xt, yc - 0.046, l2, fontsize=12.5, color=C.INK_SUB, va='center')
     y -= alto8
 s.fig.add_artist(Line2D([L, 1 - L], [y, y], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
+s.caja(L, 0.072, 1 - 2 * L, 0.062, color='ambar')
+s.texto(L + 0.025, 0.110, '¿Le alcanzará un año para encajar en Tigres?', fontsize=16, fontweight='heavy')
+s.texto(L + 0.025, 0.085, 'Te leemos en los comentarios.', fontsize=12.5, color=C.INK_SUB)
 s.pie(['Datos: FotMob (Liga MX y ligas de sus clubes) · Sofascore (LigaPro 2026) · solo liga',
        'Contrato de un año según César Luis Merlo (acuerdo de palabra, 19 dic 2026).'])
 s.guardar('carrusel/l8_que_esperar.png')

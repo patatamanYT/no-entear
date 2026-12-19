@@ -71,8 +71,8 @@ class Lamina:
 
     def pie(self, lineas):
         for i, s in enumerate(lineas[:2]):
-            self.fig.text(L, 0.030 - 0.016 * i, s, family=MONO, fontsize=8.5, color=C.INK_MUTED, va='baseline')
-        self.fig.text(1 - L, 0.014, MARCA, family=MONO, fontsize=8.5, color=C.INK_MUTED, ha='right',
+            self.fig.text(L, 0.030 - 0.016 * i, s, family=MONO, fontsize=9.5, color=C.INK_MUTED, va='baseline')
+        self.fig.text(1 - L, 0.014, MARCA, family=MONO, fontsize=9.5, color=C.INK_MUTED, ha='right',
                       va='baseline')
 
     def guardar(self, salida):

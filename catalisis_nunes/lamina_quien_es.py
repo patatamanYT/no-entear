@@ -190,8 +190,8 @@ fig.text(L, 0.052, f'Su etapa más larga duró {mas_larga.meses:.0f} meses. En l
          f'dirigió 20 partidos de liga o menos.', fontsize=12.5, fontweight='bold', color=C.INK, va='baseline')
 
 fig.text(L, 0.022, 'Datos: FotMob (solo liga, solo partidos que dirigió) · trayectoria y títulos: Wikipedia · '
-         'escudos: Wikipedia', family=MONO, fontsize=8, color=C.INK_MUTED, va='baseline')
-fig.text(1 - L, 0.022, MARCA, family=MONO, fontsize=8, color=C.INK_MUTED, ha='right', va='baseline')
+         'escudos: Wikipedia', family=MONO, fontsize=9.5, color=C.INK_MUTED, va='baseline')
+fig.text(1 - L, 0.022, MARCA, family=MONO, fontsize=9.5, color=C.INK_MUTED, ha='right', va='baseline')
 
 salida = 'lamina2_quien_es_nunes.png'
 plt.savefig(salida, dpi=fig.dpi, facecolor=C.BG)
