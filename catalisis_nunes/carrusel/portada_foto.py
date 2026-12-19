@@ -31,6 +31,10 @@ marco = FancyBboxPatch((0, 0), 1, 1, boxstyle='round,pad=0,rounding_size=0.04', 
                        facecolor='none', edgecolor=C.PANEL_EDGE, linewidth=1.2)
 ax.add_patch(marco)
 ax.images[0].set_clip_path(marco)
+if len(sys.argv) > 4 and sys.argv[4] == 'montaje':  # aviso visible sobre la imagen
+    ax.text(0.04, 0.03, 'FOTOMONTAJE', transform=ax.transAxes, fontsize=10, fontweight='bold', color='white',
+            ha='left', va='bottom', bbox=dict(boxstyle='round,pad=0.4,rounding_size=0.8', facecolor=C.INK,
+                                              edgecolor='none', alpha=0.85))
 
 xd = L + fw + 0.05
 datos = [('8', 'clubes en 8 años'), ('210', 'partidos de liga analizados'), ('2', 'copas con Athletico')]
