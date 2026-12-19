@@ -20,11 +20,11 @@ s.titulo(['¿Cómo encajaría', 'Tiago Nunes en Tigres?'], y=0.868, size=50, pas
 
 # Foto en marco redondeado, ancho completo, recortada a 16:10
 x0, w = L, 1 - 2 * L
-alto_fig = w * 10.8 / 16 * 10 / 13.5          # alto en fracción de figura para 16:10
+alto_fig = w * 10.8 / 16 * 9 / 13.5           # alto en fracción de figura para 16:9
 y0 = 0.765 - alto_fig
 img = Image.open(FOTO).convert('RGB')
 W, H = img.size
-objetivo = 16 / 10
+objetivo = 16 / 9
 if W / H > objetivo:
     nw = int(H * objetivo)
     img = img.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
@@ -39,18 +39,24 @@ marco = FancyBboxPatch((0, 0), 1, 1, boxstyle='round,pad=0,rounding_size=0.035',
 ax.add_patch(marco)
 ax.images[0].set_clip_path(marco)
 
+# Escudos de sus 8 clubes, en orden
+CLUBES = ['Athletico', 'Corinthians', 'Grêmio', 'Ceará', 'Sporting Cristal', 'Botafogo', 'U. Católica', 'LDU Quito']
+ye = y0 - 0.045
+for i, club in enumerate(CLUBES):
+    s.escudo(club, x0 + 0.03 + i * (w - 0.06) / (len(CLUBES) - 1), ye, alto_pt=34)
+
 # Tira de datos
 datos = [('8', 'clubes en 8 años'), ('210', 'partidos de liga analizados'), ('2', 'copas con Athletico')]
 cw = w / 3
-yd = y0 - 0.070
+yd = y0 - 0.125
 for i, (num, lab) in enumerate(datos):
     xi = x0 + i * cw
     s.texto(xi, yd, num, fontsize=40, fontweight='heavy', color=C.INK)
     s.texto(xi, yd - 0.030, lab, fontsize=12, color=C.INK_SUB)
 
-s.texto(L, yd - 0.085, 'Según César Luis Merlo, hay acuerdo de palabra por un año.', fontsize=15.5,
+s.texto(L, yd - 0.078, 'Según César Luis Merlo, hay acuerdo de palabra por un año.', fontsize=15.5,
         fontweight='medium')
-s.texto(L, yd - 0.112, '¿Quién es, cómo juegan sus equipos y qué podemos esperar?', fontsize=13.5,
+s.texto(L, yd - 0.103, '¿Quién es, cómo juegan sus equipos y qué podemos esperar?', fontsize=13.5,
         color=C.INK_SUB)
 
 t = s.texto(L, 0.090, 'Desliza →', fontsize=26, fontweight='heavy')
