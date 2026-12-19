@@ -1,6 +1,6 @@
 {
  "csv": "carrusel/etapas_estilo.csv",
- "salida": "carrusel/l6_ataque_defensa.png",
+ "salida": "carrusel/alternativas/l6_ataque_defensa_dispersion.png",
  "marca": "catálisis",
  "formato": "ig",
  "lamina": "6/8",

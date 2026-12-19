@@ -198,29 +198,89 @@ s.pie(['Datos: FotMob · recuperaciones por partido en el último tercio · temp
        'Es el promedio de toda la temporada (incluye partidos de otros técnicos). No mide cada intento de presión.'])
 s.guardar('carrusel/l7_presion.png')
 
-# ── Lámina 8: ¿qué esperar en Tigres? ────────────────────────────────────────
+# ── Lámina 6: ataque y defensa contra su liga (mismo estilo que la 4) ────────
+VERDE_P, NAR_P, GRIS_P = VERDE, NARANJA, '#a8a39a'
+O = R.sort_values('n', ascending=False).reset_index(drop=True)
+largas6 = O[O.n >= 35]
+assert ((largas6.gf > largas6.liga_g) & (largas6.gc < largas6.liga_g)).all()
+
+s = Lamina('TIAGO NUNES · CÓMO JUEGA', '6/8')
+s.titulo(['¿Ataca o', 'defiende?'], size=58, paso=0.064)
+s.texto(L, 0.752, 'Goles por partido de sus equipos contra el equipo promedio de su liga.', fontsize=14.5,
+        fontweight='medium')
+xx = L
+for c, lab in [(GRIS_P, 'PROMEDIO DE SU LIGA'), (VERDE_P, 'MEJOR QUE SU LIGA'), (NAR_P, 'PEOR QUE SU LIGA')]:
+    p = s.pildora(xx, 0.712, lab, c, size=10.5)
+    xx = s.der(p) + 0.025
+# dos columnas: goles a favor | goles en contra
+cols = [('GOLES A FAVOR', 'gf', 0.375, 0.635, True), ('GOLES EN CONTRA', 'gc', 0.695, 0.955, False)]
+vmin, vmax = 0.4, 2.0
+start, paso, gap = 0.625, 0.055, 0.047
+yrow = lambda i: start - i * paso - (gap if i >= 4 else 0)  # noqa: E731
+for tit, _, a0, a1, _ in cols:
+    s.texto((a0 + a1) / 2, start + 0.030, tit, fontsize=10.5, family=MONO, color=C.INK_SUB, ha='center')
+for i, r in O.iterrows():
+    y = yrow(i)
+    fila_club(s, r, y)
+    for _, campo, a0, a1, mas_es_mejor in cols:
+        xp_ = lambda v: a0 + (a1 - a0) * (v - vmin) / (vmax - vmin)  # noqa: E731
+        v, lg = r[campo], r.liga_g
+        bien = v > lg if mas_es_mejor else v < lg
+        col = VERDE_P if bien else NAR_P
+        xa, xb = xp_(v), xp_(lg)
+        s.fig.add_artist(Line2D([min(xa, xb), max(xa, xb)], [y, y], transform=s.fig.transFigure,
+                                color='#d8d2c7', lw=5, solid_capstyle='round'))
+        for xv, c in [(xb, GRIS_P), (xa, col)]:
+            s.fig.add_artist(Line2D([xv], [y], transform=s.fig.transFigure, marker='o', ms=12, color=c,
+                                    markeredgecolor='white', markeredgewidth=1.4))
+        lado = 1 if xa >= xb else -1
+        s.texto(xa + lado * 0.017, y, f'{v:.2f}', fontsize=11.5, fontweight='bold', color=col,
+                ha='left' if lado > 0 else 'right', va='center')
+ys = yrow(4) + 0.045
+s.fig.add_artist(Line2D([L, 1 - L], [ys, ys], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
+s.texto(L, start + 0.030, '35 PARTIDOS O MÁS', fontsize=9.5, family=MONO, color=VERDE_P, fontweight='bold')
+s.texto(L, yrow(4) + 0.030, '20 PARTIDOS O MENOS', fontsize=9.5, family=MONO, color=NAR_P,
+        fontweight='bold')
+s.caja(L, 0.075, 1 - 2 * L, 0.075, color='verde')
+s.texto(L + 0.025, 0.122, 'Cuando se quedó, sus equipos anotaron más y recibieron menos que su liga.',
+        fontsize=13, fontweight='bold')
+s.texto(L + 0.025, 0.093, 'En sus etapas cortas, casi siempre recibió más goles que el promedio.', fontsize=12,
+        color=C.INK_SUB)
+s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió · promedio de su liga en esas temporadas',
+       'En goles en contra, menos es mejor.'])
+s.guardar('carrusel/l6_ataque_defensa.png')
+
+# ── Lámina 8: ¿qué esperar en Tigres? (números grandes) ──────────────────────
+MORADO, AZUL_ = C.COLORES['morado'][0], C.COLORES['azul'][0]
 s = Lamina('TIGRES · QUÉ ESPERAR', '8/8')
 s.titulo(['¿Qué esperar', 'en Tigres?'], size=58, paso=0.064)
+s.escudo('UANL', 1 - L - 0.05, 0.845, alto_pt=78)
 s.texto(L, 0.752, 'Lo que dicen sus números y los del último torneo de Tigres.', fontsize=15, fontweight='medium')
-tarjetas = [
-    ('verde', 'YA LO TIENE', 'Un equipo que recupera arriba',
-     [f'Tigres fue {lug_t}.º de 18 en balones recuperados', 'cerca del área rival. Su LDU fue 2.º de 16.']),
-    ('morado', 'LA PIEZA CLAVE', 'Brunetta',
-     ['Participó en 14 de los 18 goles de Tigres. Ningún mediapunta', 'o extremo de la liga generó más ocasiones por partido.']),
-    ('naranja', 'EL RETO', 'Definir',
-     ['Tigres tuvo ocasiones para 25 goles y metió 18.', 'LDU 2026 (dirigió 19 de 40) falló el 65% de sus ocasiones claras.']),
-    ('azul', 'EL TIEMPO', 'Un año = unos 34 partidos',
-     ['Dos torneos de fase regular. Sus etapas buenas', 'fueron de 35 partidos o más.']),
+filas8 = [
+    (VERDE, f'{lug_t}.º', 'de 18', 'YA LO TIENE', 'Un equipo que recupera arriba',
+     'Tigres fue de los que más balones recuperaron cerca', 'del área rival. Su LDU también: 2.º de 16.'),
+    (MORADO, '14', 'de 18 goles', 'LA PIEZA CLAVE', 'Brunetta',
+     'Participó en 14 de los 18 goles de Tigres: 10 goles', 'y 4 asistencias.'),
+    (NARANJA, '18', 'de 25', 'EL RETO', 'Definir',
+     'Tigres tuvo ocasiones para 25 goles y metió 18.', 'LDU 2026 (dirigió 19 de 40) también falló de más.'),
+    (AZUL_, '34', 'partidos', 'EL TIEMPO', 'Un año de contrato',
+     'Dos torneos son unos 34 partidos de liga. Sus etapas', 'buenas fueron de 35 o más.'),
 ]
-h, gap, y = 0.128, 0.018, 0.700
-for col, pill, tit, lineas in tarjetas:
-    y -= h
-    s.caja(L, y, 1 - 2 * L, h, color=col)
-    s.pildora(L + 0.025, y + h - 0.030, pill, C.COLORES[col][0], size=10.5)
-    s.texto(L + 0.025, y + h - 0.064, tit, fontsize=20, fontweight='heavy')
-    for j, ln in enumerate(lineas):
-        s.texto(L + 0.025, y + 0.036 - j * 0.023, ln, fontsize=13, color=C.INK_SUB)
-    y -= gap
-s.pie(['Datos: FotMob (Liga MX, Brasil, Chile, Perú, Ecuador) · Sofascore (LigaPro 2026) · solo liga',
+y = 0.690
+alto8 = 0.143
+for col, num, sub, pill, tit, l1, l2 in filas8:
+    s.fig.add_artist(Line2D([L, 1 - L], [y, y], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
+    yc = y - alto8 / 2
+    s.texto(L, yc - 0.004, num, fontsize=62, fontweight='heavy', color=col, va='center')
+    s.texto(L + 0.005, yc - 0.050, sub, fontsize=11, family=MONO, color=C.INK_SUB, va='center')
+    xt = 0.33
+    s.texto(xt, yc + 0.040, C.espaciado(pill), fontsize=9.5, family=MONO, color=col, fontweight='bold',
+            va='center')
+    s.texto(xt, yc + 0.010, tit, fontsize=21, fontweight='heavy', va='center')
+    s.texto(xt, yc - 0.024, l1, fontsize=12.5, color=C.INK_SUB, va='center')
+    s.texto(xt, yc - 0.046, l2, fontsize=12.5, color=C.INK_SUB, va='center')
+    y -= alto8
+s.fig.add_artist(Line2D([L, 1 - L], [y, y], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
+s.pie(['Datos: FotMob (Liga MX y ligas de sus clubes) · Sofascore (LigaPro 2026) · solo liga',
        'Contrato de un año según César Luis Merlo (acuerdo de palabra, 19 dic 2026).'])
 s.guardar('carrusel/l8_que_esperar.png')
