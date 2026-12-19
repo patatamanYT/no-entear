@@ -55,11 +55,22 @@ for i, club in enumerate(CLUBES):
 
 if HORIZONTAL:
     yn = yc - 0.062
+    grupos = []
     for i, (num, lab) in enumerate(datos):
-        xx = L + i * w / 3
-        t = s.texto(xx, yn, num, fontsize=46, fontweight='heavy', color=C.INK)
-        s.texto(s.der(t) + 0.015, yn + 0.016, lab.replace(' en', chr(10) + 'en') if i == 0 else lab.replace(' ', chr(10), 1),
-                fontsize=12.5, color=C.INK_SUB, va='center', linespacing=1.15)
+        t = s.texto(L, yn, num, fontsize=46, fontweight='heavy', color=C.INK)
+        e = s.texto(0, yn + 0.016, lab.replace(' en', chr(10) + 'en') if i == 0 else lab.replace(' ', chr(10), 1),
+                    fontsize=12.5, color=C.INK_SUB, va='center', linespacing=1.15)
+        sep = 0.015
+        e.set_x(s.der(t) + sep)
+        grupos.append((t, e, s.der(t) - L + sep + (s.der(e) - e.get_position()[0])))
+    # Primer dato pegado al margen izquierdo, último al derecho y espacios iguales entre ellos
+    hueco = (w - sum(g[2] for g in grupos)) / (len(grupos) - 1)
+    x = L
+    for t, e, ancho in grupos:
+        dx = x - t.get_position()[0]
+        t.set_x(t.get_position()[0] + dx)
+        e.set_x(e.get_position()[0] + dx)
+        x += ancho + hueco
     ym = yn - 0.052
 else:
     ym = yc - 0.05
