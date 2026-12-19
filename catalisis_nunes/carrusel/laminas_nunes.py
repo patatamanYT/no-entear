@@ -154,8 +154,8 @@ for club, anio, f, nombre, k, t in PRES:
     r_ = Lg.recuperaciones_campo_rival_prom
     v = Lg.set_index('equipo').recuperaciones_campo_rival_prom[nombre]
     m = pd.read_csv(f'datos/nunes_{k}_partidos.csv')
-    m = m[m.temporada == t]
-    con = (m.dirigido_por_nunes == 'si').sum()
+    m = m[m.temporada == t]  # total de la temporada: todos los partidos
+    con = ((m.dirigido_por_nunes == 'si') & ~m.fecha.isin(EXCLUIR.get(k, set()))).sum()
     assert con * 2 >= len(m), (club, anio)
     P.append(dict(club=club, anios=anio, lugar=int((r_ > v).sum()) + 1, total=len(Lg), con=con, de=len(m)))
 E = pd.read_csv('datos/equipos_apertura2026.csv')
