@@ -1,0 +1,59 @@
+{
+ "csv": "carrusel/jugadores_grafico.csv",
+ "salida": "carrusel/l6_laterales.png",
+ "marca": "catálisis",
+ "formato": "ig",
+ "lamina": "6/8",
+ "posiciones": [
+  "LB",
+  "RB",
+  "LWB",
+  "RWB"
+ ],
+ "min_minutos": 600,
+ "min_solido": 600,
+ "x": {
+  "col": "entradas",
+  "sumar": [
+   "intercepciones"
+  ],
+  "por90": true,
+  "eje": "DEFENSA | entradas e intercepciones por partido"
+ },
+ "y": {
+  "col": "centros_precisos",
+  "por90": true,
+  "eje": "CENTROS | acertados por partido"
+ },
+ "diagonal": null,
+ "grupos": [
+  {
+   "clave": "centran",
+   "color": "verde",
+   "label": "0.8 CENTROS O MÁS POR PARTIDO",
+   "regla": "y >= 0.8"
+  },
+  {
+   "clave": "nocentran",
+   "color": "naranja",
+   "label": "DEFIENDEN, PERO CASI NO CENTRAN",
+   "regla": "(x >= qx2) & (y <= qy1)"
+  }
+ ],
+ "texto": {
+  "encabezado": "TIGRES · APERTURA 2026 · LAS BANDAS",
+  "titulo": [
+   "Defensa",
+   "vs",
+   "Centros"
+  ],
+  "sub1": "Garza y Mauro Laínez marcan bien, pero están entre los que menos centros aciertan",
+  "sub2": "Es la posición de Tigres que menos aporta en ataque comparada con la liga",
+  "referencia": "mediana",
+  "pie": [
+   "Datos: FotMob · fase regular J1–17 · {n} laterales y carrileros con {min}+ min y dato de centros",
+   "Centros acertados: los que llegan a un compañero, no los que se intentan"
+  ]
+ },
+ "etiquetas_grises": []
+}

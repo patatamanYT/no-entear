@@ -1,0 +1,13 @@
+{
+  "salida": "carrusel/l1_portada.png",
+  "marca": "catálisis",
+  "lamina": "1/8",
+  "carpeta_escudos": "escudos",
+  "encabezado": "TIGRES · LLEGA TIAGO NUNES",
+  "titulo": ["¿Cómo encaja", "Nunes en Tigres?"],
+  "pregunta": ["Según reporta César Luis Merlo, hay acuerdo de palabra por un año.",
+               "Revisamos sus ocho clubes y el último torneo de Tigres, solo con datos."],
+  "escudos": ["Athletico", "Corinthians", "Grêmio", "Ceará", "Sporting Cristal", "Botafogo", "U. Católica", "LDU Quito", "UANL"],
+  "pildoras": [["SU CARRERA", "8 clubes"], ["TIGRES HOY", "sin balón y con él"], ["EL PLANTEL", "quién encaja"]],
+  "pie": "Reporte: César Luis Merlo, 19 dic 2026 · Datos: FotMob, Sofascore · escudos: Wikipedia"
+}

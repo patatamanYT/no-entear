@@ -1,0 +1,57 @@
+{
+ "csv": "carrusel/jugadores_grafico.csv",
+ "salida": "carrusel/l5_brunetta.png",
+ "marca": "catálisis",
+ "formato": "ig",
+ "lamina": "5/8",
+ "posiciones": [
+  "AM",
+  "LW",
+  "RW",
+  "LM",
+  "RM"
+ ],
+ "min_minutos": 600,
+ "min_solido": 600,
+ "x": {
+  "col": "xg",
+  "por90": true,
+  "eje": "SUS OCASIONES | goles que deberían caerle por partido"
+ },
+ "y": {
+  "col": "xa",
+  "por90": true,
+  "eje": "PARA OTROS | ocasiones que genera por partido"
+ },
+ "diagonal": null,
+ "grupos": [
+  {
+   "clave": "top",
+   "color": "morado",
+   "label": "TOP 25% EN LAS DOS",
+   "regla": "(x >= qx3) & (y >= qy3)"
+  }
+ ],
+ "texto": {
+  "encabezado": "TIGRES · APERTURA 2026 · EL CREADOR",
+  "titulo": [
+   "Llega",
+   "vs",
+   "Genera"
+  ],
+  "pildora": "BRUNETTA",
+  "sub1": "Brunetta participó en 14 de los 18 goles de Tigres: 10 goles y 4 asistencias",
+  "sub2": "Ningún mediapunta o extremo de la liga le generó más ocasiones a sus compañeros",
+  "referencia": "mediana",
+  "pie": [
+   "Datos: FotMob · fase regular J1–17 · {n} mediapuntas y extremos con {min}+ min · escudos: Wikipedia",
+   "Ocasiones = goles esperados (xG). Monreal y E. Gómez suman minutos de su club anterior."
+  ]
+ },
+ "etiquetas_grises": [
+  "Diego Lainez",
+  "Diego Sánchez",
+  "Emiliano Gómez",
+  "Ricardo Monreal"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "csv": "carrusel/jugadores_grafico.csv",
+ "salida": "carrusel/l7_delantero.png",
+ "marca": "catálisis",
+ "formato": "ig",
+ "lamina": "7/8",
+ "posiciones": [
+  "ST",
+  "FW"
+ ],
+ "min_minutos": 600,
+ "min_solido": 600,
+ "x": {
+  "col": "tiros",
+  "por90": true,
+  "eje": "TIROS | por partido"
+ },
+ "y": {
+  "col": "toques_area_rival",
+  "por90": true,
+  "eje": "ÁREA | balones tocados en el área rival por partido"
+ },
+ "diagonal": null,
+ "grupos": [
+  {
+   "clave": "area",
+   "color": "verde",
+   "label": "VIVEN EN EL ÁREA",
+   "regla": "(x >= qx3) & (y >= qy3)"
+  },
+  {
+   "clave": "lejos",
+   "color": "naranja",
+   "label": "LEJOS DEL ÁREA Y CON POCOS TIROS",
+   "regla": "(x <= qx1) & (y <= qy1)"
+  }
+ ],
+ "texto": {
+  "encabezado": "TIGRES · APERTURA 2026 · EL DELANTERO",
+  "titulo": [
+   "Tiros",
+   "vs",
+   "Área"
+  ],
+  "pildora": "AGUIRRE",
+  "sub1": "Rodrigo Aguirre fue el delantero que menos balones tocó por partido en el área rival",
+  "sub2": "Además quedó entre los que menos tiran: 2 tiros por partido",
+  "referencia": "mediana",
+  "pie": [
+   "Datos: FotMob · fase regular J1–17 · {n} delanteros con {min}+ min · escudos: Wikipedia",
+   ""
+  ]
+ },
+ "etiquetas_grises": []
+}

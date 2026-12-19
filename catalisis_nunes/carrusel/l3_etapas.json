@@ -1,0 +1,23 @@
+{
+  "csv": "carrusel/etapas_grafico.csv",
+  "salida": "carrusel/l3_etapas.png",
+  "marca": "catálisis", "formato": "ig", "lamina": "3/8",
+  "min_minutos": 0, "min_solido": 0,
+  "x": {"col": "partidos", "por90": false, "decimales": 0, "eje": "PARTIDOS | de liga que dirigió en el club"},
+  "y": {"col": "ppg", "por90": false, "eje": "PUNTOS | por partido en la liga"},
+  "diagonal": null,
+  "grupos": [
+    {"clave": "largas", "color": "verde",   "label": "35 PARTIDOS O MÁS · 1.6 PUNTOS O MÁS", "regla": "x >= 35"},
+    {"clave": "cortas", "color": "naranja", "label": "20 PARTIDOS O MENOS",                  "regla": "x <= 20"}
+  ],
+  "texto": {
+    "encabezado": "TIAGO NUNES · SUS 8 CLUBES",
+    "titulo": ["Partidos", "vs", "Puntos"],
+    "sub1": "Cuando le dieron tiempo, sus equipos sumaron bien",
+    "sub2": "Cada escudo es una etapa: cuántos partidos de liga dirigió y cuántos puntos sacó por partido",
+    "referencia": "mediana",
+    "pie": ["Datos: FotMob · solo liga, solo partidos que dirigió él · escudos: Wikipedia",
+            "1.6 puntos por partido = ritmo de unos 27 puntos en un torneo de 17 partidos"]
+  },
+  "etiquetas_grises": true
+}

@@ -60,9 +60,9 @@ E = pd.DataFrame(filas)
 for _, r in E.iterrows():
     print(f"{r.club:17s} {r.meses:5.1f} meses  {r.n:3d} PJ  {'—' if r.ppg is None else round(r.ppg, 2)}")
 
-largas = E[(E.meses > 10) & E.ppg.notna()]
-cortas = E[(E.meses <= 10) & E.ppg.notna()]
-assert (largas.ppg >= 1.6).all() and (cortas.ppg < 1.6).all(), 'El texto del remate ya no cuadra con los datos'
+largas = E[E.n >= 35]
+cortas = E[E.n <= 20]
+assert len(largas) + len(cortas) == len(E) and len(cortas) == 4, 'Los grupos por partidos ya no cuadran'
 mas_larga = E.loc[E.meses.idxmax()]
 
 # ── Figura ────────────────────────────────────────────────────────────────────
@@ -120,7 +120,7 @@ fig.text(L, y0 - 0.024, 'En la Libertadores 2025 eliminó a Botafogo y São Paul
 
 # ── Línea de tiempo ──
 fig.text(L, 0.515, 'Ocho clubes en ocho años', fontsize=24, fontweight='heavy', color=C.INK, va='baseline')
-fig.text(L, 0.490, 'Cuánto duró en cada uno y cuántos puntos sacó por partido en la liga',
+fig.text(L, 0.490, 'Cuánto duró en cada club y cuántos partidos de liga dirigió',
          fontsize=13, color=C.INK_SUB, va='baseline')
 
 ax = fig.add_axes([0.255, 0.125, 0.685, 0.345])
@@ -151,8 +151,8 @@ for i, r in E.iterrows():
         ax.add_patch(Rectangle((a, i - 0.28), b - a, 0.56, facecolor=C.COLORES['gris'][1], edgecolor=GRIS,
                                hatch='////', linewidth=1.0, zorder=2))
     else:
-        col = VERDE if r.meses > 10 else NARANJA
-        txt = f'{r.ppg:.2f} pts · {r.n} PJ'
+        col = VERDE if r.n >= 35 else NARANJA
+        txt = f'{r.n} partidos'
         ax.add_patch(Rectangle((a, i - 0.28), b - a, 0.56, facecolor=col, edgecolor='none', zorder=2))
     # texto a la derecha de la barra (o a la izquierda si no cabe)
     if b + 0.08 + 1.25 < x_fin:
@@ -180,14 +180,14 @@ for i, r in E.iterrows():
 
 # Leyenda en píldoras
 xp = 0.255
-for col, lab in [(VERDE, 'más de 10 meses'), (NARANJA, '10 meses o menos')]:
+for col, lab in [(VERDE, '35 partidos o más'), (NARANJA, '20 o menos')]:
     p = fig.text(xp, 0.081, lab, fontsize=10.5, fontweight='bold', color='white', va='baseline',
                  bbox=dict(boxstyle='round,pad=0.4,rounding_size=0.8', facecolor=col, edgecolor='none'))
     xp = borde_der(p) + 0.025
 
 # Remate
-fig.text(L, 0.052, f'Su etapa más larga duró {mas_larga.meses:.0f} meses. Donde se quedó más de 10, '
-         f'sacó 1.6 o más puntos por partido.', fontsize=12.5, fontweight='bold', color=C.INK, va='baseline')
+fig.text(L, 0.052, f'Su etapa más larga duró {mas_larga.meses:.0f} meses. En la mitad de sus clubes '
+         f'dirigió 20 partidos de liga o menos.', fontsize=12.5, fontweight='bold', color=C.INK, va='baseline')
 
 fig.text(L, 0.022, 'Datos: FotMob (solo liga, solo partidos que dirigió) · trayectoria y títulos: Wikipedia · '
          'escudos: Wikipedia', family=MONO, fontsize=8, color=C.INK_MUTED, va='baseline')
