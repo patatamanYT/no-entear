@@ -6,7 +6,7 @@ import sys
 
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from estilo import Lamina, C, L, MONO  # noqa: E402
 
 AMBAR, GRIS = C.COLORES['ambar'][0], '#cfc9be'
@@ -49,7 +49,7 @@ s.fig.add_artist(__import__('matplotlib.lines', fromlist=['Line2D']).Line2D(
 s.texto(xp + 0.006, top + 0.004, f'promedio de la liga: {prom:.1f}', fontsize=9, color=C.INK_MUTED, family=MONO)
 s.pie(['Datos: FotMob · balones recuperados por partido en el último tercio · escudos: Wikipedia',
        'En los equipos que jugaron liguilla el promedio incluye esos partidos. No mide cada intento de presión.'])
-s.guardar('carrusel/l4_recuperaciones.png')
+s.guardar('carrusel/extra_tigres/l4_recuperaciones.png')
 
 # ── Lámina 8: el reto, definir ───────────────────────────────────────────────
 T = E.set_index('equipo').loc['UANL']
@@ -99,4 +99,4 @@ s.texto(L + 0.03, 0.155, 'Temporada completa: Nunes dirigió 19 de los 40 partid
         color=C.INK_SUB)
 s.pie(['Datos: FotMob (Liga MX) · Sofascore (LigaPro) · cada equipo comparado solo con su liga',
        'Los números de FotMob y Sofascore no se comparan entre sí: cada sitio calcula las ocasiones distinto.'])
-s.guardar('carrusel/l8_reto.png')
+s.guardar('carrusel/extra_tigres/l8_reto.png')

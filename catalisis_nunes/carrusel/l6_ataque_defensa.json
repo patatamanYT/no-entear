@@ -1,0 +1,55 @@
+{
+ "csv": "carrusel/etapas_estilo.csv",
+ "salida": "carrusel/l6_ataque_defensa.png",
+ "marca": "catálisis",
+ "formato": "ig",
+ "lamina": "6/8",
+ "min_minutos": 0,
+ "min_solido": 0,
+ "x": {
+  "col": "ataque",
+  "por90": false,
+  "decimales": 0,
+  "eje": "ATAQUE | % más goles a favor que el promedio de su liga"
+ },
+ "y": {
+  "col": "defensa",
+  "por90": false,
+  "decimales": 0,
+  "eje": "DEFENSA | % menos goles en contra que su liga"
+ },
+ "diagonal": null,
+ "desde_cero": false,
+ "grupos": [
+  {
+   "clave": "bien",
+   "color": "verde",
+   "label": "ANOTAN MÁS Y RECIBEN MENOS QUE SU LIGA",
+   "regla": "(x > 0) & (y > 0)"
+  },
+  {
+   "clave": "mal",
+   "color": "naranja",
+   "label": "RECIBEN MÁS QUE SU LIGA",
+   "regla": "y < 0"
+  }
+ ],
+ "texto": {
+  "encabezado": "TIAGO NUNES · CÓMO JUEGA",
+  "titulo": [
+   "Ataque",
+   "vs",
+   "Defensa"
+  ],
+  "sub1": "En sus 4 etapas largas, sus equipos anotaron más y recibieron menos que su liga",
+  "sub2": "Cada escudo es una etapa. Arriba a la derecha es mejor que el promedio en las dos cosas",
+  "referencia": "promedio de su liga",
+  "pie": [
+   "Datos: FotMob · solo liga, solo partidos que dirigió · cada etapa contra el promedio de su liga y temporada",
+   "Ej.: +40% = anotó 40% más goles por partido que el equipo promedio de su liga"
+  ]
+ },
+ "etiquetas_grises": true,
+ "ref_x": 0,
+ "ref_y": 0
+}
