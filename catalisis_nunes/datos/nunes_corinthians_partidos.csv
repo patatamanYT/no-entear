@@ -1,0 +1,39 @@
+fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes
+2020-08-12,2020,Atlético-MG,visita,2,3,1.06,2.33,45,,,si
+2020-08-15,2020,Grêmio,visita,0,0,,,52,,,si
+2020-08-19,2020,Coritiba,local,3,1,,,63,,,si
+2020-08-26,2020,Fortaleza,local,1,1,,,59,,,si
+2020-08-30,2020,São Paulo,visita,1,2,,,46,,,si
+2020-09-02,2020,Goiás,visita,2,1,,,54,,,si
+2020-09-05,2020,Botafogo,local,2,2,,,61,,,si
+2020-09-10,2020,Palmeiras,local,0,2,,,54,,,si
+2020-09-13,2020,Fluminense,visita,1,2,,,52,,,no
+2020-09-16,2020,Bahia,local,3,2,,,33,,,no
+2020-09-23,2020,Sport Recife,visita,0,1,,,52,,,no
+2020-09-30,2020,Atlético-GO,local,0,0,,,53,,,no
+2020-10-03,2020,RB Bragantino,visita,0,0,0.41,0.56,60,,,no
+2020-10-07,2020,Santos,local,1,1,,,62,,,no
+2020-10-11,2020,Ceará,visita,1,2,,,60,,,no
+2020-10-14,2020,Athletico Paranaense,visita,1,0,,,38,,,no
+2020-10-18,2020,Flamengo,local,1,5,,,39,,,no
+2020-10-21,2020,Vasco da Gama,visita,2,1,,,37,,,no
+2020-10-31,2020,Internacional,local,1,0,,,35,,,no
+2020-11-07,2020,Atlético-GO,visita,1,1,,,54,,,no
+2020-11-14,2020,Atlético-MG,local,1,2,,,34,,,no
+2020-11-22,2020,Grêmio,local,0,0,,,32,,,no
+2020-11-25,2020,Coritiba,visita,1,0,,,47,,,no
+2020-12-02,2020,Fortaleza,visita,0,0,,,55,,,no
+2020-12-13,2020,São Paulo,local,1,0,,,38,,,no
+2020-12-21,2020,Goiás,local,2,1,,,64,,,no
+2020-12-27,2020,Botafogo,visita,2,0,,,54,,,no
+2021-01-13,2020,Fluminense,local,5,0,2.04,0.75,57,,,no
+2021-01-18,2020,Palmeiras,visita,0,4,,,44,,,no
+2021-01-21,2020,Sport Recife,local,3,0,,,61,,,no
+2021-01-25,2020,RB Bragantino,local,0,2,0.51,1.59,59,,,no
+2021-01-28,2020,Bahia,visita,1,2,,,58,,,no
+2021-02-03,2020,Ceará,local,2,1,,,35,,,no
+2021-02-10,2020,Athletico Paranaense,local,3,3,2.51,1.62,44,,,no
+2021-02-14,2020,Flamengo,visita,1,2,,,34,,,no
+2021-02-17,2020,Santos,visita,0,1,,,54,,,no
+2021-02-21,2020,Vasco da Gama,local,0,0,,,67,,,no
+2021-02-25,2020,Internacional,visita,0,0,,,47,,,no

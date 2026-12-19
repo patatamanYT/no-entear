@@ -1,0 +1,81 @@
+fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes
+2025-02-16,2025,Vinotinto del Ecuador,local,0,0,,,69,,,no
+2025-02-22,2025,Independiente del Valle,visita,1,1,,,45,,,no
+2025-03-01,2025,Orense,local,4,0,,,61,,,no
+2025-03-08,2025,Delfín,local,3,0,,,59,,,no
+2025-03-16,2025,Emelec,visita,0,1,,,64,,,no
+2025-03-29,2025,Deportivo Cuenca,visita,2,1,,,63,,,no
+2025-04-14,2025,Mushuc Runa,visita,0,1,,,67,,,no
+2025-04-18,2025,Aucas,local,3,1,,,45,,,no
+2025-04-26,2025,Manta,visita,1,1,,,50,,,no
+2025-05-03,2025,El Nacional,local,2,2,,,65,,,no
+2025-05-10,2025,CSD Macará,visita,1,0,,,50,,,no
+2025-05-19,2025,Libertad,local,1,1,,,58,,,no
+2025-05-24,2025,Universidad Católica,visita,1,3,,,50,,,no
+2025-05-31,2025,Técnico Universitario,local,3,2,,,78,,,no
+2025-06-14,2025,Vinotinto del Ecuador,visita,2,1,,,72,,,si
+2025-06-18,2025,Barcelona SC,local,3,1,,,64,,,si
+2025-06-22,2025,Independiente del Valle,local,1,1,,,58,,,si
+2025-06-28,2025,Orense,visita,1,2,,,63,,,si
+2025-07-06,2025,Delfín,visita,4,0,,,49,,,si
+2025-07-12,2025,Emelec,local,2,0,,,57,,,si
+2025-07-20,2025,Deportivo Cuenca,local,2,2,,,64,,,si
+2025-07-24,2025,Barcelona SC,visita,1,0,,,46,,,si
+2025-08-03,2025,Mushuc Runa,local,2,1,,,67,,,si
+2025-08-09,2025,Aucas,visita,0,1,,,70,,,si
+2025-08-17,2025,Manta,local,1,1,,,66,,,si
+2025-08-24,2025,El Nacional,visita,0,1,,,64,,,si
+2025-08-30,2025,CSD Macará,local,1,1,,,52,,,si
+2025-09-12,2025,Libertad,visita,1,0,,,53,,,si
+2025-09-21,2025,Universidad Católica,local,2,4,,,56,,,si
+2025-09-28,2025,Técnico Universitario,visita,3,1,,,38,,,si
+2025-10-04,2025,Universidad Católica,visita,2,2,,,51,,,si
+2025-10-17,2025,Barcelona SC,local,3,0,,,56,,,si
+2025-11-04,2025,Orense,local,4,0,,,57,,,si
+2025-11-08,2025,Libertad,local,3,1,,,55,,,si
+2025-11-23,2025,Barcelona SC,visita,2,2,,,38,,,si
+2025-11-28,2025,Independiente del Valle,local,2,1,,,68,,,si
+2025-12-06,2025,Orense,visita,1,2,,,58,,,si
+2025-12-10,2025,Independiente del Valle,visita,0,0,,,48,,,si
+2025-12-14,2025,Libertad,visita,1,2,,,47,,,si
+2025-12-21,2025,Universidad Católica,local,2,0,,,43,,,si
+2026-02-20,2026,Orense,visita,2,1,,,39,,,si
+2026-03-01,2026,CSD Macará,local,0,2,,,55,,,si
+2026-03-07,2026,Libertad,visita,1,2,,,49,,,si
+2026-03-14,2026,Universidad Católica,local,1,1,,,46,,,si
+2026-03-17,2026,Leones del Norte,visita,2,0,,,50,,,si
+2026-03-21,2026,Manta,local,1,0,,,60,,,si
+2026-04-03,2026,Barcelona SC,local,0,2,,,66,,,si
+2026-04-10,2026,Delfín,visita,0,1,,,72,,,si
+2026-04-19,2026,Independiente del Valle,visita,2,0,,,30,,,si
+2026-04-22,2026,Aucas,local,0,0,,,50,,,si
+2026-04-25,2026,Emelec,visita,0,1,,,54,,,si
+2026-05-02,2026,Guayaquil City,local,1,0,,,47,,,si
+2026-05-11,2026,Mushuc Runa,visita,3,1,,,42,,,si
+2026-05-15,2026,Técnico Universitario,local,2,1,,,72,,,si
+2026-05-23,2026,Deportivo Cuenca,visita,1,1,,,44,,,si
+2026-07-01,2026,Orense,local,3,0,,,47,,,si
+2026-07-05,2026,CSD Macará,visita,0,1,,,60,,,si
+2026-07-12,2026,Libertad,local,0,0,,,66,,,si
+2026-07-15,2026,Universidad Católica,visita,0,1,,,44,,,si
+2026-07-18,2026,Leones del Norte,local,0,1,,,60,,,no
+2026-07-22,2026,Manta,visita,1,1,,,29,,,no
+2026-07-26,2026,Barcelona SC,visita,1,0,,,37,,,no
+2026-08-03,2026,Delfín,local,2,1,,,74,,,no
+2026-08-07,2026,Independiente del Valle,local,0,2,,,70,,,no
+2026-08-16,2026,Aucas,visita,1,0,,,42,,,no
+2026-08-23,2026,Emelec,local,2,0,,,60,,,no
+2026-08-29,2026,Guayaquil City,visita,1,2,,,57,,,no
+2026-09-01,2026,Mushuc Runa,local,0,0,,,61,,,no
+2026-09-04,2026,Técnico Universitario,visita,3,1,,,63,,,no
+2026-09-12,2026,Deportivo Cuenca,local,1,1,,,68,,,no
+2026-09-20,2026,Universidad Católica,local,2,1,,,53,,,no
+2026-10-11,2026,Barcelona SC,local,2,1,,,61,,,no
+2026-10-17,2026,Aucas,visita,1,1,,,61,,,no
+2026-10-24,2026,CSD Macará,local,1,2,,,67,,,no
+2026-11-01,2026,Independiente del Valle,visita,0,2,,,45,,,no
+2026-11-08,2026,Barcelona SC,visita,1,1,,,54,,,no
+2026-11-22,2026,Aucas,local,0,1,,,70,,,no
+2026-11-28,2026,CSD Macará,visita,2,0,,,50,,,no
+2026-12-05,2026,Independiente del Valle,local,2,1,,,54,,,no
+2026-12-13,2026,Universidad Católica,visita,2,1,,,37,,,no
