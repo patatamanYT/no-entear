@@ -2,7 +2,7 @@
 
 Fecha: 19 dic 2026 · Rama: `claude/loving-brown-rni1mq` · Carpeta: `catalisis_nunes/`
 
-Este documento es para que otra persona o IA **revise el análisis y el carrusel** sin la
+Este documento es para que otra persona o IA **revise el análisis y el carrusel** (versión 3, centrada en Nunes: ver sección 5) sin la
 conversación original. Explica qué se pidió, qué hay en los datos, qué se concluyó y con qué
 números, qué está hecho, qué falta y qué conviene revisar con más cuidado.
 
@@ -147,47 +147,58 @@ Percentil por 90 minutos, mínimo 600 minutos (450 para Ozziel, Loroña y G. Mar
 
 ---
 
-## 5. Carrusel: plan y estado
+## 5. Carrusel actual (versión 3, centrada en Nunes)
 
-| # | Lámina | Estado |
-|---|---|---|
-| 1 | Portada: ¿Cómo encaja Nunes en Tigres? (citar "según reportan…") | Pendiente |
-| 2 | ¿Quién es Tiago Nunes? (logros + línea de tiempo de 8 clubes) | **Hecha** (`lamina2_quien_es_nunes_1080.png`) |
-| 3 | Con tiempo funciona, y defiende bien | Pendiente |
-| 4 | Tigres ya presiona arriba (recuperaciones en tercio final, Tigres vs. liga) | Pendiente |
-| 5 | Brunetta vs. la liga (xA vs. xG, con escudos) | Pendiente |
-| 6 | El hueco son los laterales (xA/centros vs. defensa) | Pendiente |
-| 7 | El delantero (tiros vs. recuperaciones arriba) | Pendiente |
-| 8 | El mismo problema: genera pero no define (LDU 2026 y Tigres, cada uno vs. su liga) | Pendiente |
+**Objetivo del usuario:** presentar al nuevo técnico. Que la gente lo conozca, vea cómo juegan sus
+equipos y qué se puede esperar de Tigres con él. **No** es un análisis del plantel de Tigres: Tigres
+solo aparece como contexto (lámina 7, como referencia, y lámina 8).
 
-Además: caption pendiente (ver `references/caption.md` de la skill). Foto de Nunes pendiente:
-se propuso ponerla arriba a la derecha de la lámina 2. Candidata: `Tiago Nunes 2021.png`
-(Wikimedia Commons); **falta revisar la licencia y poner el crédito**. No usar la imagen de
-Superdeportivo de la captura.
+| # | Archivo (`carrusel/`) | Título | Mensaje | Cómo se genera |
+|---|---|---|---|---|
+| 1 | `l1_portada_1080.png` | Tiago Nunes llega a Tigres | ¿Quién es, cómo juega, qué esperar? | `portada.py` de la skill + `l1_portada.json` |
+| 2 | `l2_quien_es_1080.png` | ¿Quién es Tiago Nunes? | Títulos, Libertadores 2025, 8 clubes con partidos dirigidos | `lamina_quien_es.py` |
+| 3 | `l3_etapas_1080.png` | Partidos vs Puntos | 35+ partidos → 1.6+ pts/partido; 20 o menos → peor | `grafico.py` de la skill + `l3_etapas.json` |
+| 4 | `l4_mejora_1080.png` | ¿Mejora a sus equipos? | Mismo club con él vs otros técnicos: solo Athletico claramente mejor | `laminas_nunes.py` |
+| 5 | `l5_balon_1080.png` | Sus equipos tienen el balón | 7/8 por encima del 50% de su liga, pero no sube la posesión del club | `laminas_nunes.py` |
+| 6 | `l6_ataque_defensa_1080.png` | ¿Ataca o defiende? | Etapas largas: anota más y recibe menos que su liga | `laminas_nunes.py` |
+| 7 | `l7_presion_1080.png` | ¿Presiona arriba? | Depende: LDU 2.º, Athletico 2019 4.º, UC 2024 13.º; Tigres hoy 2.º | `laminas_nunes.py` |
+| 8 | `l8_que_esperar_1080.png` | ¿Qué esperar en Tigres? | 2.º recuperando · Brunetta 14/18 · 18 goles de 25 esperados · un año = 34 partidos | `laminas_nunes.py` |
 
----
+Para regenerar (desde `catalisis_nunes/`):
+```bash
+python lamina_quien_es.py datos && cp lamina2_quien_es_nunes*.png carrusel/   # renombrar a l2_quien_es*
+python carrusel/laminas_nunes.py
+python <skill>/scripts/grafico.py carrusel/l3_etapas.json
+python <skill>/scripts/portada.py carrusel/l1_portada.json
+```
+`carrusel/estilo.py` replica el sistema visual de la skill para las láminas de barras.
+`carrusel/grafico_local.py` es una copia de `grafico.py` con líneas de referencia fijas (`ref_x`/`ref_y`).
+`carrusel/extra_tigres/` y `carrusel/alternativas/` son versiones descartadas; no forman parte del carrusel.
 
-## 6. Qué revisar con más cuidado (posibles puntos débiles)
+**Reacción del usuario:** le gustó la 4. Pidió rehacer la 6 (antes era dispersión) y la 8 (antes eran
+cajas de texto); ya están rehechas, sin su visto bueno final.
 
-1. **El corte de 10 meses en la lámina 2.** Sporting Cristal queda en 11.3 meses porque se tomó
-   como inicio el **1 dic 2022** (la nota dice "dic 2022"; Wikipedia: nombrado el 17 nov 2022; su
-   primer partido de liga fue el 5 feb 2023). Si se mide desde el primer partido, Cristal queda en
-   ~9 meses y el remate "donde se quedó más de 10…" cambia. Lo mismo con Corinthians: se tomó
-   **1 ene 2020** como inicio aproximado. ¿Conviene medir en partidos dirigidos en lugar de meses?
-2. **"Ocho clubes en ocho años"** (2018–2026) y **"46 años"**: verificar.
-3. **Ceará** se agregó al final. El usuario pasó el archivo (38 partidos; los goles cuadran con la
-   tabla 2021), pero no tiene `nota_ceara.md` de procedencia como las demás etapas.
-4. **"Recuperaciones en campo rival"** en realidad es **tercio final**. Revisar que el texto
-   publicado diga "cerca del área rival" o "en el último tercio", no "en campo rival".
-5. **Percentiles de jugadores:** los vacíos se excluyen. Si un vacío en realidad es 0 (p. ej.
-   recuperaciones en tercio final de un central), el percentil de los demás queda inflado.
-6. **Minutos mezclados** de Monreal y E. Gómez (incluyen Necaxa y Puebla).
-7. **Comparar entre ligas:** las posesiones y los goles se comparan **contra su propia liga**, nunca
-   entre ligas. El xG de Sofascore no es comparable con el de FotMob.
-8. **"PJ"** en la lámina 2: ¿es lo bastante claro para un aficionado o mejor "partidos"?
-9. **Datos sin verificar que no deben publicarse todavía:** que Botafogo era el campeón vigente de
-   la Libertadores 2024; el anuncio oficial de Tigres; las comparaciones de estilo del hilo
-   (Sampaoli, Diniz…).
-10. Lo que **no se puede medir** con estos datos: presión real (PPDA, presiones), conducciones,
-    pases progresivos, velocidad de los centrales, xG de los equipos de Nunes (salvo Botafogo).
-    Cualquier afirmación sobre "intensidad" o jugadores "fríos" no tiene respaldo.
+**Pendiente:** foto de Nunes en la lámina 2 (candidata `Tiago Nunes 2021.png` de Wikimedia Commons;
+revisar licencia y crédito), caption (ver `references/caption.md` de la skill).
+
+## 6. Qué revisar (pedido: oportunidades de mejora)
+
+**Contenido / datos**
+1. Lámina 4: "con otros técnicos" mezcla periodos distintos (antes y después de él) y muestras chicas
+   (Corinthians 8, Grêmio 7, Botafogo 5). ¿Se entiende sin malinterpretar?
+2. Lámina 5: la posesión del club "sin él" incluye otros técnicos de las mismas temporadas. Ceará es
+   la única etapa bajo 50%.
+3. Lámina 6: el promedio de liga está ponderado por los partidos que dirigió en cada temporada.
+4. Lámina 7: recuperaciones = **último tercio**, promedio de temporada completa (mezcla técnicos).
+   Solo se muestran temporadas donde dirigió al menos la mitad. Perú 2023 no tiene el dato.
+5. Lámina 8: "LDU 2026 también falló de más" usa Sofascore (temporada completa, 19/40 con él).
+   "Un año = 34 partidos" depende del reporte de Merlo (acuerdo de palabra, no oficial).
+6. Lo que **no** se puede medir con estos datos: sistema táctico, presión real (PPDA), uso de
+   laterales. No afirmar nada de eso.
+7. Exclusiones: por club, no por fecha (bug corregido: el 30-08-2025 hubo partido de LDU y de la UC).
+
+**Diseño / lenguaje**
+8. Lenguaje de aficionado y **sin dobles sentidos** (español de México). Revisar cada título y nota.
+9. Consistencia entre láminas: 2, 4, 5, 6 y 7 usan filas con escudo; 3 es dispersión; 8 números grandes.
+10. Legibilidad en celular (1080×1350): tamaños de letra de pies y etiquetas mono.
+11. ¿Sobra o falta alguna lámina para el objetivo "conocer al técnico"?
