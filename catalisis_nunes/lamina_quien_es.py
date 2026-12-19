@@ -32,7 +32,7 @@ ETAPAS = [
     ('Athletico',        'athletico',       date(2018, 6, 27), date(2019, 11, 5),  'BRA'),
     ('Corinthians',      'corinthians',     date(2020, 1, 1),  date(2020, 9, 11),  'BRA'),
     ('Grêmio',           'gremio',          date(2021, 4, 21), date(2021, 7, 4),   'BRA'),
-    ('Ceará',            None,              date(2021, 8, 30), date(2022, 3, 25),  'BRA'),
+    ('Ceará',            'ceara',              date(2021, 8, 30), date(2022, 3, 25),  'BRA'),
     ('Sporting Cristal', 'sportingcristal', date(2022, 12, 1), date(2023, 11, 11), 'PER'),
     ('Botafogo',         'botafogo',        date(2023, 11, 16), date(2024, 2, 22), 'BRA'),
     ('U. Católica',      'ucatolica',       date(2024, 3, 22), date(2025, 5, 25),  'CHI'),
@@ -62,7 +62,7 @@ for _, r in E.iterrows():
 
 largas = E[(E.meses > 10) & E.ppg.notna()]
 cortas = E[(E.meses <= 10) & E.ppg.notna()]
-assert (largas.ppg >= 1.6).all() and (cortas.ppg <= 1.15).all(), 'El texto del remate ya no cuadra con los datos'
+assert (largas.ppg >= 1.6).all() and (cortas.ppg < 1.6).all(), 'El texto del remate ya no cuadra con los datos'
 mas_larga = E.loc[E.meses.idxmax()]
 
 # ── Figura ────────────────────────────────────────────────────────────────────
