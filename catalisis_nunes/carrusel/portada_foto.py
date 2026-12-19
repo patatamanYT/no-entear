@@ -37,7 +37,7 @@ if len(sys.argv) > 4 and sys.argv[4] == 'montaje':  # aviso visible sobre la ima
             fontweight='bold', color='white', ha='left', va='bottom',
             bbox=dict(boxstyle='round,pad=0.4,rounding_size=0.8', facecolor=C.INK, edgecolor='none', alpha=0.85))
 
-datos = [('8', 'clubes en 8 años'), ('210', 'partidos de liga analizados'), ('2', 'copas con Athletico')]
+datos = [('8', 'clubes en 8 años'), ('210', 'partidos de liga analizados'), ('7', 'títulos como técnico')]
 if not HORIZONTAL:
     xd = L + fw + 0.05
     for i, (num, lab) in enumerate(datos):
@@ -58,7 +58,7 @@ if HORIZONTAL:
     for i, (num, lab) in enumerate(datos):
         xx = L + i * w / 3
         t = s.texto(xx, yn, num, fontsize=46, fontweight='heavy', color=C.INK)
-        s.texto(s.der(t) + 0.015, yn + 0.016, lab.replace(' ', chr(10), 1) if i else lab.replace(' en', chr(10) + 'en'),
+        s.texto(s.der(t) + 0.015, yn + 0.016, lab.replace(' en', chr(10) + 'en') if i == 0 else lab.replace(' ', chr(10), 1),
                 fontsize=12.5, color=C.INK_SUB, va='center', linespacing=1.15)
     ym = yn - 0.052
 else:
