@@ -20,11 +20,11 @@ s.titulo(['¿Cómo encajaría', 'Tiago Nunes en Tigres?'], y=0.868, size=50, pas
 
 # Foto en marco redondeado, ancho completo, recortada a 16:10
 x0, w = L, 1 - 2 * L
-alto_fig = w * 10.8 / 16 * 9 / 13.5           # alto en fracción de figura para 16:9
+alto_fig = w * 10.8 / 2 / 13.5                # alto en fracción de figura para 2:1
 y0 = 0.765 - alto_fig
 img = Image.open(FOTO).convert('RGB')
 W, H = img.size
-objetivo = 16 / 9
+objetivo = 2.0
 if W / H > objetivo:
     nw = int(H * objetivo)
     img = img.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
@@ -41,14 +41,15 @@ ax.images[0].set_clip_path(marco)
 
 # Escudos de sus 8 clubes, en orden
 CLUBES = ['Athletico', 'Corinthians', 'Grêmio', 'Ceará', 'Sporting Cristal', 'Botafogo', 'U. Católica', 'LDU Quito']
-ye = y0 - 0.045
+s.caja(x0, y0 - 0.098, w, 0.082, color=None, lw=1.1)
+ye = y0 - 0.057
 for i, club in enumerate(CLUBES):
-    s.escudo(club, x0 + 0.03 + i * (w - 0.06) / (len(CLUBES) - 1), ye, alto_pt=34)
+    s.escudo(club, x0 + 0.055 + i * (w - 0.11) / (len(CLUBES) - 1), ye, alto_pt=50)
 
 # Tira de datos
 datos = [('8', 'clubes en 8 años'), ('210', 'partidos de liga analizados'), ('2', 'copas con Athletico')]
 cw = w / 3
-yd = y0 - 0.125
+yd = y0 - 0.160
 for i, (num, lab) in enumerate(datos):
     xi = x0 + i * cw
     s.texto(xi, yd, num, fontsize=40, fontweight='heavy', color=C.INK)
