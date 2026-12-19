@@ -16,7 +16,7 @@ CREDITO = sys.argv[2] if len(sys.argv) > 2 else 'Imagen: Bolavip'
 SALIDA = sys.argv[3] if len(sys.argv) > 3 else 'carrusel/l1_portada.png'
 
 s = Lamina('TIGRES · EL POSIBLE NUEVO TÉCNICO', '1/8')
-s.titulo(['¿Cómo encajaría', 'Tiago Nunes en Tigres?'], y=0.868, size=50, paso=0.058)
+s.titulo(['¿Quién es Tiago Nunes', 'y cómo encajaría en Tigres?'], y=0.868, size=50, paso=0.058)
 
 # Foto en marco redondeado, ancho completo, recortada a 16:10
 x0, w = L, 1 - 2 * L
@@ -62,7 +62,7 @@ s.texto(L, yd - 0.103, '¿Quién es, cómo juegan sus equipos y qué podemos esp
 
 t = s.texto(L, 0.090, 'Desliza →', fontsize=26, fontweight='heavy')
 xp = s.der(t) + 0.035
-for etiqueta, desc in [('QUIÉN ES', 'títulos y clubes'), ('CÓMO JUEGA', 'balón, gol y presión'),
+for etiqueta, desc in [('SU CARRERA', 'títulos y clubes'), ('CÓMO JUEGA', 'balón, gol y presión'),
                        ('QUÉ ESPERAR', 'en Tigres')]:
     p = s.pildora(xp, 0.093, etiqueta, C.INK, size=12.5)
     d = s.texto(xp, 0.064, desc, fontsize=10.5, color=C.INK_SUB)

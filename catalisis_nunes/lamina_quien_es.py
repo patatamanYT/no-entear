@@ -86,13 +86,13 @@ def borde_der(t):
 t = fig.text(L, 0.955, MARCA, fontsize=17, fontweight='heavy', color=C.INK, va='baseline')
 xm = borde_der(t)
 fig.text(xm + 0.008, 0.955, '|', fontsize=15, color='#c8c2b7', va='baseline')
-fig.text(xm + 0.024, 0.956, C.espaciado('TIGRES · EL NUEVO TÉCNICO'), family=MONO, fontsize=10.5,
+fig.text(xm + 0.024, 0.956, C.espaciado('TIGRES · EL POSIBLE NUEVO TÉCNICO'), family=MONO, fontsize=10.5,
          color=C.INK_SUB, va='baseline')
 fig.text(1 - L, 0.955, LAMINA, family=MONO, fontsize=11, color=C.INK_SUB, ha='right', va='baseline')
 
 # Título
-fig.text(L - 0.004, 0.872, '¿Quién es', fontsize=66, fontweight='heavy', color=C.VS_GRIS, va='baseline')
-fig.text(L - 0.004, 0.800, 'Tiago Nunes?', fontsize=66, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L - 0.004, 0.872, 'Tiago Nunes,', fontsize=66, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L - 0.004, 0.800, 'club por club', fontsize=66, fontweight='heavy', color=C.VS_GRIS, va='baseline')
 fig.text(L, 0.758, 'Brasileño, 46 años. Empezó como preparador físico y llegó a primera',
          fontsize=17, color=C.INK, fontweight='medium', va='baseline')
 fig.text(L, 0.733, 'como interino en Athletico, en 2018.',
@@ -189,7 +189,7 @@ for col, lab in [(VERDE, '35 partidos o más'), (NARANJA, '20 o menos')]:
 fig.text(L, 0.052, f'Su etapa más larga duró {mas_larga.meses:.0f} meses. En la mitad de sus clubes '
          f'dirigió 20 partidos de liga o menos.', fontsize=12.5, fontweight='bold', color=C.INK, va='baseline')
 
-fig.text(L, 0.022, 'Datos: FotMob (solo liga, solo partidos que dirigió) · trayectoria y títulos: Wikipedia · '
+fig.text(L, 0.022, 'Datos: FotMob (solo liga) · trayectoria, títulos y '
          'escudos: Wikipedia', family=MONO, fontsize=9.5, color=C.INK_MUTED, va='baseline')
 fig.text(1 - L, 0.022, MARCA, family=MONO, fontsize=9.5, color=C.INK_MUTED, ha='right', va='baseline')
 
