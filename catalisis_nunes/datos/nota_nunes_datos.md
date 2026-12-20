@@ -123,3 +123,69 @@ de liga, no una etapa suya.
 - `liga_chile_2025_equipos.csv`: se agregaron `big_chances_sofascore`, `big_chances_falladas_sofascore`, `tiros_prom_sofascore`, `tiros_a_puerta_prom_sofascore` del video de Jaime de Stats → Teams de la Liga de Primera 2025.
 - xG en Sofascore: existe en la pantalla de liga Stats → Teams de la LigaPro 2026, pero Jaime verificó el 19 dic 2026 que la categoría "Expected goals (xG)" no aparece en Chile 2025 ni en las demás ligas revisadas (LigaPro 2025, Chile 2024, Perú 2023), ni en las páginas de equipo de LDU y Universidad Católica. Por eso el xG de liga sudamericana solo quedó en LigaPro 2026.
 - La tabla de Brasil 2024 y la de Perú 2023 se corroboraron con capturas de FotMob que envió Jaime el 19 dic 2026 (Cristal: 64 GF / 31 GC en 2023, coincide con el archivo).
+
+## Actualización 19 dic 2026 — formación por partido y jugadores de tres etapas
+
+### Formación (`formacion` en los 8 `nunes_*_partidos.csv`)
+
+- Columna agregada al final de cada archivo de partidos, para todas las filas
+  (no solo `dirigido_por_nunes=si`), tomada de la alineación publicada por
+  FotMob en la página de cada partido (JSON embebido, `lineup.formation` del
+  equipo de Nunes). No se infirió ninguna formación desde posiciones.
+- Cobertura: 403/404 filas. Athletico 76/76, Botafogo 38/38, Ceará 38/38,
+  Corinthians 38/38, Grêmio 38/38, LDU Quito 80/80, U. Católica 60/60,
+  Sporting Cristal 35/36. El único blanco es el Cristal–Alianza Lima del
+  5 feb 2023, ganado 3-0 por walkover (no se jugó; FotMob no publica
+  formación). Entre los partidos dirigidos por Nunes la cobertura es la
+  misma: solo falta ese walkover (35/36 en Cristal, 100% en el resto).
+- Los valores, filas y orden preexistentes no cambiaron (verificado por
+  comparación de valores parseados contra una copia previa); solo se
+  normalizaron los saltos de línea a LF en algunos archivos.
+
+### Jugadores por temporada (`jugadores_ldu_2025.csv`, `jugadores_athletico_2019.csv`, `jugadores_sportingcristal_2023.csv`)
+
+- Solo liga, solo ese club y esa temporada, todos los jugadores con
+  minutos > 0, ordenados por minutos descendente: LDU 2025 = 30 jugadores,
+  Athletico 2019 = 36, Sporting Cristal 2023 = 33.
+- Método LDU/Athletico: suma partido a partido del `playerStats` de FotMob
+  (minutos, goles, asistencias, regates exitosos, recuperaciones, centros
+  precisos, pases clave = chances creadas, tiros). Cuando una estadística
+  no aparece para un jugador que jugó (p. ej. tiros o regates), FotMob la
+  omite porque el valor es 0; se sumó como 0. Validado contra las listas de
+  temporada de FotMob (goles/asistencias/minutos/pases clave): coinciden
+  salvo jugadores que cambiaron de club a mitad de temporada, cuyas listas
+  de temporada incluyen su otro club (p. ej. Jeison Medina y Josué Cuero en
+  LDU; Pedro Henrique y Éverton en Athletico) — en los CSV va solo lo del
+  club de Nunes.
+- Identidades corregidas en Athletico 2019 (errores de FotMob en
+  `playerStats`, verificados contra alineaciones y listas de temporada):
+  "Maicon" (id 19397) es Madson; "Vitor Naum" (id 0) es Vitinho;
+  "Everton Felipe" (id 535934) es Éverton; "Bruno Moura" (id 850354) es
+  Bruno Guimarães. Fusionados, los totales coinciden exactos con las listas
+  de temporada de FotMob (Madson 2,340 min/5 goles; Vitinho 695/2).
+- Cristal 2023: FotMob no publica `playerStats` en los 18 partidos del
+  Clausura (sí en 17 del Apertura), así que `regates_exitosos`,
+  `recuperaciones`, `centros_precisos`, `pases_clave` y `tiros` van en
+  blanco para todos (no se mezcló un parcial del Apertura como si fuera
+  temporada completa). Minutos: `playerStats` en el Apertura + derivados de
+  los eventos de sustitución en el Clausura (en el Apertura ese método
+  difiere ~1% del minuto oficial de FotMob, así que los minutos del
+  Clausura son aproximados a ese nivel). Goles y asistencias: de los eventos
+  de gol de cada partido; coinciden exactos con las listas de temporada de
+  FotMob (Brenner 13, Hohberg 11, etc.). El walkover 3-0 no aporta minutos
+  ni goles de jugador.
+- Características (perfil FotMob de cada jugador, extractos en
+  `raw/profiles/`): `pie_dominante`, `altura_cm`, `nacionalidad` y
+  `posicion_especifica`. Cobertura: pie 23/30 LDU, 34/36 Athletico, 32/33
+  Cristal; altura 28/30, 36/36, 32/33; nacionalidad 30/30, 36/36, 33/33.
+  Blanco = FotMob no lo publica para ese jugador; no se adivinó nada.
+- `posicion`/`posicion_especifica`: posición de titular más frecuente de esa
+  temporada según la grilla de alineación de FotMob (código corto tipo
+  RB/CB/ST y etiqueta en español); para quien nunca fue titular se usó la
+  posición principal de su perfil FotMob. `edad`: edad al primer partido de
+  liga del club esa temporada (LDU 16 feb 2025, Athletico 28 abr 2019,
+  Cristal 5 feb 2023), desde la fecha de nacimiento del perfil FotMob.
+- Reconciliación de goles (suma de jugadores + autogoles a favor = GF del
+  equipo en liga): LDU 2025: 65 + 3 = 68. Athletico 2019: 49 + 2 = 51.
+  Cristal 2023: 60 + 1 = 61 en partidos jugados (+3 del walkover = 64 GF de
+  la tabla). Sin diferencias sin explicar.

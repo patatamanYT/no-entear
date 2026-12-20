@@ -1,0 +1,34 @@
+jugador,posicion,posicion_especifica,edad,minutos,goles,asistencias,regates_exitosos,recuperaciones,centros_precisos,pases_clave,tiros,pie_dominante,altura_cm,nacionalidad
+Ignácio,CB,defensa central,26,2767,3,0,,,,,,derecho,184,Brasil
+Renato Solís,GK,portero,25,2520,0,0,,,,,,derecho,187,Perú
+Gianfranco Chávez,CB,defensa central,24,2490,1,0,,,,,,derecho,178,Perú
+Martín Távara,CM,mediocentro,23,2391,3,3,,,,,,izquierdo,184,Perú
+Joao Grimaldo,RW,extremo derecho,19,2359,7,4,,,,,,derecho,176,Perú
+Leandro Sosa,CM,mediocentro,28,2176,5,6,,,,,,derecho,176,Uruguay
+Yoshimar Yotún,CM,mediocentro,32,2092,5,3,,,,,,izquierdo,171,Perú
+Jhilmar Lora,RB,lateral derecho,22,1976,0,3,,,,,,derecho,176,Perú
+Brenner,ST,delantero centro,28,1928,13,4,,,,,,derecho,182,Brasil
+Alejandro Hohberg,LW,extremo izquierdo,31,1714,11,5,,,,,,derecho,169,Perú
+Rafael Lutiger,LB,lateral izquierdo,21,1403,1,0,,,,,,izquierdo,188,Perú
+Jostin Alarcón,CM,mediocentro,20,1357,1,4,,,,,,derecho,180,Perú
+Nicolás Pasquini,LB,lateral izquierdo,32,1225,0,1,,,,,,izquierdo,172,Argentina
+Washington Corozo,LW,extremo izquierdo,24,1142,4,2,,,,,,derecho,181,Ecuador
+Írven Ávila,ST,delantero centro,32,1119,2,4,,,,,,derecho,170,Perú
+Jesús Castillo,CM,mediocentro,21,1025,0,1,,,,,,derecho,185,Perú
+Jesús Pretell,CM,mediocentro,23,913,0,0,,,,,,derecho,171,Perú
+Leonardo Díaz,LB,lateral izquierdo,18,802,1,1,,,,,,izquierdo,185,Perú
+Adrián Ascues,CM,mediocentro,20,607,1,2,,,,,,izquierdo,180,Perú
+Alejandro Duarte,GK,portero,28,540,0,0,,,,,,derecho,182,Perú
+Nilson Loyola,LB,lateral izquierdo,28,503,1,1,,,,,,izquierdo,178,Perú
+Adrián Ugarriza,ST,delantero centro,26,327,0,1,,,,,,derecho,185,Perú
+Franco Medina,RB,lateral derecho,23,293,0,2,,,,,,derecho,179,Perú
+Johan Madrid,RB,lateral derecho,26,194,0,0,,,,,,derecho,179,Perú
+Flavio Alcedo,CB,defensa central,20,161,0,0,,,,,,derecho,182,Perú
+Gonzalo Aguirre,CM,mediocentro,19,131,0,0,,,,,,izquierdo,,Perú
+Matías Córdova,GK,portero,20,90,0,0,,,,,,derecho,195,Perú
+Diego Otoya,ST,delantero centro,18,68,1,0,,,,,,derecho,189,Perú
+Carlos Liza,ST,delantero centro,22,45,0,0,,,,,,derecho,185,Perú
+Gabriel Alfaro,LB,lateral izquierdo,19,43,0,0,,,,,,izquierdo,181,Perú
+Gilmar Paredes,RB,lateral derecho,20,15,0,0,,,,,,derecho,164,Perú
+Joel Herrera,LM,volante izquierdo,18,6,0,0,,,,,,,170,Perú
+Diego Soto,AM,mediapunta,21,4,0,0,,,,,,derecho,171,Perú

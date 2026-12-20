@@ -1,61 +1,61 @@
-fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes
-2024-02-23,2024,Ñublense,local,0,1,,,59,,,no
-2024-03-02,2024,Palestino,visita,2,0,,,40,,,no
-2024-03-11,2024,Everton CD,local,2,4,,,60,,,no
-2024-03-17,2024,Audax Italiano,local,0,0,,,66,,,no
-2024-03-22,2024,Unión La Calera,visita,0,0,,,64,,,no
-2024-03-30,2024,Huachipato,visita,0,0,,,51,,,si
-2024-04-06,2024,Cobresal,local,2,0,,,41,,,si
-2024-04-13,2024,Deportes Iquique,visita,3,2,,,41,,,si
-2024-04-20,2024,Colo Colo,local,0,1,,,48,,,si
-2024-04-27,2024,Deportes Copiapó,visita,1,0,,,60,,,si
-2024-05-04,2024,Unión Española,visita,2,1,,,51,,,si
-2024-05-11,2024,O'Higgins,local,3,2,,,56,,,si
-2024-05-18,2024,Universidad de Chile,visita,2,1,,,40,,,si
-2024-05-25,2024,Cobreloa,local,4,1,,,51,,,si
-2024-06-02,2024,Coquimbo Unido,visita,0,2,,,54,,,si
-2024-07-20,2024,Unión La Calera,local,2,0,,,50,,,si
-2024-07-28,2024,Ñublense,visita,2,1,,,54,,,si
-2024-08-03,2024,Palestino,local,1,1,,,48,,,si
-2024-08-11,2024,Everton CD,visita,0,0,,,50,,,si
-2024-08-18,2024,Audax Italiano,visita,1,2,,,65,,,si
-2024-08-25,2024,Huachipato,local,4,0,,,56,,,si
-2024-08-28,2024,Cobresal,visita,1,3,,,61,,,si
-2024-08-31,2024,Deportes Iquique,local,2,2,,,56,,,si
-2024-09-25,2024,Deportes Copiapó,local,4,1,,,70,,,si
-2024-09-29,2024,Unión Española,local,0,2,,,35,,,si
-2024-10-03,2024,Colo Colo,visita,0,1,,,34,,,si
-2024-10-06,2024,O'Higgins,visita,2,0,,,56,,,si
-2024-10-19,2024,Universidad de Chile,local,1,2,,,44,,,si
-2024-11-02,2024,Cobreloa,visita,2,2,,,56,,,si
-2024-11-09,2024,Coquimbo Unido,local,1,2,,,62,,,si
-2025-02-17,2025,Audax Italiano,local,3,1,,,57,,,si
-2025-02-22,2025,Coquimbo Unido,visita,0,1,,,62,,,si
-2025-03-01,2025,Deportes Iquique,local,1,0,,,62,,,si
-2025-03-08,2025,Ñublense,visita,1,1,,,47,,,si
-2025-03-28,2025,Unión Española,visita,2,1,,,49,,,si
-2025-04-12,2025,Cobresal,visita,1,1,,,47,,,si
-2025-04-19,2025,Deportes Limache,local,2,1,,,70,,,si
-2025-04-25,2025,Everton CD,local,6,0,,,58,,,si
-2025-05-03,2025,Universidad de Chile,visita,0,1,,,36,,,si
-2025-05-17,2025,O'Higgins,visita,0,2,,,63,,,si
-2025-05-25,2025,La Serena,local,1,3,,,63,,,si
-2025-06-01,2025,Palestino,visita,1,1,,,57,,,no
-2025-06-14,2025,Huachipato,local,1,0,,,60,,,no
-2025-06-20,2025,Unión La Calera,visita,1,1,,,65,,,no
-2025-07-06,2025,Colo Colo,local,2,0,,,46,,,no
-2025-07-20,2025,Audax Italiano,visita,1,1,,,50,,,no
-2025-07-27,2025,Coquimbo Unido,local,0,3,,,60,,,no
-2025-08-02,2025,Deportes Iquique,visita,2,2,,,51,,,no
-2025-08-16,2025,Colo Colo,visita,4,1,,,28,,,no
-2025-08-23,2025,Unión Española,local,2,0,,,53,,,no
-2025-08-30,2025,Cobresal,local,2,1,,,67,,,no
-2025-09-13,2025,Deportes Limache,visita,1,0,,,51,,,no
-2025-10-09,2025,Ñublense,local,1,0,,,59,,,no
-2025-10-19,2025,Everton CD,visita,3,0,,,68,,,no
-2025-10-26,2025,Universidad de Chile,local,1,0,,,38,,,no
-2025-11-02,2025,O'Higgins,local,0,2,,,55,,,no
-2025-11-08,2025,La Serena,visita,1,0,,,52,,,no
-2025-11-22,2025,Palestino,local,2,1,,,38,,,no
-2025-11-29,2025,Huachipato,visita,0,0,,,50,,,no
-2025-12-06,2025,Unión La Calera,local,2,1,,,63,,,no
+fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes,formacion
+2024-02-23,2024,Ñublense,local,0,1,,,59,,,no,4-1-2-3
+2024-03-02,2024,Palestino,visita,2,0,,,40,,,no,3-3-2-2
+2024-03-11,2024,Everton CD,local,2,4,,,60,,,no,4-1-2-3
+2024-03-17,2024,Audax Italiano,local,0,0,,,66,,,no,4-1-2-3
+2024-03-22,2024,Unión La Calera,visita,0,0,,,64,,,no,4-1-2-3
+2024-03-30,2024,Huachipato,visita,0,0,,,51,,,si,4-2-3-1
+2024-04-06,2024,Cobresal,local,2,0,,,41,,,si,4-2-3-1
+2024-04-13,2024,Deportes Iquique,visita,3,2,,,41,,,si,4-4-2
+2024-04-20,2024,Colo Colo,local,0,1,,,48,,,si,4-4-2
+2024-04-27,2024,Deportes Copiapó,visita,1,0,,,60,,,si,4-1-2-3
+2024-05-04,2024,Unión Española,visita,2,1,,,51,,,si,4-4-2
+2024-05-11,2024,O'Higgins,local,3,2,,,56,,,si,4-4-2
+2024-05-18,2024,Universidad de Chile,visita,2,1,,,40,,,si,5-3-2
+2024-05-25,2024,Cobreloa,local,4,1,,,51,,,si,4-4-2
+2024-06-02,2024,Coquimbo Unido,visita,0,2,,,54,,,si,3-3-2-2
+2024-07-20,2024,Unión La Calera,local,2,0,,,50,,,si,4-2-2-2
+2024-07-28,2024,Ñublense,visita,2,1,,,54,,,si,4-4-2
+2024-08-03,2024,Palestino,local,1,1,,,48,,,si,4-2-2-2
+2024-08-11,2024,Everton CD,visita,0,0,,,50,,,si,4-4-2
+2024-08-18,2024,Audax Italiano,visita,1,2,,,65,,,si,4-4-2
+2024-08-25,2024,Huachipato,local,4,0,,,56,,,si,4-4-2
+2024-08-28,2024,Cobresal,visita,1,3,,,61,,,si,4-4-2
+2024-08-31,2024,Deportes Iquique,local,2,2,,,56,,,si,4-4-2
+2024-09-25,2024,Deportes Copiapó,local,4,1,,,70,,,si,4-4-2
+2024-09-29,2024,Unión Española,local,0,2,,,35,,,si,4-4-2
+2024-10-03,2024,Colo Colo,visita,0,1,,,34,,,si,4-2-3-1
+2024-10-06,2024,O'Higgins,visita,2,0,,,56,,,si,4-3-3
+2024-10-19,2024,Universidad de Chile,local,1,2,,,44,,,si,4-2-3-1
+2024-11-02,2024,Cobreloa,visita,2,2,,,56,,,si,4-4-2
+2024-11-09,2024,Coquimbo Unido,local,1,2,,,62,,,si,4-2-2-2
+2025-02-17,2025,Audax Italiano,local,3,1,,,57,,,si,3-4-3
+2025-02-22,2025,Coquimbo Unido,visita,0,1,,,62,,,si,3-4-3
+2025-03-01,2025,Deportes Iquique,local,1,0,,,62,,,si,3-4-3
+2025-03-08,2025,Ñublense,visita,1,1,,,47,,,si,3-4-3
+2025-03-28,2025,Unión Española,visita,2,1,,,49,,,si,4-3-3
+2025-04-12,2025,Cobresal,visita,1,1,,,47,,,si,4-4-2
+2025-04-19,2025,Deportes Limache,local,2,1,,,70,,,si,4-4-2
+2025-04-25,2025,Everton CD,local,6,0,,,58,,,si,4-3-3
+2025-05-03,2025,Universidad de Chile,visita,0,1,,,36,,,si,4-1-4-1
+2025-05-17,2025,O'Higgins,visita,0,2,,,63,,,si,4-1-4-1
+2025-05-25,2025,La Serena,local,1,3,,,63,,,si,4-2-3-1
+2025-06-01,2025,Palestino,visita,1,1,,,57,,,no,4-2-3-1
+2025-06-14,2025,Huachipato,local,1,0,,,60,,,no,5-3-2
+2025-06-20,2025,Unión La Calera,visita,1,1,,,65,,,no,4-3-3
+2025-07-06,2025,Colo Colo,local,2,0,,,46,,,no,4-4-2
+2025-07-20,2025,Audax Italiano,visita,1,1,,,50,,,no,4-2-3-1
+2025-07-27,2025,Coquimbo Unido,local,0,3,,,60,,,no,4-2-3-1
+2025-08-02,2025,Deportes Iquique,visita,2,2,,,51,,,no,4-3-3
+2025-08-16,2025,Colo Colo,visita,4,1,,,28,,,no,4-2-3-1
+2025-08-23,2025,Unión Española,local,2,0,,,53,,,no,4-3-3
+2025-08-30,2025,Cobresal,local,2,1,,,67,,,no,4-2-3-1
+2025-09-13,2025,Deportes Limache,visita,1,0,,,51,,,no,4-3-3
+2025-10-09,2025,Ñublense,local,1,0,,,59,,,no,4-2-3-1
+2025-10-19,2025,Everton CD,visita,3,0,,,68,,,no,4-2-3-1
+2025-10-26,2025,Universidad de Chile,local,1,0,,,38,,,no,4-2-3-1
+2025-11-02,2025,O'Higgins,local,0,2,,,55,,,no,4-3-3
+2025-11-08,2025,La Serena,visita,1,0,,,52,,,no,4-1-4-1
+2025-11-22,2025,Palestino,local,2,1,,,38,,,no,4-1-4-1
+2025-11-29,2025,Huachipato,visita,0,0,,,50,,,no,4-1-4-1
+2025-12-06,2025,Unión La Calera,local,2,1,,,63,,,no,4-1-4-1

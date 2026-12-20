@@ -1,39 +1,39 @@
-fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes
-2023-04-15,2023,São Paulo,local,2,1,0.89,2.03,32,,,no
-2023-04-24,2023,Bahia,visita,2,1,0.21,0.88,40,,,no
-2023-04-30,2023,Flamengo,visita,3,2,2.45,3.34,26,,,no
-2023-05-07,2023,Atlético-MG,local,2,0,2.03,0.50,39,,,no
-2023-05-11,2023,Corinthians,local,3,0,2.61,0.56,53,,,no
-2023-05-14,2023,Goiás,visita,1,2,1.58,1.88,53,,,no
-2023-05-20,2023,Fluminense,local,1,0,1.44,0.90,34,,,no
-2023-05-28,2023,América-MG,local,2,0,2.14,0.41,55,,,no
-2023-06-03,2023,Athletico Paranaense,visita,0,1,0.73,1.33,52,,,no
-2023-06-10,2023,Fortaleza,local,2,0,3.28,0.42,54,,,no
-2023-06-22,2023,Cuiabá,visita,1,0,1.24,1.13,48,,,no
-2023-06-25,2023,Palmeiras,visita,1,0,0.77,2.56,36,,,no
-2023-07-02,2023,Vasco da Gama,local,2,0,1.68,0.94,58,,,no
-2023-07-09,2023,Grêmio,visita,2,0,1.10,1.64,49,,,no
-2023-07-15,2023,RB Bragantino,local,2,0,0.99,1.44,38,,,no
-2023-07-23,2023,Santos,visita,2,2,1.00,0.91,63,,,no
-2023-07-30,2023,Coritiba,local,4,1,0.96,1.23,57,,,no
-2023-08-06,2023,Cruzeiro,visita,0,0,0.08,0.96,33,,,no
-2023-08-12,2023,Internacional,local,3,1,2.31,1.69,50,,,no
-2023-08-19,2023,São Paulo,visita,0,0,0.94,0.70,36,,,no
-2023-08-27,2023,Bahia,local,3,0,2.29,1.16,44,,,no
-2023-09-02,2023,Flamengo,local,1,2,1.05,0.82,48,,,no
-2023-09-16,2023,Atlético-MG,visita,0,1,0.14,1.27,59,,,no
-2023-09-22,2023,Corinthians,visita,0,1,0.48,1.09,34,,,no
-2023-10-02,2023,Goiás,local,1,1,0.93,0.51,60,,,no
-2023-10-08,2023,Fluminense,visita,2,0,1.94,1.12,34,,,no
-2023-10-18,2023,América-MG,visita,2,1,0.51,2.95,53,,,no
-2023-10-22,2023,Athletico Paranaense,local,1,1,0.93,1.10,61,,,no
-2023-10-29,2023,Cuiabá,local,0,1,2.10,1.11,67,,,no
-2023-11-01,2023,Palmeiras,local,3,4,3.52,1.66,40,,,no
-2023-11-06,2023,Vasco da Gama,visita,0,1,0.46,0.48,58,,,no
-2023-11-09,2023,Grêmio,local,3,4,1.42,2.01,52,,,no
-2023-11-12,2023,RB Bragantino,visita,2,2,0.83,2.92,35,,,no
-2023-11-23,2023,Fortaleza,visita,2,2,0.80,1.97,69,,,si
-2023-11-26,2023,Santos,local,1,1,1.62,0.26,46,,,si
-2023-11-29,2023,Coritiba,visita,1,1,2.01,1.72,53,,,si
-2023-12-03,2023,Cruzeiro,local,0,0,1.01,0.87,60,,,si
-2023-12-06,2023,Internacional,visita,1,3,0.35,1.23,46,,,si
+fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes,formacion
+2023-04-15,2023,São Paulo,local,2,1,0.89,2.03,32,,,no,4-2-3-1
+2023-04-24,2023,Bahia,visita,2,1,0.21,0.88,40,,,no,4-2-3-1
+2023-04-30,2023,Flamengo,visita,3,2,2.45,3.34,26,,,no,4-2-3-1
+2023-05-07,2023,Atlético-MG,local,2,0,2.03,0.50,39,,,no,4-2-3-1
+2023-05-11,2023,Corinthians,local,3,0,2.61,0.56,53,,,no,4-2-3-1
+2023-05-14,2023,Goiás,visita,1,2,1.58,1.88,53,,,no,4-2-3-1
+2023-05-20,2023,Fluminense,local,1,0,1.44,0.90,34,,,no,4-2-3-1
+2023-05-28,2023,América-MG,local,2,0,2.14,0.41,55,,,no,4-2-3-1
+2023-06-03,2023,Athletico Paranaense,visita,0,1,0.73,1.33,52,,,no,4-2-3-1
+2023-06-10,2023,Fortaleza,local,2,0,3.28,0.42,54,,,no,4-2-3-1
+2023-06-22,2023,Cuiabá,visita,1,0,1.24,1.13,48,,,no,4-3-3
+2023-06-25,2023,Palmeiras,visita,1,0,0.77,2.56,36,,,no,4-2-3-1
+2023-07-02,2023,Vasco da Gama,local,2,0,1.68,0.94,58,,,no,4-3-3
+2023-07-09,2023,Grêmio,visita,2,0,1.10,1.64,49,,,no,4-3-3
+2023-07-15,2023,RB Bragantino,local,2,0,0.99,1.44,38,,,no,4-3-3
+2023-07-23,2023,Santos,visita,2,2,1.00,0.91,63,,,no,4-3-3
+2023-07-30,2023,Coritiba,local,4,1,0.96,1.23,57,,,no,4-2-3-1
+2023-08-06,2023,Cruzeiro,visita,0,0,0.08,0.96,33,,,no,4-2-3-1
+2023-08-12,2023,Internacional,local,3,1,2.31,1.69,50,,,no,4-3-3
+2023-08-19,2023,São Paulo,visita,0,0,0.94,0.70,36,,,no,4-3-3
+2023-08-27,2023,Bahia,local,3,0,2.29,1.16,44,,,no,4-3-3
+2023-09-02,2023,Flamengo,local,1,2,1.05,0.82,48,,,no,4-3-3
+2023-09-16,2023,Atlético-MG,visita,0,1,0.14,1.27,59,,,no,4-3-3
+2023-09-22,2023,Corinthians,visita,0,1,0.48,1.09,34,,,no,4-4-2
+2023-10-02,2023,Goiás,local,1,1,0.93,0.51,60,,,no,4-3-3
+2023-10-08,2023,Fluminense,visita,2,0,1.94,1.12,34,,,no,4-3-3
+2023-10-18,2023,América-MG,visita,2,1,0.51,2.95,53,,,no,4-3-3
+2023-10-22,2023,Athletico Paranaense,local,1,1,0.93,1.10,61,,,no,4-3-3
+2023-10-29,2023,Cuiabá,local,0,1,2.10,1.11,67,,,no,4-2-3-1
+2023-11-01,2023,Palmeiras,local,3,4,3.52,1.66,40,,,no,4-3-3
+2023-11-06,2023,Vasco da Gama,visita,0,1,0.46,0.48,58,,,no,4-3-3
+2023-11-09,2023,Grêmio,local,3,4,1.42,2.01,52,,,no,4-3-3
+2023-11-12,2023,RB Bragantino,visita,2,2,0.83,2.92,35,,,no,4-3-3
+2023-11-23,2023,Fortaleza,visita,2,2,0.80,1.97,69,,,si,4-3-3
+2023-11-26,2023,Santos,local,1,1,1.62,0.26,46,,,si,3-5-2
+2023-11-29,2023,Coritiba,visita,1,1,2.01,1.72,53,,,si,3-5-2
+2023-12-03,2023,Cruzeiro,local,0,0,1.01,0.87,60,,,si,3-4-3
+2023-12-06,2023,Internacional,visita,1,3,0.35,1.23,46,,,si,4-3-3
