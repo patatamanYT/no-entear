@@ -139,3 +139,31 @@ s.pie(['Video: TikTok @libertadoresbr · sin audio', 'Marcadores: Wikipedia (ESP
 s.guardar('carrusel/l4_video_palmeiras.png')
 montar('carrusel/l4_video_palmeiras.png', PALMEIRAS, [(0.0, 12.5), (53.0, 60.0), (73.0, 84.5)], caja4,
        'carrusel/l4_video_palmeiras.mp4', etiqueta='VIDEO · LOS 3 GOLES')
+
+# ── 15: cierre en video (Nunes en la banca de LDU, a la derecha) ───────────
+if len(sys.argv) > 3:
+    from matplotlib.patches import FancyBboxPatch
+    BANCA = sys.argv[3]
+    s = Lamina('TIAGO NUNES · TU TURNO', f'15/{TOTAL}')
+    s.titulo(['¿Le', 'alcanzará', 'un año?'], y=0.835, size=62, paso=0.074)
+    wv = 0.43
+    caja15 = (1 - L - wv, 0.800, wv, wv * 1080 / 1350 * 16 / 9)
+    marco(s, caja15, C.INK)
+    s.escudo('UANL', L + 0.060, 0.565, alto_pt=120)
+    for i, ln in enumerate(['Tigres ya recupera arriba,', 'pero le falta gol en los', 'extremos y él necesita', 'tiempo.']):
+        s.texto(L, 0.455 - i * 0.026, ln, fontsize=15.5, fontweight='medium')
+    acciones = [('Comenta', '¿funciona o no?', VERDE), ('Comparte', 'con quien dude de él', C.COLORES['azul'][0]),
+                ('Guarda', 'y lo revisamos en un torneo', NARANJA)]
+    y = 0.300
+    for verbo, detalle, col in acciones:
+        s.fig.add_artist(FancyBboxPatch((L, y - 0.030), 0.010, 0.052, transform=s.fig.transFigure,
+                                        boxstyle='round,pad=0,rounding_size=0.004', facecolor=col, edgecolor='none'))
+        s.texto(L + 0.028, y + 0.002, verbo, fontsize=19, fontweight='heavy')
+        s.texto(L + 0.028, y - 0.022, detalle, fontsize=13, color=C.INK_SUB)
+        y -= 0.068
+    t = s.texto(L, 0.075, 'catálisis', fontsize=30, fontweight='heavy')
+    s.texto(s.der(t) + 0.020, 0.075, 'futbol explicado con datos', fontsize=15, color=C.INK_SUB)
+    s.pie(['', 'Video: TikTok @libertadores · sin audio'])
+    s.guardar('carrusel/l15_cierre_video.png')
+    montar('carrusel/l15_cierre_video.png', BANCA, [(0.0, 13.0)], caja15, 'carrusel/l15_cierre.mp4',
+           etiqueta='VIDEO · EN LA BANCA')
