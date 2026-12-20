@@ -91,19 +91,19 @@ fig.text(xm + 0.024, 0.956, C.espaciado('TIAGO NUNES · SU CARRERA'), family=MON
 fig.text(1 - L, 0.955, LAMINA, family=MONO, fontsize=11, color=C.INK_SUB, ha='right', va='baseline')
 
 # Título
-fig.text(L - 0.004, 0.872, 'Tiago Nunes,', fontsize=66, fontweight='heavy', color=C.INK, va='baseline')
-fig.text(L - 0.004, 0.800, 'club por club', fontsize=66, fontweight='heavy', color=C.VS_GRIS, va='baseline')
-fig.text(L, 0.758, 'Brasileño, 46 años. Empezó como preparador físico y llegó a primera',
-         fontsize=17, color=C.INK, fontweight='medium', va='baseline')
-fig.text(L, 0.733, 'como interino en Athletico, en 2018.',
-         fontsize=17, color=C.INK, fontweight='medium', va='baseline')
+fig.text(L - 0.004, 0.872, 'Tiago Nunes,', fontsize=58, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L - 0.004, 0.806, 'club por club', fontsize=58, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L, 0.752, 'Brasileño, 46 años. Empezó como preparador físico.',
+         fontsize=15.5, color=C.INK, fontweight='medium', va='baseline')
+fig.text(L, 0.727, 'Llegó a primera como interino en Athletico, en 2018.',
+         fontsize=13.5, color=C.INK_SUB, va='baseline')
 
 # ── Línea de tiempo ──
-fig.text(L, 0.672, 'Ocho clubes en ocho años', fontsize=24, fontweight='heavy', color=C.INK, va='baseline')
-fig.text(L, 0.647, 'Cuánto duró en cada club y cuántos partidos de liga dirigió',
+fig.text(L, 0.672, 'Ocho clubes en ocho años', fontsize=17, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L, 0.650, 'Cuánto duró en cada club y cuántos partidos de liga dirigió',
          fontsize=13, color=C.INK_SUB, va='baseline')
 
-ax = fig.add_axes([0.255, 0.125, 0.685, 0.495])
+ax = fig.add_axes([0.255, 0.205, 0.685, 0.415])
 ax.set_facecolor(C.PANEL)
 for s in ax.spines.values():
     s.set_visible(False)
@@ -161,13 +161,19 @@ for i, r in E.iterrows():
 # Leyenda en píldoras
 xp = 0.255
 for col, lab in [(VERDE, '35 partidos o más'), (NARANJA, '20 o menos')]:
-    p = fig.text(xp, 0.081, lab, fontsize=10.5, fontweight='bold', color='white', va='baseline',
+    p = fig.text(xp, 0.168, lab, fontsize=10.5, fontweight='bold', color='white', va='baseline',
                  bbox=dict(boxstyle='round,pad=0.4,rounding_size=0.8', facecolor=col, edgecolor='none'))
     xp = borde_der(p) + 0.025
 
 # Remate
-fig.text(L, 0.052, f'Su etapa más larga duró {mas_larga.meses:.0f} meses. En la mitad de sus clubes '
-         f'dirigió 20 partidos de liga o menos.', fontsize=12.5, fontweight='bold', color=C.INK, va='baseline')
+borde, relleno = C.COLORES['naranja']
+fig.add_artist(FancyBboxPatch((L, 0.075), 1 - 2 * L, 0.075, transform=fig.transFigure,
+                              boxstyle='round,pad=0,rounding_size=0.012', facecolor=relleno, edgecolor=borde,
+                              linewidth=1.6))
+fig.text(L + 0.025, 0.122, f'Su etapa más larga duró {mas_larga.meses:.0f} meses.', fontsize=15, fontweight='bold',
+         color=C.INK, va='baseline')
+fig.text(L + 0.025, 0.093, 'En la mitad de sus clubes dirigió 20 partidos de liga o menos.', fontsize=12.5,
+         color=C.INK_SUB, va='baseline')
 
 fig.text(L, 0.022, 'Datos: FotMob (solo liga) · trayectoria, títulos y '
          'escudos: Wikipedia', family=MONO, fontsize=9.5, color=C.INK_MUTED, va='baseline')

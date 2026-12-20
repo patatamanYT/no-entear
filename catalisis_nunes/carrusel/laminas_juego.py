@@ -70,21 +70,23 @@ def cancha(s, x, y, w, h, lineas, color, titulo, sub):
 # ── Lámina 5: su dibujo ────────────────────────────────────────────────────
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'6/{TOTAL}')
 s.titulo(['Su dibujo,', 'y cómo cambió'])
-s.texto(L, 0.705, 'Formación con la que salió en cada partido de liga que dirigió (210 partidos).', fontsize=15)
+s.subtitulo('Formación con la que salió en cada partido de liga que dirigió (210 partidos).')
 
 wc, hc = 0.24, 0.20
-cancha(s, L + 0.04, 0.425, wc, hc, [4, 2, 3, 1], AZUL, '4-2-3-1 / 4-3-3',
+cancha(s, L + 0.04, 0.470, wc, hc, [4, 2, 3, 1], AZUL, '4-2-3-1 / 4-3-3',
        f'{n_4231_433} de {n_tot} partidos')
-cancha(s, 1 - L - 0.04 - wc, 0.425, wc, hc, [3, 4, 3], AMBAR, '3-4-3 y variantes', 'su LDU, 2025–26')
-s.texto(0.5, 0.52, '→', fontsize=40, ha='center', va='center', color=C.INK_MUTED)
-s.texto(0.5, 0.485, 'en LDU', fontsize=11, ha='center', color=C.INK_MUTED, family=MONO)
+cancha(s, 1 - L - 0.04 - wc, 0.470, wc, hc, [3, 4, 3], AMBAR, '3-4-3 y variantes', 'su LDU, 2025–26')
+s.texto(0.5, 0.565, '→', fontsize=40, ha='center', va='center', color=C.INK_MUTED)
+s.texto(0.5, 0.530, 'en LDU', fontsize=11, ha='center', color=C.INK_MUTED, family=MONO)
 
 # Una fila por club: parte de partidos con 4 atrás
-s.texto(L, 0.378, 'PARTIDOS CON 4 DEFENSAS ATRÁS', fontsize=11, color=C.INK_SUB, family=MONO)
-s.texto(1 - L, 0.378, 'MÁS USADA', fontsize=11, color=C.INK_SUB, family=MONO, ha='right')
+s.seccion(0.418, '¿Cuántos partidos con 4 defensas atrás?')
+t_ = s.texto(L, 0.398, 'Azul: con 4 atrás.', fontsize=11.5, color=AZUL, fontweight='bold')
+s.texto(s.der(t_) + 0.01, 0.398, 'Amarillo: con 3 o 5 atrás.', fontsize=11.5, color=AMBAR, fontweight='bold')
+s.texto(1 - L, 0.418, 'MÁS USADA', fontsize=11, color=C.INK_SUB, family=MONO, ha='right')
 x0, wb = L + 0.27, 0.40
 for i, r in F.iterrows():
-    y = 0.348 - i * 0.031
+    y = 0.368 - i * 0.0265
     s.escudo(r.club, L + 0.012, y, alto_pt=18)
     s.texto(L + 0.035, y, r.club, fontsize=12, fontweight='bold', va='center')
     s.texto(L + 0.185, y, f'{r.n} part.', fontsize=10, color=C.INK_MUTED, family=MONO, va='center')
@@ -94,11 +96,9 @@ for i, r in F.iterrows():
     s.texto(x0 + wb + 0.012, y, f'{p:.0%}', fontsize=12, fontweight='bold', va='center',
             color=AZUL if p >= 0.5 else AMBAR)
     s.texto(1 - L, y, r.top, fontsize=12, fontweight='bold', color=C.INK, va='center', ha='right')
-s.pildora(x0, 0.087, '4 ATRÁS', AZUL, size=10.5)
-s.pildora(x0 + 0.11, 0.087, '3 O 5 ATRÁS', AMBAR, size=10.5)
 
-s.texto(L, 0.054, f'En 6 de sus 8 clubes salió con 4 atrás casi siempre. En LDU, su último club, lo hizo solo en '
-        f'{ldu.cuatro / ldu.n:.0%}.', fontsize=12.5, fontweight='bold')
+s.remate('En 6 de sus 8 clubes salió con 4 atrás casi siempre.',
+         f'En LDU, su último club, cambió: solo {ldu.cuatro / ldu.n:.0%} de sus partidos con 4 atrás.', color='azul')
 s.pie(['Datos: FotMob · formación inicial, solo liga, solo partidos que dirigió él · escudos: Wikipedia', ''])
 s.guardar('carrusel/l6_dibujo.png')
 
@@ -138,7 +138,7 @@ assert (G.arriba.iloc[:3] >= 0.6).all()
 # ── Lámina 6: quién mete los goles ─────────────────────────────────────────
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'7/{TOTAL}')
 s.titulo(['Sus goles', 'vienen de arriba'])
-s.texto(L, 0.705, 'De quién fueron los goles de liga de sus tres etapas más largas, por posición.', fontsize=15)
+s.subtitulo('De quién fueron los goles de liga de sus tres etapas más largas, por posición.')
 
 x = L
 for nombre, color in ORDEN:
@@ -166,11 +166,8 @@ for i, r in G.iterrows():
     if i == 2:
         s.fig.add_artist(Line2D([L, 1 - L], [y - 0.068, y - 0.068], transform=s.fig.transFigure, color='#d9d4ca', lw=1))
 
-s.caja(L, 0.060, 1 - 2 * L, 0.082, color='naranja')
-s.texto(L + 0.025, 0.110, 'En sus equipos, 2 de cada 3 goles fueron de extremos y delanteros.', fontsize=15,
-        fontweight='bold')
-s.texto(L + 0.025, 0.080, f'En Tigres, los extremos metieron {G.iloc[3].Extremos} de 18. El gol pasó por Brunetta.',
-        fontsize=12.5, color=C.INK_SUB)
+s.remate('En sus equipos, 2 de cada 3 goles fueron de extremos y delanteros.',
+         f'En Tigres, los extremos metieron {G.iloc[3].Extremos} de 18. El gol pasó por Brunetta.', color='naranja')
 s.pie(['Datos: FotMob · goles de liga de toda la temporada (en Athletico y LDU incluye partidos de otro técnico)',
        'Tigres: solo goles con Tigres. Posición = la que da FotMob a cada jugador.'])
 s.guardar('carrusel/l7_goles.png')

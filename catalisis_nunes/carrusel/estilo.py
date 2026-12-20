@@ -38,12 +38,31 @@ class Lamina:
         self.fig.canvas.draw()
         return self.inv.transform(t.get_window_extent())[1][0]
 
+    # Jerarquía única para todo el carrusel:
+    #   1. título (58, negro)  2. subtítulo (15.5 negro + 13.5 gris)  3. sección (17, negro)
+    #   4. texto de apoyo (12-13, gris)  5. etiquetas y pie (mono, 9.5-11, gris)
     def titulo(self, lineas, y=0.872, size=58, paso=0.066):
-        """Primera línea en tinta, las demás en gris (como el 'vs' de la skill)."""
+        """Título en dos líneas, todo en negro."""
         for i, linea in enumerate(lineas):
-            self.fig.text(L - 0.004, y - i * paso, linea, fontsize=size, fontweight='heavy',
-                          color=C.INK if i == 0 else C.VS_GRIS, va='baseline')
+            self.fig.text(L - 0.004, y - i * paso, linea, fontsize=size, fontweight='heavy', color=C.INK,
+                          va='baseline')
         return y - (len(lineas) - 1) * paso
+
+    def subtitulo(self, linea1, linea2=None, y=0.752):
+        self.fig.text(L, y, linea1, fontsize=15.5, fontweight='medium', color=C.INK, va='baseline')
+        if linea2:
+            self.fig.text(L, y - 0.025, linea2, fontsize=13.5, color=C.INK_SUB, va='baseline')
+
+    def seccion(self, y, texto, **kw):
+        base = dict(fontsize=17, fontweight='heavy', color=C.INK, va='baseline')
+        base.update(kw)
+        return self.fig.text(L, y, texto, **base)
+
+    def remate(self, linea1, linea2, color='verde', y=0.075, h=0.075):
+        """Caja final con la conclusión de la lámina."""
+        self.caja(L, y, 1 - 2 * L, h, color=color)
+        self.fig.text(L + 0.025, y + h - 0.028, linea1, fontsize=15, fontweight='bold', color=C.INK, va='baseline')
+        self.fig.text(L + 0.025, y + 0.018, linea2, fontsize=12.5, color=C.INK_SUB, va='baseline')
 
     def texto(self, x, y, s, **kw):
         base = dict(fontsize=16, color=C.INK, va='baseline')

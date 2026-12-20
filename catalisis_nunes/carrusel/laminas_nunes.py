@@ -74,9 +74,8 @@ igual = D[(D.ppg - D.ppg_sin).abs() < 0.10].club.tolist()
 assert mejor == ['Athletico'] and set(igual) == {'Ceará', 'LDU Quito'}, (mejor, igual)
 
 s = Lamina('TIAGO NUNES · RESULTADOS', '5/11')
-s.titulo(['¿Mejora a', 'sus equipos?'], size=58, paso=0.064)
-s.texto(L, 0.752, 'Puntos por partido del mismo club, con él y con los otros técnicos de esas temporadas.',
-        fontsize=14.5, fontweight='medium')
+s.titulo(['¿Mejora a', 'sus equipos?'])
+s.subtitulo('Puntos por partido del mismo club, con él y con los otros técnicos de esas temporadas.')
 x0, x1, vmax = 0.36, 0.90, 2.0
 top, paso = 0.665, 0.072
 for c, lab in [(AZUL, 'con Nunes'), (GRIS, 'con otros técnicos')]:
@@ -99,11 +98,8 @@ for i, r in D.iterrows():
     ci, cd = (AZUL, '#8a857b') if a < b else ('#8a857b', AZUL)
     s.texto(izq - 0.022, y, f'{vi:.2f}', fontsize=12, fontweight='bold', color=ci, ha='right', va='center')
     s.texto(der + 0.022, y, f'{vd:.2f}', fontsize=12, fontweight='bold', color=cd, ha='left', va='center')
-s.caja(L, 0.075, 1 - 2 * L, 0.075, color='azul')
-s.texto(L + 0.025, 0.122, 'Solo en Athletico sumó claramente más que los otros técnicos del club.', fontsize=13.5,
-        fontweight='bold')
-s.texto(L + 0.025, 0.093, 'En LDU y Ceará, lo mismo. Sporting Cristal no entra: dirigió toda la temporada.',
-        fontsize=12, color=C.INK_SUB)
+s.remate('Solo en Athletico sumó claramente más que los otros técnicos del club.',
+         'En LDU y Ceará, lo mismo. Sporting Cristal no entra: dirigió toda la temporada.', color='azul')
 s.pie(['Datos: FotMob · solo liga · "otros técnicos" = partidos de esas mismas temporadas sin Nunes',
        'Ojo: en Corinthians, Grêmio y Botafogo dirigió de 5 a 8 partidos. Es poca muestra.'])
 s.guardar('carrusel/l5_mejora.png')
@@ -114,14 +110,12 @@ largas = R[(R.n >= 35) & R.pos_sin.notna()]
 assert arriba == 7 and (largas.pos < largas.pos_sin).all(), (arriba, largas)
 
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', '8/11')
-s.titulo(['Sus equipos', 'tienen el balón'], size=58, paso=0.064)
-s.texto(L, 0.752, f'En {arriba} de sus 8 clubes tuvo más posesión que el promedio de su liga.', fontsize=15,
-        fontweight='medium')
-s.texto(L, 0.727, 'Pero no la sube: en sus etapas largas, el club tenía más balón con otros técnicos.',
-        fontsize=13.5, color=C.INK_SUB)
+s.titulo(['Sus equipos', 'tienen el balón'])
+s.subtitulo(f'En {arriba} de sus 8 clubes tuvo más posesión que el promedio de su liga.',
+            'La rayita negra es la posesión del mismo club con otros técnicos.')
 x0, x1, vmin, vmax = 0.36, 0.88, 40, 65
 xp = lambda v: x0 + (x1 - x0) * (v - vmin) / (vmax - vmin)  # noqa: E731
-top, paso = 0.665, 0.067
+top, paso = 0.668, 0.062
 for i, r in R.sort_values('n', ascending=False).reset_index(drop=True).iterrows():
     y = top - i * paso
     fila_club(s, r, y)
@@ -135,11 +129,10 @@ yl0, yl1 = top - (len(R) - 1) * paso - 0.03, top + 0.03
 s.fig.add_artist(Line2D([xp(50)] * 2, [yl0, yl1], transform=s.fig.transFigure, color=C.INK_MUTED,
                         ls=(0, (3, 3)), lw=1))
 s.texto(xp(50), yl1 + 0.006, 'promedio de la liga: 50%', fontsize=9, color=C.INK_MUTED, family=MONO, ha='center')
-s.fig.add_artist(Line2D([L + 0.005] * 2, [0.112, 0.138], transform=s.fig.transFigure, color=C.INK, lw=2.2))
-s.texto(L + 0.02, 0.118, '= posesión del mismo club con otros técnicos (Cristal: dirigió toda la temporada)',
-        fontsize=11.5, color=C.INK_SUB)
+s.remate('Sus equipos casi siempre tienen más el balón que su liga.',
+         'Pero no la sube: en sus etapas largas, esos clubes ya lo tenían con otros técnicos.', color='azul')
 s.pie(['Datos: FotMob · solo liga · posesión promedio por partido · escudos: Wikipedia',
-       'La posesión de cada equipo se compara solo contra su propia liga.'])
+       'Cada equipo se compara con su propia liga. Sporting Cristal no tiene rayita: dirigió toda la temporada.'])
 s.guardar('carrusel/l8_balon.png')
 
 # ── Lámina 7: presión (recuperaciones en el último tercio, lugar en su liga) ──
@@ -165,9 +158,8 @@ P['pct'] = 1 - (P.lugar - 1) / (P.total - 1)
 print(P)
 
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', '10/11')
-s.titulo(['¿Presiona', 'arriba?'], size=58, paso=0.064)
-s.texto(L, 0.752, 'Depende del equipo. Lugar en su liga en balones recuperados cerca del área rival.',
-        fontsize=14.5, fontweight='medium')
+s.titulo(['¿Presiona', 'arriba?'])
+s.subtitulo('Depende del equipo. Lugar en su liga en balones recuperados cerca del área rival.')
 x0, x1 = 0.36, 0.86
 top, paso = 0.660, 0.085
 for i, r in P.iterrows():
@@ -189,11 +181,8 @@ pct_t = 1 - (lug_t - 1) / (len(E) - 1)
 barra(s, x0, y, (x1 - x0), 0.026, '#ebe6dd')
 barra(s, x0, y, (x1 - x0) * pct_t, 0.026, AMBAR)
 s.texto(x1 + 0.012, y, f'{lug_t}.º de {len(E)}', fontsize=13, fontweight='bold', color=AMBAR, va='center')
-s.caja(L, 0.075, 1 - 2 * L, 0.075, color='verde')
-s.texto(L + 0.025, 0.122, 'En LDU y en su segundo año en Athletico, de los que más recuperaron arriba.',
-        fontsize=13, fontweight='bold')
-s.texto(L + 0.025, 0.093, 'En la U. Católica, de los que menos. Tigres ya llega con esa costumbre.',
-        fontsize=12, color=C.INK_SUB)
+s.remate('En LDU y en su segundo año en Athletico, de los que más recuperaron arriba.',
+         'En la U. Católica, de los que menos. Tigres ya llega con esa costumbre.')
 s.pie(['Datos: FotMob · recuperaciones por partido en el último tercio · temporadas donde dirigió al menos la mitad',
        'Promedio de toda la temporada (mezcla técnicos). En Liga MX incluye la liguilla de quien la jugó.'])
 s.guardar('carrusel/l10_presion.png')
@@ -205,9 +194,8 @@ largas6 = O[O.n >= 35]
 assert ((largas6.gf > largas6.liga_g) & (largas6.gc < largas6.liga_g)).all()
 
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', '9/11')
-s.titulo(['¿Ataca o', 'defiende?'], size=58, paso=0.064)
-s.texto(L, 0.752, 'Goles por partido de sus equipos contra el equipo promedio de su liga.', fontsize=14.5,
-        fontweight='medium')
+s.titulo(['¿Ataca o', 'defiende?'])
+s.subtitulo('Goles por partido de sus equipos contra el equipo promedio de su liga.')
 xx = L
 for c, lab in [(GRIS_P, 'PROMEDIO DE SU LIGA'), (VERDE_P, 'MEJOR QUE SU LIGA'), (NAR_P, 'PEOR QUE SU LIGA')]:
     p = s.pildora(xx, 0.712, lab, c, size=10.5)
@@ -238,14 +226,10 @@ for i, r in O.iterrows():
                 ha='left' if lado > 0 else 'right', va='center')
 ys = yrow(4) + 0.045
 s.fig.add_artist(Line2D([L, 1 - L], [ys, ys], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
-s.texto(L, start + 0.030, '35 PARTIDOS O MÁS', fontsize=9.5, family=MONO, color=VERDE_P, fontweight='bold')
-s.texto(L, yrow(4) + 0.030, '20 PARTIDOS O MENOS', fontsize=9.5, family=MONO, color=NAR_P,
-        fontweight='bold')
-s.caja(L, 0.075, 1 - 2 * L, 0.075, color='verde')
-s.texto(L + 0.025, 0.122, 'Cuando se quedó, sus equipos anotaron más y recibieron menos que su liga.',
-        fontsize=13, fontweight='bold')
-s.texto(L + 0.025, 0.093, 'En sus etapas cortas, casi siempre recibió más goles que el promedio.', fontsize=12,
-        color=C.INK_SUB)
+s.texto(L, start + 0.030, 'Cuando se quedó · 35 partidos o más', fontsize=14, color=VERDE_P, fontweight='heavy')
+s.texto(L, yrow(4) + 0.030, 'Cuando se fue rápido · 20 partidos o menos', fontsize=14, color=NAR_P, fontweight='heavy')
+s.remate('Cuando se quedó, sus equipos anotaron más y recibieron menos que su liga.',
+         'En sus etapas cortas, casi siempre recibió más goles que el promedio.')
 s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió · promedio de su liga en esas temporadas',
        'En goles en contra, menos es mejor.'])
 s.guardar('carrusel/l9_ataque_defensa.png')
@@ -253,9 +237,9 @@ s.guardar('carrusel/l9_ataque_defensa.png')
 # ── Lámina 8: ¿qué esperar en Tigres? (números grandes) ──────────────────────
 MORADO, AZUL_ = C.COLORES['morado'][0], C.COLORES['azul'][0]
 s = Lamina('TIGRES · QUÉ ESPERAR', '11/11')
-s.titulo(['¿Qué esperar', 'en Tigres?'], size=58, paso=0.064)
+s.titulo(['¿Qué esperar', 'en Tigres?'])
 s.escudo('UANL', 1 - L - 0.05, 0.845, alto_pt=78)
-s.texto(L, 0.752, 'Lo que dicen sus números y los del último torneo de Tigres.', fontsize=15, fontweight='medium')
+s.subtitulo('Lo que dicen sus números y los del último torneo de Tigres.')
 filas8 = [
     (VERDE, f'{lug_t}.º', 'de 18', 'YA LO TIENE', 'Un equipo que recupera arriba',
      'Tigres fue de los que más balones recuperaron cerca', 'del área rival. Su LDU también: 2.º de 16.'),
@@ -281,9 +265,7 @@ for col, num, sub, pill, tit, l1, l2 in filas8:
     s.texto(xt, yc - 0.046, l2, fontsize=12.5, color=C.INK_SUB, va='center')
     y -= alto8
 s.fig.add_artist(Line2D([L, 1 - L], [y, y], transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
-s.caja(L, 0.072, 1 - 2 * L, 0.062, color='ambar')
-s.texto(L + 0.025, 0.110, '¿Le alcanzará un año para encajar en Tigres?', fontsize=16, fontweight='heavy')
-s.texto(L + 0.025, 0.085, 'Te leemos en los comentarios.', fontsize=12.5, color=C.INK_SUB)
+s.remate('¿Le alcanzará un año para encajar en Tigres?', 'Te leemos en los comentarios.', color='ambar')
 s.pie(['Datos: FotMob (Liga MX y ligas de sus clubes) · Sofascore (LigaPro 2026) · solo liga',
        'Contrato de un año según César Luis Merlo (acuerdo de palabra, 19 dic 2026).'])
 s.guardar('carrusel/l11_que_esperar.png')
@@ -299,8 +281,7 @@ print(f'Lámina 3: largas {ppg_l:.2f} ({largas.n.sum()} partidos), cortas {ppg_c
 
 s = Lamina('TIAGO NUNES · RESULTADOS', '4/11')
 s.titulo(['Con tiempo,', 'le va bien'])
-s.texto(L, 0.738, 'Puntos por partido de sus equipos en la liga, ordenados de la etapa más corta a la más larga.',
-        fontsize=14.5)
+s.subtitulo('Puntos por partido de sus equipos en la liga, de la etapa más corta a la más larga.')
 
 # Barras verticales: de menos a más partidos dirigidos. Alto = puntos por partido.
 D = R.sort_values('n').reset_index(drop=True)
@@ -336,10 +317,7 @@ t2 = s.texto(s.der(t) + 0.012, y, 'en sus 4 etapas cortas', fontsize=13, color=C
 t3 = s.texto(s.der(t2) + 0.04, y, f'{ppg_l:.1f}', fontsize=34, fontweight='heavy', color=VERDE)
 s.texto(s.der(t3) + 0.012, y, 'en sus 4 etapas largas', fontsize=13, color=C.INK_SUB)
 
-s.caja(L, 0.060, 1 - 2 * L, 0.078, color='verde')
-s.texto(L + 0.025, 0.106, f'En 17 partidos, eso es unos {round(ppg_l * 17)} puntos contra unos {round(ppg_c * 17)}.',
-        fontsize=15.5, fontweight='bold')
-s.texto(L + 0.025, 0.077, 'Ojo: también puede ser al revés, que se quedó más tiempo porque ganaba.', fontsize=12.5,
-        color=C.INK_SUB)
+s.remate(f'En 17 partidos, eso es unos {round(ppg_l * 17)} puntos contra unos {round(ppg_c * 17)}.',
+         'Ojo: también puede ser al revés, que se quedó más tiempo porque ganaba.')
 s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió él · escudos: Wikipedia · victoria 3, empate 1', ''])
 s.guardar('carrusel/l4_tiempo.png')

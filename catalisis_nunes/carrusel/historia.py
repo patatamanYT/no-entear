@@ -32,7 +32,7 @@ s.texto(xm + 0.028, ARRIBA - 0.011, C.espaciado('NUEVO POST'), family=MONO, font
 
 # Título
 s.texto(L - 0.004, 0.815, '¿Quién es Tiago Nunes', fontsize=50, fontweight='heavy')
-s.texto(L - 0.004, 0.774, 'y cómo encajaría en Tigres?', fontsize=50, fontweight='heavy', color=C.VS_GRIS)
+s.texto(L - 0.004, 0.774, 'y cómo encajaría en Tigres?', fontsize=50, fontweight='heavy', color=C.INK)
 
 # Imagen a todo lo ancho
 img = Image.open(FOTO).convert('RGB')
