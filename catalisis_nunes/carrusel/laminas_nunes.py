@@ -73,7 +73,7 @@ mejor = D[D.ppg - D.ppg_sin >= 0.25].club.tolist()
 igual = D[(D.ppg - D.ppg_sin).abs() < 0.10].club.tolist()
 assert mejor == ['Athletico'] and set(igual) == {'Ceará', 'LDU Quito'}, (mejor, igual)
 
-s = Lamina('TIAGO NUNES · RESULTADOS', '5/13')
+s = Lamina('TIAGO NUNES · RESULTADOS', '7/15')
 s.titulo(['¿Mejora a', 'sus equipos?'])
 s.subtitulo('Puntos por partido del mismo club, con él y con otros técnicos.')
 x0, x1, vmax = 0.36, 0.90, 2.0
@@ -102,14 +102,14 @@ s.remate('Solo en Athletico sumó claramente más que los otros técnicos del cl
          'En LDU y Ceará, lo mismo. Sporting Cristal no entra: dirigió toda la temporada.', color='azul')
 s.pie(['Datos: FotMob · solo liga · "otros técnicos" = partidos de esas mismas temporadas sin Nunes',
        'Ojo: en Corinthians, Grêmio y Botafogo dirigió de 5 a 8 partidos. Es poca muestra.'])
-s.guardar('carrusel/l5_mejora.png')
+s.guardar('carrusel/l7_mejora.png')
 
 # ── Lámina 5: el balón ───────────────────────────────────────────────────────
 arriba = (R.pos > R.pos_liga).sum()
 largas = R[(R.n >= 35) & R.pos_sin.notna()]
 assert arriba == 7 and (largas.pos < largas.pos_sin).all(), (arriba, largas)
 
-s = Lamina('TIAGO NUNES · CÓMO JUEGA', '8/13')
+s = Lamina('TIAGO NUNES · CÓMO JUEGA', '10/15')
 s.titulo(['Sus equipos', 'tienen el balón'])
 s.subtitulo(f'En {arriba} de sus 8 clubes tuvo más posesión que el promedio de su liga.',
             'La rayita negra es la posesión del mismo club con otros técnicos.')
@@ -133,7 +133,7 @@ s.remate('Sus equipos casi siempre tienen más el balón que su liga.',
          'Pero no la sube: en sus etapas largas, esos clubes ya lo tenían con otros técnicos.', color='azul')
 s.pie(['Datos: FotMob · solo liga · posesión promedio por partido · escudos: Wikipedia',
        'Cada equipo vs su propia liga. Cristal sin rayita: dirigió toda la temporada.'])
-s.guardar('carrusel/l8_balon.png')
+s.guardar('carrusel/l10_balon.png')
 
 # ── Lámina 7: presión (recuperaciones en el último tercio, lugar en su liga) ──
 PRES = [('Athletico', '2018', 'liga_brasil_2018_equipos.csv', 'Athletico Paranaense', 'athletico', 2018),
@@ -157,7 +157,7 @@ P = pd.DataFrame(P)
 P['pct'] = 1 - (P.lugar - 1) / (P.total - 1)
 print(P)
 
-s = Lamina('TIAGO NUNES · CÓMO JUEGA', '10/13')
+s = Lamina('TIAGO NUNES · CÓMO JUEGA', '12/15')
 s.titulo(['¿Presiona', 'arriba?'])
 s.subtitulo('Depende del equipo. Lugar en su liga en balones recuperados arriba.')
 # Forma: una pista por temporada con un punto por equipo de su liga; su equipo resaltado.
@@ -198,7 +198,7 @@ s.remate('En LDU y en Athletico 2019, de los que más recuperaron arriba.',
          'En la U. Católica, de los que menos. Tigres ya llega con esa costumbre.')
 s.pie(['Datos: FotMob · recuperaciones en el último tercio · temporadas con él en la mitad o más',
        'Promedio de toda la temporada (mezcla técnicos). Liga MX incluye liguilla.'])
-s.guardar('carrusel/l10_presion.png')
+s.guardar('carrusel/l12_presion.png')
 
 # ── Lámina 6: ataque y defensa contra su liga (mismo estilo que la 4) ────────
 VERDE_P, NAR_P, GRIS_P = VERDE, NARANJA, '#a8a39a'
@@ -206,7 +206,7 @@ O = R.sort_values('n', ascending=False).reset_index(drop=True)
 largas6 = O[O.n >= 35]
 assert ((largas6.gf > largas6.liga_g) & (largas6.gc < largas6.liga_g)).all()
 
-s = Lamina('TIAGO NUNES · CÓMO JUEGA', '9/13')
+s = Lamina('TIAGO NUNES · CÓMO JUEGA', '11/15')
 s.titulo(['¿Ataca o', 'defiende?'])
 s.subtitulo('Goles por partido de sus equipos contra el equipo promedio de su liga.')
 xx = L
@@ -245,11 +245,11 @@ s.remate('Cuando se quedó, anotó más y recibió menos que su liga.',
          'En sus etapas cortas, casi siempre recibió más goles que el promedio.')
 s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió · promedio de su liga en esas temporadas',
        'En goles en contra, menos es mejor.'])
-s.guardar('carrusel/l9_ataque_defensa.png')
+s.guardar('carrusel/l11_ataque_defensa.png')
 
 # ── Lámina 8: ¿qué esperar en Tigres? (números grandes) ──────────────────────
 MORADO, AZUL_ = C.COLORES['morado'][0], C.COLORES['azul'][0]
-s = Lamina('TIGRES · QUÉ ESPERAR', '11/13')
+s = Lamina('TIGRES · QUÉ ESPERAR', '13/15')
 s.titulo(['¿Qué esperar', 'en Tigres?'])
 s.escudo('UANL', 1 - L - 0.065, 0.835, alto_pt=110)
 s.subtitulo('Lo que dicen sus números y los del último torneo de Tigres.')
@@ -282,7 +282,7 @@ for k, (col, num, sub, pill, tit, lineas) in enumerate(filas8):
 s.remate('Tigres ya trae la presión. Le faltan gol y tiempo.', 'Sus mejores etapas duraron 35 partidos o más.', color='azul')
 s.pie(['Datos: FotMob (Liga MX y ligas de sus clubes) · Sofascore (LigaPro 2026) · solo liga',
        'Contrato de un año según César Luis Merlo (acuerdo de palabra, 19 dic 2026).'])
-s.guardar('carrusel/l11_que_esperar.png')
+s.guardar('carrusel/l13_que_esperar.png')
 
 
 # ── Lámina 3: con tiempo, suma (versión sencilla: dos grupos y una barra por club) ─────────
@@ -293,7 +293,7 @@ ppg_c = (cortas.ppg * cortas.n).sum() / cortas.n.sum()
 assert (largas.ppg >= 1.6).all() and (cortas.ppg < 1.6).all()
 print(f'Lámina 3: largas {ppg_l:.2f} ({largas.n.sum()} partidos), cortas {ppg_c:.2f} ({cortas.n.sum()} partidos)')
 
-s = Lamina('TIAGO NUNES · RESULTADOS', '4/13')
+s = Lamina('TIAGO NUNES · RESULTADOS', '6/15')
 s.titulo(['Con tiempo,', 'le va bien'])
 s.subtitulo('Puntos por partido en la liga, de su etapa más corta a la más larga.')
 
@@ -335,4 +335,4 @@ s.remate(f'En 17 partidos, eso es unos {round(ppg_l * 17)} puntos contra unos {r
          'Ojo: también puede ser al revés, que se quedó más tiempo porque ganaba.')
 s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió él · victoria 3, empate 1',
        'PJ = partidos que dirigió en la liga.'])
-s.guardar('carrusel/l4_tiempo.png')
+s.guardar('carrusel/l6_tiempo.png')

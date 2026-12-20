@@ -16,7 +16,7 @@ from matplotlib.patches import FancyBboxPatch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from estilo import Lamina, C, L, MONO  # noqa: E402
 
-TOTAL = 13
+TOTAL = 15
 W = 1 - 2 * L
 VERDE = C.COLORES['verde'][0]
 NEUTRO = '#cfc9be'
@@ -31,7 +31,7 @@ ppg_l = sum(n * p for _, n, p in largas) / sum(n for _, n, p in largas)
 ppg_c = sum(n * p for _, n, p in cortas) / sum(n for _, n, p in cortas)
 
 # ── Lámina 12: conclusión ──────────────────────────────────────────────────
-s = Lamina('TIAGO NUNES · CONCLUSIÓN', f'12/{TOTAL}')
+s = Lamina('TIAGO NUNES · CONCLUSIÓN', f'14/{TOTAL}')
 s.titulo(['Puede funcionar,', 'si le dan tiempo'])
 s.subtitulo(f'Cuando dirigió 35 partidos o más, sacó {ppg_l:.1f} puntos por partido. Con menos, {ppg_c:.1f}.',
             'Barra: partidos que dirigió en cada club. Número: puntos por partido.')
@@ -60,10 +60,10 @@ s.remate('Con un año de contrato, queda justo en el límite.',
          'Ojo: no sabemos si le fue bien porque se quedó, o si se quedó porque le iba bien.', color='verde')
 s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió él · escudos: Wikipedia',
        'Contrato de un año según César Luis Merlo (acuerdo de palabra, no oficial).'])
-s.guardar('carrusel/l12_conclusion.png')
+s.guardar('carrusel/l14_conclusion.png')
 
 # ── Lámina 13: cierre (pregunta + comentar, compartir, guardar) ────────────
-s = Lamina('TIAGO NUNES · TU TURNO', f'13/{TOTAL}')
+s = Lamina('TIAGO NUNES · TU TURNO', f'15/{TOTAL}')
 s.titulo(['¿Le alcanzará', 'un año?'], y=0.815, size=76, paso=0.088)
 s.escudo('UANL', 1 - L - 0.085, 0.775, alto_pt=150)
 s.texto(L, 0.630, 'Tigres ya recupera el balón arriba como', fontsize=18, fontweight='medium')
@@ -83,4 +83,4 @@ for verbo, detalle, col in acciones:
     y -= 0.108
 t = s.texto(L, 0.075, 'catálisis', fontsize=32, fontweight='heavy')
 s.texto(s.der(t) + 0.022, 0.075, 'futbol explicado con datos', fontsize=16, color=C.INK_SUB)
-s.guardar('carrusel/l13_cierre.png')
+s.guardar('carrusel/l15_cierre.png')

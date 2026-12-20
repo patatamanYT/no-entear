@@ -23,7 +23,7 @@ sys.path.insert(0, SKILL[0] if SKILL else os.path.dirname(os.path.abspath(__file
 import comun as C  # noqa: E402
 
 DATOS = sys.argv[1] if len(sys.argv) > 1 else 'datos'
-LAMINA = '3/13'
+LAMINA = '5/15'
 MARCA = 'catálisis'
 
 # ── Etapas en primera división (fechas: Wikipedia + notas de datos) ──────────────
