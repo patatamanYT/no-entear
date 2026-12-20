@@ -15,7 +15,7 @@ FOTO = sys.argv[1] if len(sys.argv) > 1 else 'fotos/nunes_libertadores.jpg'
 CREDITO = sys.argv[2] if len(sys.argv) > 2 else 'Foto: Libertadores 2025'
 SALIDA = sys.argv[3] if len(sys.argv) > 3 else 'carrusel/l1_portada.png'
 
-s = Lamina('TIGRES · EL POSIBLE NUEVO TÉCNICO', '1/11')
+s = Lamina('TIGRES · EL POSIBLE NUEVO TÉCNICO', '1/12')
 s.titulo(['¿Quién es Tiago Nunes', 'y cómo encajaría en Tigres?'], y=0.868, size=50, paso=0.058)
 
 img = Image.open(FOTO).convert('RGB')

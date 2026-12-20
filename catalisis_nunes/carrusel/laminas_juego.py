@@ -14,7 +14,7 @@ from estilo import Lamina, C, L, MONO  # noqa: E402
 
 VERDE, NARANJA, AMBAR, AZUL, MORADO = (C.COLORES[c][0] for c in ('verde', 'naranja', 'ambar', 'azul', 'morado'))
 FONDO_BARRA = '#ebe7df'
-TOTAL = 11
+TOTAL = 12
 
 ETAPAS = [('Athletico', 'athletico', '2018–19'), ('Corinthians', 'corinthians', '2020'), ('Grêmio', 'gremio', '2021'),
           ('Ceará', 'ceara', '2021'), ('Sporting Cristal', 'sportingcristal', '2023'), ('Botafogo', 'botafogo', '2023'),

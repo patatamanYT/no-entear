@@ -12,7 +12,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
 
 VERDE, AZUL, NARANJA = (C.COLORES[c][0] for c in ('verde', 'azul', 'naranja'))
-TOTAL = 11
+TOTAL = 12
 W = 1 - 2 * L
 
 s = Lamina('TIAGO NUNES · LO MÁS DESTACADO', f'2/{TOTAL}')
