@@ -36,7 +36,8 @@ for club, k, anios in ETAPAS:
     todas += list(f)
     vc = f.value_counts()
     F.append(dict(club=club, anios=anios, n=len(f), cuatro=f.str.startswith('4').sum(), top=vc.index[0],
-                  top_n=int(vc.iloc[0])))
+                  top_n=int(vc.iloc[0]), seg=vc.index[1] if len(vc) > 1 else None,
+                  seg_n=int(vc.iloc[1]) if len(vc) > 1 else 0))
 F = pd.DataFrame(F)
 todas = pd.Series(todas)
 n_tot = len(todas)
@@ -48,58 +49,59 @@ assert list(clubes_cuatro.club) == ['Athletico', 'Corinthians', 'Grêmio', 'Cear
 ldu = F[F.club == 'LDU Quito'].iloc[0]
 
 
-def cancha(s, x, y, w, h, lineas, color, titulo, sub):
-    """Media cancha vertical con los puntos de una formación (portero abajo)."""
-    s.fig.add_artist(FancyBboxPatch((x, y), w, h, transform=s.fig.transFigure, boxstyle='round,pad=0,rounding_size=0.01',
-                                    facecolor='#eef3ea', edgecolor='#c9d6c2', linewidth=1.2))
-    s.fig.add_artist(Line2D([x, x + w], [y + h * 0.55, y + h * 0.55], transform=s.fig.transFigure, color='#c9d6c2',
-                            lw=1))
-    s.fig.add_artist(Rectangle((x + w * 0.3, y), w * 0.4, h * 0.09, transform=s.fig.transFigure, facecolor='none',
-                               edgecolor='#c9d6c2', lw=1))
+LINEAS = {'4-2-3-1': [4, 2, 3, 1], '4-3-3': [4, 3, 3], '4-4-2': [4, 4, 2], '3-4-3': [3, 4, 3]}
+CANCHA, RAYA = '#edf2e8', '#cdd8c5'
+
+
+def mini_cancha(s, x, y, w, h, lineas, color):
+    """Cancha vertical (portero abajo) con un punto por jugador."""
+    s.fig.add_artist(FancyBboxPatch((x, y), w, h, transform=s.fig.transFigure,
+                                    boxstyle='round,pad=0,rounding_size=0.008', facecolor=CANCHA, edgecolor=RAYA, lw=1))
+    s.fig.add_artist(Line2D([x, x + w], [y + h / 2] * 2, transform=s.fig.transFigure, color=RAYA, lw=1))
+    s.fig.add_artist(Rectangle((x + w * 0.3, y), w * 0.4, h * 0.10, transform=s.fig.transFigure, facecolor='none',
+                               edgecolor=RAYA, lw=1))
     filas = [1] + lineas
     for i, nfila in enumerate(filas):
-        yy = y + h * (0.07 + i * 0.86 / (len(filas) - 1))
+        yy = y + h * (0.07 + i * 0.85 / (len(filas) - 1))
         for j in range(nfila):
-            xx = x + w * (j + 1) / (nfila + 1)
-            s.fig.add_artist(Circle((xx, yy), 0.011, transform=s.fig.transFigure, facecolor=C.INK if i == 0 else color,
-                                    edgecolor='white', lw=1.5))
-    s.texto(x + w / 2, y + h + 0.038, titulo, fontsize=26, fontweight='heavy', ha='center', color=color)
-    s.texto(x + w / 2, y + h + 0.014, sub, fontsize=11, ha='center', color=C.INK_SUB, family=MONO)
+            s.fig.add_artist(Circle((x + w * (j + 1) / (nfila + 1), yy), 0.0072, transform=s.fig.transFigure,
+                                    facecolor=C.INK if i == 0 else color, edgecolor=CANCHA, lw=1.5))
 
 
-# ── Lámina 5: su dibujo ────────────────────────────────────────────────────
+# ── Lámina 6: su dibujo, club por club (8 canchas chicas, en orden) ────────
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'6/{TOTAL}')
 s.titulo(['Su dibujo,', 'y cómo cambió'])
-s.subtitulo('Formación con la que salió en cada partido de liga que dirigió (210 partidos).')
+s.subtitulo('Su formación más usada en cada club, en orden. Solo partidos de liga que dirigió.')
+t_ = s.texto(L, 0.712, '●', fontsize=13, color=AZUL, va='center')
+t_ = s.texto(s.der(t_) + 0.008, 0.712, 'con 4 defensas', fontsize=12.5, color=C.INK, va='center')
+t_ = s.texto(s.der(t_) + 0.03, 0.712, '●', fontsize=13, color=NARANJA, va='center')
+s.texto(s.der(t_) + 0.008, 0.712, 'con 3 defensas', fontsize=12.5, color=C.INK, va='center')
 
-wc, hc = 0.24, 0.20
-cancha(s, L + 0.04, 0.470, wc, hc, [4, 2, 3, 1], AZUL, '4-2-3-1 / 4-3-3',
-       f'{n_4231_433} de {n_tot} partidos')
-cancha(s, 1 - L - 0.04 - wc, 0.470, wc, hc, [3, 4, 3], AMBAR, '3-4-3 y variantes', 'su LDU, 2025–26')
-s.texto(0.5, 0.565, '→', fontsize=40, ha='center', va='center', color=C.INK_MUTED)
-s.texto(0.5, 0.530, 'en LDU', fontsize=11, ha='center', color=C.INK_MUTED, family=MONO)
+cols, gx, gy = 4, 0.022, 0.022
+wc = (1 - 2 * L - (cols - 1) * gx) / cols
+hc = 0.240
+for k, r in F.iterrows():
+    x = L + (k % cols) * (wc + gx)
+    y = 0.684 - hc - (k // cols) * (hc + gy)
+    tres = not r.top.startswith('4')
+    s.caja(x, y, wc, hc, color='naranja' if tres else None, lw=1.6 if tres else 1.0)
+    s.escudo(r.club, x + 0.024, y + hc - 0.028, alto_pt=22)
+    s.texto(x + 0.045, y + hc - 0.024, r.club, fontsize=12, fontweight='bold', va='center')
+    s.texto(x + 0.045, y + hc - 0.043, f'{r.anios} · {r.n} part.', fontsize=9.5, color=C.INK_SUB, family=MONO,
+            va='center')
+    mini_cancha(s, x + 0.030, y + 0.066, wc - 0.06, 0.112, LINEAS[r.top], NARANJA if tres else AZUL)
+    s.texto(x + 0.016, y + 0.040, r.top, fontsize=19, fontweight='heavy', va='center')
+    if r.seg_n == r.top_n:      # empate (Botafogo, 5 partidos)
+        nota = f'{r.top_n} de {r.n}, igual que {r.seg}'
+    else:
+        nota = f'en {r.top_n} de {r.n} partidos'
+    s.texto(x + 0.016, y + 0.016, nota, fontsize=10, color=C.INK_SUB, va='center')
 
-# Una fila por club: parte de partidos con 4 atrás
-s.seccion(0.418, '¿Cuántos partidos con 4 defensas atrás?')
-t_ = s.texto(L, 0.398, 'Azul: con 4 atrás.', fontsize=11.5, color=AZUL, fontweight='bold')
-s.texto(s.der(t_) + 0.01, 0.398, 'Amarillo: con 3 o 5 atrás.', fontsize=11.5, color=AMBAR, fontweight='bold')
-s.texto(1 - L, 0.418, 'MÁS USADA', fontsize=11, color=C.INK_SUB, family=MONO, ha='right')
-x0, wb = L + 0.27, 0.40
-for i, r in F.iterrows():
-    y = 0.368 - i * 0.0265
-    s.escudo(r.club, L + 0.012, y, alto_pt=18)
-    s.texto(L + 0.035, y, r.club, fontsize=12, fontweight='bold', va='center')
-    s.texto(L + 0.185, y, f'{r.n} part.', fontsize=10, color=C.INK_MUTED, family=MONO, va='center')
-    p = r.cuatro / r.n
-    barra(s, x0, y, wb, 0.016, AMBAR)
-    barra(s, x0, y, wb * p, 0.016, AZUL)
-    s.texto(x0 + wb + 0.012, y, f'{p:.0%}', fontsize=12, fontweight='bold', va='center',
-            color=AZUL if p >= 0.5 else AMBAR)
-    s.texto(1 - L, y, r.top, fontsize=12, fontweight='bold', color=C.INK, va='center', ha='right')
-
-s.remate('En 6 de sus 8 clubes salió con 4 atrás casi siempre.',
-         f'En LDU, su último club, cambió: solo {ldu.cuatro / ldu.n:.0%} de sus partidos con 4 atrás.', color='azul')
-s.pie(['Datos: FotMob · formación inicial, solo liga, solo partidos que dirigió él · escudos: Wikipedia', ''])
+s.remate('Con 4 defensas en casi todos sus clubes… hasta LDU.',
+         f'En LDU, su último club, salió con 3 o 5 defensas en {1 - ldu.cuatro / ldu.n:.0%} de los partidos.',
+         color='naranja', y=0.072)
+s.pie(['Datos: FotMob · formación inicial, solo liga, solo partidos que dirigió él · escudos: Wikipedia',
+       f'En total: 4-2-3-1 o 4-3-3 en {n_4231_433} de sus {n_tot} partidos.'])
 s.guardar('carrusel/l6_dibujo.png')
 
 
@@ -107,7 +109,8 @@ s.guardar('carrusel/l6_dibujo.png')
 LINEA = {'RW': 'Extremos', 'LW': 'Extremos', 'RM': 'Extremos', 'LM': 'Extremos', 'ST': 'Delanteros',
          'FW': 'Delanteros', 'CF': 'Delanteros', 'CM': 'Medios', 'DM': 'Medios', 'AM': 'Medios', 'MF': 'Medios',
          'CB': 'Defensas', 'RB': 'Defensas', 'LB': 'Defensas', 'DF': 'Defensas', 'GK': 'Defensas'}
-ORDEN = [('Extremos', NARANJA), ('Delanteros', MORADO), ('Medios', AZUL), ('Defensas', '#a8a196')]
+# Paleta validada (dataviz: CVD y contraste) en este orden de vecinos: morado, naranja, azul; gris = contexto
+ORDEN = [('Extremos', MORADO), ('Delanteros', NARANJA), ('Medios', AZUL), ('Defensas', '#a8a196')]
 
 G = []
 for club, f, anios, nota in [('Athletico', 'athletico_2019', '2019', 'dirigió 30 de 38'),
