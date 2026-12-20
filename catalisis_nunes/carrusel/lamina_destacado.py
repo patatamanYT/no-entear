@@ -12,7 +12,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
 
 VERDE, AZUL, NARANJA = (C.COLORES[c][0] for c in ('verde', 'azul', 'naranja'))
-TOTAL = 12
+TOTAL = 13
 W = 1 - 2 * L
 
 s = Lamina('TIAGO NUNES · LO MÁS DESTACADO', f'2/{TOTAL}')
@@ -28,8 +28,8 @@ def seccion(y, texto):
 y_sec = 0.738
 seccion(y_sec, 'Sus dos títulos grandes')
 wc, gap, hc = (W - 0.025) / 2, 0.025, 0.098
-for i, (copa, detalle) in enumerate([('Copa Sudamericana 2018', 'final vs Junior'),
-                                     ('Copa de Brasil 2019', 'final vs Internacional')]):
+for i, (copa, detalle) in enumerate([('Copa Sudamericana 2018', 'vs Junior'),
+                                     ('Copa de Brasil 2019', 'vs Internacional')]):
     x = L + i * (wc + gap)
     y = y_sec - 0.020 - hc
     s.caja(x, y, wc, hc, color='verde')
@@ -45,7 +45,7 @@ y_sec = 0.560
 seccion(y_sec, 'Su Libertadores 2025 con LDU')
 rondas = [('OCTAVOS', 'Botafogo', '0-1', '2-0', '2-1', True, 'su exclub'),
           ('CUARTOS', 'São Paulo', '2-0', '1-0', '3-0', True, ''),
-          ('SEMIFINAL', 'Palmeiras', '3-0', '0-4', '3-4', False, 'a un gol de la final')]
+          ('SEMIFINAL', 'Palmeiras', '3-0', '0-4', '3-4', False, 'a 1 gol de la final')]
 wr, gr, hr = (W - 2 * 0.02) / 3, 0.02, 0.128
 y_cam = y_sec - 0.040                      # línea del camino
 y = y_cam - 0.016 - hr                     # tarjetas

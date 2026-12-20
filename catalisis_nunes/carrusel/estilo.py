@@ -4,6 +4,7 @@ import sys
 import glob
 
 import matplotlib
+import matplotlib.text
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle
@@ -15,13 +16,16 @@ import comun as C  # noqa: E402,F401
 
 MARCA = 'catálisis'
 L = 0.06
+# Todo el texto y los escudos se ven ESCALA veces más grandes sobre el mismo lienzo 1080×1350
+# (se lee en celular). El tamaño en pixeles de la imagen no cambia.
+ESCALA = 1.2
 SANS, MONO = C.preparar_fuentes()
 plt.rcParams['font.family'] = SANS
 
 
 class Lamina:
     def __init__(self, encabezado, lamina):
-        self.fig = fig = plt.figure(figsize=(10.8, 13.5), dpi=200)
+        self.fig = fig = plt.figure(figsize=(10.8 / ESCALA, 13.5 / ESCALA), dpi=200 * ESCALA)
         fig.patch.set_facecolor(C.BG)
         fig.add_artist(FancyBboxPatch((0.006, 0.006), 0.988, 0.988, transform=fig.transFigure,
                                       boxstyle='round,pad=0,rounding_size=0.012',
@@ -44,7 +48,7 @@ class Lamina:
     def titulo(self, lineas, y=0.872, size=58, paso=0.066):
         """Título en dos líneas, todo en negro."""
         for i, linea in enumerate(lineas):
-            self.fig.text(L - 0.004, y - i * paso, linea, fontsize=size, fontweight='heavy', color=C.INK,
+            self.fig.text(L - 0.004, y - i * paso, linea, fontsize=size / ESCALA, fontweight='heavy', color=C.INK,
                           va='baseline')
         return y - (len(lineas) - 1) * paso
 
@@ -67,6 +71,7 @@ class Lamina:
     def texto(self, x, y, s, **kw):
         base = dict(fontsize=16, color=C.INK, va='baseline')
         base.update(kw)
+        base['fontsize'] = max(base['fontsize'], 11)  # nada más chico que esto: se lee en celular
         return self.fig.text(x, y, s, **base)
 
     def pildora(self, x, y, s, color, size=11):
@@ -90,11 +95,39 @@ class Lamina:
 
     def pie(self, lineas):
         for i, s in enumerate(lineas[:2]):
-            self.fig.text(L, 0.030 - 0.016 * i, s, family=MONO, fontsize=9.5, color=C.INK_MUTED, va='baseline')
-        self.fig.text(1 - L, 0.014, MARCA, family=MONO, fontsize=9.5, color=C.INK_MUTED, ha='right',
-                      va='baseline')
+            self.fig.text(L, 0.034 - 0.019 * i, s, family=MONO, fontsize=10.5, color=C.INK_MUTED, va='baseline')
+
+    def revisar(self):
+        """Avisa si un texto se sale de la lámina o se encima con otro."""
+        revisar(self.fig)
 
     def guardar(self, salida):
+        self.revisar()
         plt.savefig(salida, dpi=self.fig.dpi, facecolor=C.BG)
         plt.close(self.fig)
         print('Guardado:', salida, '->', C.guardar_1080(salida))
+
+
+def revisar(fig, margen=0.015):
+    """Revisión de legibilidad: textos fuera del lienzo y textos encimados (se imprime, no truena)."""
+    r = fig.canvas.get_renderer()
+    W, H = fig.bbox.width, fig.bbox.height
+    textos = [t for t in fig.findobj(matplotlib.text.Text) if t.get_visible() and t.get_text().strip()]
+    cajas = []
+    for t in textos:
+        try:
+            b = t.get_window_extent(r)
+        except Exception:
+            continue
+        if b.width < 1:
+            continue
+        cajas.append((t, b))
+        if b.x0 < W * margen or b.x1 > W * (1 - margen) or b.y0 < 0 or b.y1 > H:
+            print(f'  ⚠ fuera de la lámina: {t.get_text()[:50]!r}')
+    for i in range(len(cajas)):
+        for j in range(i + 1, len(cajas)):
+            a, b = cajas[i][1], cajas[j][1]
+            ix = min(a.x1, b.x1) - max(a.x0, b.x0)
+            iy = min(a.y1, b.y1) - max(a.y0, b.y0)
+            if ix > 2 and iy > 0.3 * min(a.height, b.height):
+                print(f'  ⚠ encimados: {cajas[i][0].get_text()[:35]!r} / {cajas[j][0].get_text()[:35]!r}')

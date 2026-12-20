@@ -14,7 +14,7 @@ from estilo import Lamina, C, L, MONO  # noqa: E402
 
 VERDE, NARANJA, AMBAR, AZUL, MORADO = (C.COLORES[c][0] for c in ('verde', 'naranja', 'ambar', 'azul', 'morado'))
 FONDO_BARRA = '#ebe7df'
-TOTAL = 12
+TOTAL = 13
 
 ETAPAS = [('Athletico', 'athletico', '2018–19'), ('Corinthians', 'corinthians', '2020'), ('Grêmio', 'gremio', '2021'),
           ('Ceará', 'ceara', '2021'), ('Sporting Cristal', 'sportingcristal', '2023'), ('Botafogo', 'botafogo', '2023'),
@@ -71,7 +71,7 @@ def mini_cancha(s, x, y, w, h, lineas, color):
 # ── Lámina 6: su dibujo, club por club (8 canchas chicas, en orden) ────────
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'6/{TOTAL}')
 s.titulo(['Su dibujo,', 'y cómo cambió'])
-s.subtitulo('Su formación más usada en cada club, en orden. Solo partidos de liga que dirigió.')
+s.subtitulo('Su formación más usada en cada club. Solo partidos de liga que dirigió.')
 t_ = s.texto(L, 0.712, '●', fontsize=13, color=AZUL, va='center')
 t_ = s.texto(s.der(t_) + 0.008, 0.712, 'con 4 defensas', fontsize=12.5, color=C.INK, va='center')
 t_ = s.texto(s.der(t_) + 0.03, 0.712, '●', fontsize=13, color=NARANJA, va='center')
@@ -87,7 +87,7 @@ for k, r in F.iterrows():
     s.caja(x, y, wc, hc, color='naranja' if tres else None, lw=1.6 if tres else 1.0)
     s.escudo(r.club, x + 0.024, y + hc - 0.028, alto_pt=22)
     s.texto(x + 0.045, y + hc - 0.024, r.club, fontsize=12, fontweight='bold', va='center')
-    s.texto(x + 0.045, y + hc - 0.043, f'{r.anios} · {r.n} part.', fontsize=9.5, color=C.INK_SUB, family=MONO,
+    s.texto(x + 0.045, y + hc - 0.043, f'{r.anios} · {r.n} PJ', fontsize=9.5, color=C.INK_SUB, family=MONO,
             va='center')
     mini_cancha(s, x + 0.030, y + 0.066, wc - 0.06, 0.112, LINEAS[r.top], NARANJA if tres else AZUL)
     s.texto(x + 0.016, y + 0.040, r.top, fontsize=19, fontweight='heavy', va='center')
@@ -171,6 +171,6 @@ for i, r in G.iterrows():
 
 s.remate('En sus equipos, 2 de cada 3 goles fueron de extremos y delanteros.',
          f'En Tigres, los extremos metieron {G.iloc[3].Extremos} de 18. El gol pasó por Brunetta.', color='naranja')
-s.pie(['Datos: FotMob · goles de liga de toda la temporada (en Athletico y LDU incluye partidos de otro técnico)',
+s.pie(['Datos: FotMob · goles de liga de la temporada (Athletico y LDU: incluye otro técnico)',
        'Tigres: solo goles con Tigres. Posición = la que da FotMob a cada jugador.'])
 s.guardar('carrusel/l7_goles.png')

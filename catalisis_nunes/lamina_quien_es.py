@@ -23,7 +23,7 @@ sys.path.insert(0, SKILL[0] if SKILL else os.path.dirname(os.path.abspath(__file
 import comun as C  # noqa: E402
 
 DATOS = sys.argv[1] if len(sys.argv) > 1 else 'datos'
-LAMINA = '3/12'
+LAMINA = '3/13'
 MARCA = 'catálisis'
 
 # ── Etapas en primera división (fechas: Wikipedia + notas de datos) ──────────────
@@ -68,7 +68,7 @@ mas_larga = E.loc[E.meses.idxmax()]
 # ── Figura ────────────────────────────────────────────────────────────────────
 SANS, MONO = C.preparar_fuentes()
 plt.rcParams['font.family'] = SANS
-fig = plt.figure(figsize=(10.8, 13.5), dpi=200)
+fig = plt.figure(figsize=(10.8 / 1.2, 13.5 / 1.2), dpi=240)  # texto 1.2× más grande, mismo 1080×1350
 fig.patch.set_facecolor(C.BG)
 fig.add_artist(FancyBboxPatch((0.006, 0.006), 0.988, 0.988, transform=fig.transFigure,
                               boxstyle='round,pad=0,rounding_size=0.012',
@@ -91,8 +91,8 @@ fig.text(xm + 0.024, 0.956, C.espaciado('TIAGO NUNES · SU CARRERA'), family=MON
 fig.text(1 - L, 0.955, LAMINA, family=MONO, fontsize=11, color=C.INK_SUB, ha='right', va='baseline')
 
 # Título
-fig.text(L - 0.004, 0.872, 'Tiago Nunes,', fontsize=58, fontweight='heavy', color=C.INK, va='baseline')
-fig.text(L - 0.004, 0.806, 'club por club', fontsize=58, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L - 0.004, 0.872, 'Tiago Nunes,', fontsize=48, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L - 0.004, 0.806, 'club por club', fontsize=48, fontweight='heavy', color=C.INK, va='baseline')
 fig.text(L, 0.752, 'Brasileño, 46 años. Empezó como preparador físico.',
          fontsize=15.5, color=C.INK, fontweight='medium', va='baseline')
 fig.text(L, 0.727, 'Llegó a primera como interino en Athletico, en 2018.',
@@ -180,5 +180,6 @@ fig.text(L, 0.022, 'Datos: FotMob (solo liga) · trayectoria, títulos y '
 fig.text(1 - L, 0.022, MARCA, family=MONO, fontsize=9.5, color=C.INK_MUTED, ha='right', va='baseline')
 
 salida = 'lamina2_quien_es_nunes.png'
+import sys; sys.path.insert(0, 'carrusel'); from estilo import revisar; revisar(fig)
 plt.savefig(salida, dpi=fig.dpi, facecolor=C.BG)
 print('Guardado:', salida, '\nPara Instagram:', C.guardar_1080(salida))
