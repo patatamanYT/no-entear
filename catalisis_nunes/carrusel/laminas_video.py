@@ -19,30 +19,79 @@ VERDE, NARANJA = C.COLORES['verde'][0], C.COLORES['naranja'][0]
 SUDAMERICANA, PALMEIRAS = sys.argv[1], sys.argv[2]
 
 
-def montar(fondo_png, video, cortes, caja, salida, escala_ancho=None):
-    """Pone los cortes [(inicio, fin), ...] del video dentro de caja=(x, y_arriba, w, h) en fracciones de lámina."""
-    fondo = fondo_png.replace('.png', '_1080.png')
+PAD, RADIO = 9, 26          # grosor del marco y radio de las esquinas, en px de 1080
+SCRATCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_tmp_video')
+
+
+def _rect_px(caja):
     x, ytop, w, h = caja
     px, py, pw, ph = round(x * 1080), round((1 - ytop) * 1350), round(w * 1080), round(h * 1350)
-    pw, ph = pw - pw % 2, ph - ph % 2
+    return px, py, pw - pw % 2, ph - ph % 2
+
+
+def _mascara(pw, ph, radio, ruta):
+    """Esquinas redondeadas para el video (blanco = se ve)."""
+    from PIL import Image, ImageDraw
+    m = Image.new('L', (pw, ph), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=radio, fill=255)
+    m.save(ruta)
+
+
+def _etiqueta(texto, ruta):
+    """Píldora 'VIDEO' (fondo oscuro, triángulo de play) con transparencia."""
+    from PIL import Image, ImageDraw, ImageFont
+    from matplotlib import font_manager
+    fuente = ImageFont.truetype(font_manager.findfont(font_manager.FontProperties(family=C.preparar_fuentes()[0],
+                                                                                  weight='bold')), 24)
+    tw = ImageDraw.Draw(Image.new('RGBA', (1, 1))).textlength(texto, font=fuente)
+    w, h = int(tw) + 74, 46
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(22, 21, 26, 225))
+    d.polygon([(20, 13), (20, 33), (37, 23)], fill=(255, 255, 255, 255))
+    d.text((48, h / 2), texto, font=fuente, fill=(255, 255, 255, 255), anchor='lm')
+    im.save(ruta)
+
+
+def montar(fondo_png, video, cortes, caja, salida, etiqueta='VIDEO'):
+    """Pone los cortes [(inicio, fin), ...] del video dentro de caja=(x, y_arriba, w, h) en fracciones de lámina."""
+    os.makedirs(SCRATCH, exist_ok=True)
+    fondo = fondo_png.replace('.png', '_1080.png')
+    px, py, pw, ph = _rect_px(caja)
+    mask, pill = os.path.join(SCRATCH, 'mask.png'), os.path.join(SCRATCH, 'pill.png')
+    _mascara(pw, ph, RADIO - PAD // 2, mask)
+    _etiqueta(etiqueta, pill)
     partes = ''.join(f'[0:v]trim={a}:{b},setpts=PTS-STARTPTS[c{i}];' for i, (a, b) in enumerate(cortes))
     unir = ''.join(f'[c{i}]' for i in range(len(cortes))) + f'concat=n={len(cortes)}:v=1:a=0[v];'
     filtro = (partes + unir +
-              f'[v]scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},fps=30[vid];'
-              f'[1:v][vid]overlay={px}:{py}:shortest=1,format=yuv420p[out]')
+              f'[v]scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},fps=30,format=rgba[vid];'
+              f'[2:v]format=gray[m];[vid][m]alphamerge[vr];'
+              f'[1:v][vr]overlay={px}:{py}:shortest=1[t];'
+              f'[t][3:v]overlay={px + 18}:{py + 18},format=yuv420p[out]')
     dur = sum(b - a for a, b in cortes)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-loop', '1', '-t', str(dur), '-i', fondo,
+                    '-loop', '1', '-i', mask, '-loop', '1', '-i', pill,
                     '-filter_complex', filtro, '-map', '[out]', '-an', '-c:v', 'libx264', '-preset', 'slow',
-                    '-crf', '18', '-movflags', '+faststart', salida], check=True)
-    # portada del video (primer cuadro) para revisarla como imagen
+                    '-crf', '18', '-movflags', '+faststart', '-t', str(dur), salida], check=True)
+    # un cuadro del video para revisarlo como imagen
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '2', '-i', salida, '-frames:v', '1',
                     salida.replace('.mp4', '_cuadro.png')], check=True)
     print('Video:', salida, f'({dur:.0f} s)')
 
 
-def marco(s, caja):
+def marco(s, caja, color=C.INK):
+    """Sombra suave + marco grueso redondeado alrededor de donde irá el video."""
+    from matplotlib.patches import FancyBboxPatch
     x, ytop, w, h = caja
-    s.caja(x - 0.004, ytop - h - 0.003, w + 0.008, h + 0.006, color=None, lw=1.2)
+    dx, dy = PAD / 1080, PAD / 1350
+    r = RADIO / 1080
+    for k, (off, alpha) in enumerate([(0.010, 0.05), (0.006, 0.07), (0.003, 0.09)]):
+        s.fig.add_artist(FancyBboxPatch((x - dx + off * 0.3, ytop - h - dy - off), w + 2 * dx, h + 2 * dy,
+                                        transform=s.fig.transFigure, boxstyle=f'round,pad=0,rounding_size={r}',
+                                        facecolor='black', edgecolor='none', alpha=alpha, zorder=1))
+    s.fig.add_artist(FancyBboxPatch((x - dx, ytop - h - dy), w + 2 * dx, h + 2 * dy, transform=s.fig.transFigure,
+                                    boxstyle=f'round,pad=0,rounding_size={r}', facecolor=color, edgecolor='none',
+                                    zorder=2))
 
 
 # ── 3: Sudamericana 2018 (video horizontal, a lo ancho) ─────────────────────
@@ -52,7 +101,7 @@ s.escudo('Athletico', 1 - L - 0.06, 0.84, alto_pt=95)
 s.subtitulo('Copa Sudamericana 2018 con Athletico.',
             'Llegó como interino en junio; en diciembre ya era campeón.')
 caja3 = (L, 0.695, W, W * 1080 / 1350 * 3 / 4)
-marco(s, caja3)
+marco(s, caja3, '#c8102e')
 yb = caja3[1] - caja3[3] - 0.078
 for i, (num, l1, l2, col) in enumerate([('2-2', 'global', 'vs Junior', C.INK),
                                         ('4-3', 'en penales', 'en Curitiba', VERDE),
@@ -64,14 +113,14 @@ for i, (num, l1, l2, col) in enumerate([('2-2', 'global', 'vs Junior', C.INK),
 s.pie(['Video: TikTok @weare.cap · sin audio · datos: Wikipedia (final de la Sudamericana 2018)', ''])
 s.guardar('carrusel/l3_video_sudamericana.png')
 montar('carrusel/l3_video_sudamericana.png', SUDAMERICANA, [(7.0, 16.9)], caja3,
-       'carrusel/l3_video_sudamericana.mp4')
+       'carrusel/l3_video_sudamericana.mp4', etiqueta='VIDEO · EL FESTEJO')
 
 # ── 4: LDU 3-0 Palmeiras (video vertical, a la derecha) ────────────────────
 s = Lamina('TIAGO NUNES · LO MÁS DESTACADO', f'4/{TOTAL}')
 s.titulo(['El 3-0', 'a Palmeiras'])
 wv = 0.47
 caja4 = (1 - L - wv, 0.735, wv, wv * 1080 / 1350 * 16 / 9)
-marco(s, caja4)
+marco(s, caja4, VERDE)
 xc = L
 s.texto(xc, 0.700, C.espaciado('LIBERTADORES 2025'), fontsize=12, family=MONO, color=C.INK_SUB, fontweight='bold')
 s.escudo('LDU Quito', xc + 0.030, 0.652, alto_pt=50)
@@ -86,9 +135,7 @@ s.texto(xc - 0.002, 0.330, '0-4', fontsize=44, fontweight='heavy', color=NARANJA
 s.texto(xc, 0.290, 'en São Paulo.', fontsize=15, fontweight='bold')
 s.texto(xc, 0.262, 'Quedó fuera por un gol', fontsize=14, color=C.INK_SUB)
 s.texto(xc, 0.237, '(3-4 en el global).', fontsize=14, color=C.INK_SUB)
-s.texto(xc, 0.150, 'En el video:', fontsize=13, color=C.INK_SUB)
-s.texto(xc, 0.124, 'los 3 goles de la ida.', fontsize=15, fontweight='bold')
 s.pie(['Video: TikTok @libertadoresbr · sin audio', 'Marcadores: Wikipedia (ESPN, CONMEBOL)'])
 s.guardar('carrusel/l4_video_palmeiras.png')
 montar('carrusel/l4_video_palmeiras.png', PALMEIRAS, [(0.0, 12.5), (53.0, 60.0), (73.0, 84.5)], caja4,
-       'carrusel/l4_video_palmeiras.mp4')
+       'carrusel/l4_video_palmeiras.mp4', etiqueta='VIDEO · LOS 3 GOLES')
