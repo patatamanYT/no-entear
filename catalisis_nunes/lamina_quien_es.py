@@ -23,7 +23,7 @@ sys.path.insert(0, SKILL[0] if SKILL else os.path.dirname(os.path.abspath(__file
 import comun as C  # noqa: E402
 
 DATOS = sys.argv[1] if len(sys.argv) > 1 else 'datos'
-LAMINA = '2/10'
+LAMINA = '3/11'
 MARCA = 'catálisis'
 
 # ── Etapas en primera división (fechas: Wikipedia + notas de datos) ──────────────
@@ -86,7 +86,7 @@ def borde_der(t):
 t = fig.text(L, 0.955, MARCA, fontsize=17, fontweight='heavy', color=C.INK, va='baseline')
 xm = borde_der(t)
 fig.text(xm + 0.008, 0.955, '|', fontsize=15, color='#c8c2b7', va='baseline')
-fig.text(xm + 0.024, 0.956, C.espaciado('TIGRES · EL POSIBLE NUEVO TÉCNICO'), family=MONO, fontsize=10.5,
+fig.text(xm + 0.024, 0.956, C.espaciado('TIAGO NUNES · SU CARRERA'), family=MONO, fontsize=10.5,
          color=C.INK_SUB, va='baseline')
 fig.text(1 - L, 0.955, LAMINA, family=MONO, fontsize=11, color=C.INK_SUB, ha='right', va='baseline')
 
@@ -98,32 +98,12 @@ fig.text(L, 0.758, 'Brasileño, 46 años. Empezó como preparador físico y lleg
 fig.text(L, 0.733, 'como interino en Athletico, en 2018.',
          fontsize=17, color=C.INK, fontweight='medium', va='baseline')
 
-# ── Tres tarjetas de logros ──
-logros = [
-    ('verde',  'CAMPEÓN', 'Copa Sudamericana', '2018 · Athletico'),
-    ('verde',  'CAMPEÓN', 'Copa de Brasil', '2019 · Athletico'),
-    ('azul',   'SEMIFINAL', 'Libertadores', '2025 · LDU Quito'),
-]
-w, h, gap, y0 = (1 - 2 * L - 2 * 0.02) / 3, 0.115, 0.02, 0.585
-for i, (col, pill, titulo, sub) in enumerate(logros):
-    x0 = L + i * (w + gap)
-    borde, relleno = C.COLORES[col]
-    fig.add_artist(FancyBboxPatch((x0, y0), w, h, transform=fig.transFigure,
-                                  boxstyle='round,pad=0,rounding_size=0.012',
-                                  facecolor=relleno, edgecolor=borde, linewidth=1.6))
-    fig.text(x0 + 0.018, y0 + h - 0.030, pill, fontsize=10.5, fontweight='bold', color='white', va='baseline',
-             bbox=dict(boxstyle='round,pad=0.4,rounding_size=0.8', facecolor=borde, edgecolor='none'))
-    fig.text(x0 + 0.018, y0 + 0.042, titulo, fontsize=17, fontweight='heavy', color=C.INK, va='baseline')
-    fig.text(x0 + 0.018, y0 + 0.016, sub, family=MONO, fontsize=10, color=C.INK_SUB, va='baseline')
-fig.text(L, y0 - 0.024, 'En la Libertadores 2025 eliminó a Botafogo y São Paulo, y le ganó 3-0 a Palmeiras en la ida.',
-         fontsize=12, color=C.INK_SUB, va='baseline')
-
 # ── Línea de tiempo ──
-fig.text(L, 0.515, 'Ocho clubes en ocho años', fontsize=24, fontweight='heavy', color=C.INK, va='baseline')
-fig.text(L, 0.490, 'Cuánto duró en cada club y cuántos partidos de liga dirigió',
+fig.text(L, 0.672, 'Ocho clubes en ocho años', fontsize=24, fontweight='heavy', color=C.INK, va='baseline')
+fig.text(L, 0.647, 'Cuánto duró en cada club y cuántos partidos de liga dirigió',
          fontsize=13, color=C.INK_SUB, va='baseline')
 
-ax = fig.add_axes([0.255, 0.125, 0.685, 0.345])
+ax = fig.add_axes([0.255, 0.125, 0.685, 0.495])
 ax.set_facecolor(C.PANEL)
 for s in ax.spines.values():
     s.set_visible(False)

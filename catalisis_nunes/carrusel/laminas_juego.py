@@ -14,7 +14,7 @@ from estilo import Lamina, C, L, MONO  # noqa: E402
 
 VERDE, NARANJA, AMBAR, AZUL, MORADO = (C.COLORES[c][0] for c in ('verde', 'naranja', 'ambar', 'azul', 'morado'))
 FONDO_BARRA = '#ebe7df'
-TOTAL = 10
+TOTAL = 11
 
 ETAPAS = [('Athletico', 'athletico', '2018–19'), ('Corinthians', 'corinthians', '2020'), ('Grêmio', 'gremio', '2021'),
           ('Ceará', 'ceara', '2021'), ('Sporting Cristal', 'sportingcristal', '2023'), ('Botafogo', 'botafogo', '2023'),
@@ -68,7 +68,7 @@ def cancha(s, x, y, w, h, lineas, color, titulo, sub):
 
 
 # ── Lámina 5: su dibujo ────────────────────────────────────────────────────
-s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'5/{TOTAL}')
+s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'6/{TOTAL}')
 s.titulo(['Su dibujo,', 'y cómo cambió'])
 s.texto(L, 0.705, 'Formación con la que salió en cada partido de liga que dirigió (210 partidos).', fontsize=15)
 
@@ -100,7 +100,7 @@ s.pildora(x0 + 0.11, 0.087, '3 O 5 ATRÁS', AMBAR, size=10.5)
 s.texto(L, 0.054, f'En 6 de sus 8 clubes salió con 4 atrás casi siempre. En LDU, su último club, lo hizo solo en '
         f'{ldu.cuatro / ldu.n:.0%}.', fontsize=12.5, fontweight='bold')
 s.pie(['Datos: FotMob · formación inicial, solo liga, solo partidos que dirigió él · escudos: Wikipedia', ''])
-s.guardar('carrusel/l5_dibujo.png')
+s.guardar('carrusel/l6_dibujo.png')
 
 
 # ── Datos de goles por línea ───────────────────────────────────────────────
@@ -136,7 +136,7 @@ print(G.to_string())
 assert (G.arriba.iloc[:3] >= 0.6).all()
 
 # ── Lámina 6: quién mete los goles ─────────────────────────────────────────
-s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'6/{TOTAL}')
+s = Lamina('TIAGO NUNES · CÓMO JUEGA', f'7/{TOTAL}')
 s.titulo(['Sus goles', 'vienen de arriba'])
 s.texto(L, 0.705, 'De quién fueron los goles de liga de sus tres etapas más largas, por posición.', fontsize=15)
 
@@ -173,4 +173,4 @@ s.texto(L + 0.025, 0.080, f'En Tigres, los extremos metieron {G.iloc[3].Extremos
         fontsize=12.5, color=C.INK_SUB)
 s.pie(['Datos: FotMob · goles de liga de toda la temporada (en Athletico y LDU incluye partidos de otro técnico)',
        'Tigres: solo goles con Tigres. Posición = la que da FotMob a cada jugador.'])
-s.guardar('carrusel/l6_goles.png')
+s.guardar('carrusel/l7_goles.png')
