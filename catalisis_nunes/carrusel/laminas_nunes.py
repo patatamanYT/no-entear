@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 import pandas as pd
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Rectangle, Circle
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -119,9 +119,9 @@ top, paso = 0.668, 0.062
 for i, r in R.sort_values('n', ascending=False).reset_index(drop=True).iterrows():
     y = top - i * paso
     fila_club(s, r, y)
-    barra(s, x0, y, xp(r.pos) - x0, 0.026, AZUL if r.pos > r.pos_liga else NARANJA)
+    barra(s, x0, y, xp(r.pos) - x0, 0.020, AZUL if r.pos > r.pos_liga else NARANJA)
     s.texto(max(xp(r.pos), xp(r.pos_sin) if not np.isnan(r.pos_sin) else 0) + 0.012, y, f'{r.pos:.0f}%', fontsize=13, fontweight='bold',
-            color=AZUL if r.pos > r.pos_liga else NARANJA, va='center')
+            color=C.INK, va='center')
     if not np.isnan(r.pos_sin):
         s.fig.add_artist(Line2D([xp(r.pos_sin)] * 2, [y - 0.019, y + 0.019], transform=s.fig.transFigure,
                                 color=C.INK, lw=2.2))
@@ -160,27 +160,40 @@ print(P)
 s = Lamina('TIAGO NUNES · CÓMO JUEGA', '10/11')
 s.titulo(['¿Presiona', 'arriba?'])
 s.subtitulo('Depende del equipo. Lugar en su liga en balones recuperados cerca del área rival.')
-x0, x1 = 0.36, 0.86
-top, paso = 0.660, 0.085
+# Forma: una pista por temporada con un punto por equipo de su liga; su equipo resaltado.
+# Más a la derecha = más balones recuperados cerca del área rival.
+x0, x1 = 0.40, 0.90
+top, paso = 0.640, 0.080
+s.texto(x0, top + 0.048, '← recupera menos', fontsize=11, color=C.INK_SUB, va='center')
+s.texto(x1, top + 0.048, 'recupera más →', fontsize=11, color=C.INK_SUB, va='center', ha='right')
+
+
+def pista(y, lugar, total, color, etiqueta):
+    s.fig.add_artist(Line2D([x0, x1], [y, y], transform=s.fig.transFigure, color='#ddd7cc', lw=1.5, zorder=1))
+    for k in range(total):                       # k = 0 es el último lugar
+        xk = x0 + (x1 - x0) * k / (total - 1)
+        s.fig.add_artist(Circle((xk, y), 0.0042, transform=s.fig.transFigure, facecolor='#cfc9be', edgecolor='none',
+                                zorder=2))
+    xs_ = x0 + (x1 - x0) * (total - lugar) / (total - 1)
+    s.fig.add_artist(Circle((xs_, y), 0.0115, transform=s.fig.transFigure, facecolor=color, edgecolor=C.BG, lw=2,
+                            zorder=3))
+    s.texto(xs_, y + 0.024, etiqueta, fontsize=13, fontweight='heavy', color=C.INK, ha='center', va='center')
+
+
 for i, r in P.iterrows():
     y = top - i * paso
     s.escudo(r.club, L + 0.02, y, alto_pt=24)
     s.texto(L + 0.05, y + 0.006, f'{r.club} {r.anios}', fontsize=13.5, fontweight='bold', va='center')
     s.texto(L + 0.05, y - 0.013, f'dirigió {r.con} de {r.de} partidos', fontsize=9.5, color=C.INK_MUTED,
             family=MONO, va='center')
-    col = VERDE if r.pct >= 0.75 else (NARANJA if r.pct < 0.5 else '#a8a39a')
-    barra(s, x0, y, (x1 - x0), 0.026, '#ebe6dd')
-    barra(s, x0, y, (x1 - x0) * r.pct, 0.026, col)
-    s.texto(x1 + 0.012, y, f'{r.lugar}.º de {r.total}', fontsize=13, fontweight='bold', color=col, va='center')
-y = top - len(P) * paso - 0.01
-s.fig.add_artist(Line2D([L, 1 - L], [y + 0.042] * 2, transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
+    pista(y, r.lugar, r.total, AZUL, f'{r.lugar}.º de {r.total}')
+y = top - len(P) * paso - 0.012
+s.fig.add_artist(Line2D([L, 1 - L], [y + 0.045] * 2, transform=s.fig.transFigure, color=C.PANEL_EDGE, lw=1.2))
 s.escudo('UANL', L + 0.02, y, alto_pt=24)
 s.texto(L + 0.05, y + 0.006, 'Tigres hoy', fontsize=13.5, fontweight='bold', va='center')
-s.texto(L + 0.05, y - 0.013, 'Apertura 2026, sin Nunes', fontsize=10.5, color=C.INK_MUTED, family=MONO, va='center')
-pct_t = 1 - (lug_t - 1) / (len(E) - 1)
-barra(s, x0, y, (x1 - x0), 0.026, '#ebe6dd')
-barra(s, x0, y, (x1 - x0) * pct_t, 0.026, AMBAR)
-s.texto(x1 + 0.012, y, f'{lug_t}.º de {len(E)}', fontsize=13, fontweight='bold', color=AMBAR, va='center')
+s.texto(L + 0.05, y - 0.013, 'Apertura 2026, sin Nunes', fontsize=9.5, color=C.INK_MUTED, family=MONO, va='center')
+pista(y, lug_t, len(E), C.INK, f'{lug_t}.º de {len(E)}')
+s.texto(x0, y - 0.035, 'Cada punto gris es un equipo de esa liga.', fontsize=11, color=C.INK_SUB, va='center')
 s.remate('En LDU y en su segundo año en Athletico, de los que más recuperaron arriba.',
          'En la U. Católica, de los que menos. Tigres ya llega con esa costumbre.')
 s.pie(['Datos: FotMob · recuperaciones por partido en el último tercio · temporadas donde dirigió al menos la mitad',
@@ -288,7 +301,7 @@ D = R.sort_values('n').reset_index(drop=True)
 ax = s.fig.add_axes([L, 0.235, 1 - 2 * L, 0.425])
 ax.set_facecolor('none')
 cols = [VERDE if n >= 35 else NARANJA for n in D.n]
-ax.bar(range(len(D)), D.ppg, width=0.72, color=cols, zorder=3)
+ax.bar(range(len(D)), D.ppg, width=0.48, color=cols, zorder=3)
 ax.set_ylim(0, 2.45)
 ax.set_xlim(-0.6, len(D) - 0.4)
 for y in (0.5, 1.0, 1.5, 2.0):
@@ -300,7 +313,7 @@ ax.set_xticks([])
 ax.set_yticks([])
 inv = s.fig.transFigure.inverted()
 for k, r in D.iterrows():
-    ax.text(k, r.ppg + 0.06, f'{r.ppg:.2f}', ha='center', va='bottom', fontsize=17, fontweight='heavy', color=cols[k])
+    ax.text(k, r.ppg + 0.06, f'{r.ppg:.2f}', ha='center', va='bottom', fontsize=17, fontweight='heavy', color=C.INK)
     xf = inv.transform(ax.transData.transform((k, 0)))[0]
     yt = inv.transform(ax.transData.transform((k, r.ppg + 0.36)))[1]
     s.escudo(r.club, xf, yt, alto_pt=30)
