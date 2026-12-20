@@ -8,18 +8,26 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from estilo import Lamina, C, L, MONO  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Circle  # noqa: E402
 
 VERDE, AZUL, NARANJA = (C.COLORES[c][0] for c in ('verde', 'azul', 'naranja'))
 TOTAL = 11
 W = 1 - 2 * L
 
 s = Lamina('TIAGO NUNES · LO MÁS DESTACADO', f'2/{TOTAL}')
-s.titulo(['Lo mejor', 'de su carrera'])
+s.texto(L - 0.004, 0.872, 'Lo mejor', fontsize=58, fontweight='heavy')
+s.texto(L - 0.004, 0.806, 'de su carrera', fontsize=58, fontweight='heavy')
+
+
+def seccion(y, texto):
+    s.texto(L, y, texto, fontsize=17, fontweight='heavy')
+
 
 # ── 1. Títulos ──
-y_sec = 0.715
-s.texto(L, y_sec, 'SUS DOS TÍTULOS GRANDES', fontsize=11, color=C.INK_SUB, family=MONO)
-wc, gap, hc = (W - 0.025) / 2, 0.025, 0.100
+y_sec = 0.738
+seccion(y_sec, 'Sus dos títulos grandes')
+wc, gap, hc = (W - 0.025) / 2, 0.025, 0.098
 for i, (copa, detalle) in enumerate([('Copa Sudamericana 2018', 'final vs Junior'),
                                      ('Copa de Brasil 2019', 'final vs Internacional')]):
     x = L + i * (wc + gap)
@@ -32,48 +40,53 @@ for i, (copa, detalle) in enumerate([('Copa Sudamericana 2018', 'final vs Junior
 s.texto(L, y_sec - 0.020 - hc - 0.022, 'Tiene 5 títulos más: estatales de Brasil y copas de un solo partido.',
         fontsize=11.5, color=C.INK_SUB)
 
-# ── 2. Libertadores 2025 ──
-y_sec = 0.530
-s.texto(L, y_sec, 'LIBERTADORES 2025 CON LDU', fontsize=11, color=C.INK_SUB, family=MONO)
-rondas = [('OCTAVOS', 'Botafogo', '2-1', 'su exclub', True),
-          ('CUARTOS', 'São Paulo', '3-0', 'ganó ida y vuelta', True),
-          ('SEMIFINAL', 'Palmeiras', '3-4', 'ganó 3-0 la ida', False)]
-wr, gr, hr = (W - 2 * 0.02) / 3, 0.02, 0.124
-for i, (ronda, rival, glob, nota, paso) in enumerate(rondas):
+# ── 2. Libertadores 2025: el camino, ronda por ronda ──
+y_sec = 0.560
+seccion(y_sec, 'Su Libertadores 2025 con LDU')
+rondas = [('OCTAVOS', 'Botafogo', '0-1', '2-0', '2-1', True, 'su exclub'),
+          ('CUARTOS', 'São Paulo', '2-0', '1-0', '3-0', True, ''),
+          ('SEMIFINAL', 'Palmeiras', '3-0', '0-4', '3-4', False, 'a un gol de la final')]
+wr, gr, hr = (W - 2 * 0.02) / 3, 0.02, 0.128
+y_cam = y_sec - 0.040                      # línea del camino
+y = y_cam - 0.016 - hr                     # tarjetas
+xs = [L + i * (wr + gr) + wr / 2 for i in range(3)]
+s.fig.add_artist(Line2D([xs[0], xs[2]], [y_cam, y_cam], transform=s.fig.transFigure, color='#cfc9be', lw=2.5,
+                        zorder=1))
+for i, (ronda, rival, ida, vuelta, glob, paso, nota) in enumerate(rondas):
     x = L + i * (wr + gr)
-    y = y_sec - 0.020 - hr
-    col = 'azul' if paso else 'naranja'
-    s.caja(x, y, wr, hr, color=col)
-    s.texto(x + 0.018, y + hr - 0.026, ronda, fontsize=10.5, fontweight='bold', color=C.COLORES[col][0],
-            family=MONO)
-    s.escudo('LDU Quito', x + 0.040, y + 0.054, alto_pt=30)
-    s.texto(x + 0.072, y + 0.054, 'vs', fontsize=11, color=C.INK_SUB, va='center')
-    s.escudo(rival, x + 0.112, y + 0.054, alto_pt=30)
-    s.texto(x + wr - 0.018, y + 0.054, glob, fontsize=26, fontweight='heavy', va='center', ha='right',
-            color=C.COLORES[col][0])
-    s.texto(x + 0.018, y + 0.014, f'{rival} · {nota}', fontsize=10, color=C.INK_SUB)
-    if i < 2:
-        s.texto(x + wr + gr / 2, y + 0.054, '›', fontsize=20, ha='center', va='center', color=C.INK_MUTED)
-s.texto(L, y_sec - 0.020 - hr - 0.022, 'Marcador global. Quedó fuera a un gol de la final.', fontsize=11.5,
+    col = C.COLORES['verde' if paso else 'naranja']
+    s.fig.add_artist(Circle((xs[i], y_cam), 0.009, transform=s.fig.transFigure, facecolor=col[0], edgecolor=C.BG,
+                            lw=2, zorder=2))
+    s.texto(xs[i], y_cam + 0.014, ronda, fontsize=10.5, fontweight='bold', color=col[0], family=MONO, ha='center')
+    s.caja(x, y, wr, hr, color='verde' if paso else 'naranja')
+    s.escudo(rival, x + 0.042, y + hr - 0.042, alto_pt=40)
+    s.texto(x + 0.080, y + hr - 0.034, f'vs {rival}', fontsize=14, fontweight='heavy', va='center')
+    s.texto(x + 0.080, y + hr - 0.056, nota, fontsize=10, color=C.INK_SUB, va='center')
+    s.texto(x + 0.020, y + 0.044, f'ida {ida}', fontsize=11.5, color=C.INK_SUB, family=MONO, va='center')
+    s.texto(x + 0.020, y + 0.020, f'vuelta {vuelta}', fontsize=11.5, color=C.INK_SUB, family=MONO, va='center')
+    s.texto(x + wr - 0.018, y + 0.046, glob, fontsize=27, fontweight='heavy', va='center', ha='right', color=col[0])
+    s.texto(x + wr - 0.018, y + 0.016, 'PASÓ' if paso else 'FUERA', fontsize=10, fontweight='bold', ha='right',
+            color=col[0], family=MONO, va='center')
+s.texto(L, y - 0.022, 'Marcadores de LDU primero. El grande de la derecha es el global.', fontsize=11.5,
         color=C.INK_SUB)
 
 # ── 3. Jugadores que dirigió ──
-y_sec = 0.330
-s.texto(L, y_sec, 'LOS DIRIGIÓ EN ATHLETICO · Y DESPUÉS', fontsize=11, color=C.INK_SUB, family=MONO)
+y_sec = 0.322
+seccion(y_sec, 'Los dirigió en Athletico, y hasta dónde llegaron')
 jug = [('Bruno Guimarães', 21, 'Medio', 'Hoy en el Arsenal.', 'Fue al Mundial 2026 con Brasil.'),
        ('Renan Lodi', 20, 'Lateral', 'Campeón de LaLiga 2020–21', 'con el Atlético de Madrid.'),
        ('Léo Pereira', 22, 'Central', 'Ganó 2 Libertadores con', 'Flamengo. Debutó con Brasil en 2026.'),
        ('Rony', 23, 'Delantero', 'Ganó 2 Libertadores con', 'Palmeiras. Hoy en el Santos.')]
-wj, gj, hj = (W - 0.025) / 2, 0.025, 0.112
+wj, gj, hj = (W - 0.025) / 2, 0.025, 0.102
 for k, (nom, edad, pos, l1, l2) in enumerate(jug):
     x = L + (k % 2) * (wj + gj)
     y = y_sec - 0.020 - hj - (k // 2) * (hj + 0.016)
     s.caja(x, y, wj, hj, color=None, lw=1.1)
-    s.texto(x + 0.020, y + hj - 0.034, nom, fontsize=17, fontweight='heavy')
-    s.texto(x + wj - 0.020, y + hj - 0.034, f'{pos} · {edad} años', fontsize=10, color=C.INK_SUB, family=MONO,
+    s.texto(x + 0.020, y + hj - 0.032, nom, fontsize=17, fontweight='heavy')
+    s.texto(x + wj - 0.020, y + hj - 0.032, f'{pos} · {edad} años', fontsize=10, color=C.INK_SUB, family=MONO,
             ha='right')
-    s.texto(x + 0.020, y + 0.040, l1, fontsize=12.5)
-    s.texto(x + 0.020, y + 0.018, l2, fontsize=12.5)
+    s.texto(x + 0.020, y + 0.036, l1, fontsize=12.5)
+    s.texto(x + 0.020, y + 0.015, l2, fontsize=12.5)
 
 s.pie(['Datos: Wikipedia (finales, Libertadores 2025 y fichas de jugadores) · escudos: Wikipedia',
        'Edad en la final de la Sudamericana, diciembre de 2018. Los 4 jugaron esa final.'])
