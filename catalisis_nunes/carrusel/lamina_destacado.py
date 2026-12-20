@@ -74,7 +74,7 @@ s.texto(L, y - 0.022, 'Marcadores de LDU primero. El grande de la derecha es el 
 y_sec = 0.322
 seccion(y_sec, 'Los dirigió en Athletico, y hasta dónde llegaron')
 jug = [('Bruno Guimarães', 21, 'Medio', 'Hoy en el Arsenal.', 'Fue al Mundial 2026 con Brasil.'),
-       ('Renan Lodi', 20, 'Lateral', 'Campeón de LaLiga 2020–21', 'con el Atlético de Madrid.'),
+       ('Renan Lodi', 20, 'Lateral', 'Campeón de LaLiga con el Atlético', 'de Madrid. Hoy en Atlético Mineiro.'),
        ('Léo Pereira', 22, 'Central', 'Ganó 2 Libertadores con', 'Flamengo. Debutó con Brasil en 2026.'),
        ('Rony', 23, 'Delantero', 'Ganó 2 Libertadores con', 'Palmeiras. Hoy en el Santos.')]
 wj, gj, hj = (W - 0.025) / 2, 0.025, 0.102
