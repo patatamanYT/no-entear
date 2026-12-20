@@ -287,3 +287,56 @@ s.texto(L + 0.025, 0.085, 'Te leemos en los comentarios.', fontsize=12.5, color=
 s.pie(['Datos: FotMob (Liga MX y ligas de sus clubes) · Sofascore (LigaPro 2026) · solo liga',
        'Contrato de un año según César Luis Merlo (acuerdo de palabra, 19 dic 2026).'])
 s.guardar('carrusel/l8_que_esperar.png')
+
+
+# ── Lámina 3: con tiempo, suma (versión sencilla: dos grupos y una barra por club) ─────────
+largas, cortas = R[R.n >= 35], R[R.n <= 20]
+assert len(largas) + len(cortas) == len(R) == 8
+ppg_l = (largas.ppg * largas.n).sum() / largas.n.sum()   # promedio de todos sus partidos en ese grupo
+ppg_c = (cortas.ppg * cortas.n).sum() / cortas.n.sum()
+assert (largas.ppg >= 1.6).all() and (cortas.ppg < 1.6).all()
+print(f'Lámina 3: largas {ppg_l:.2f} ({largas.n.sum()} partidos), cortas {ppg_c:.2f} ({cortas.n.sum()} partidos)')
+
+s = Lamina('TIAGO NUNES · RESULTADOS', '3/8')
+s.titulo(['Con tiempo,', 'suma'])
+s.texto(L, 0.705, 'Puntos por partido que sacaron sus equipos en la liga, según cuánto lo dejaron dirigir.',
+        fontsize=15)
+
+# Dos tarjetas grandes
+ancho = (1 - 2 * L - 0.03) / 2
+for i, (grp, ppg, col, etq, sub) in enumerate([
+        (largas, ppg_l, 'verde', 'SE QUEDÓ', '35 partidos o más'),
+        (cortas, ppg_c, 'naranja', 'SE FUE RÁPIDO', '20 partidos o menos')]):
+    x = L + i * (ancho + 0.03)
+    borde = C.COLORES[col][0]
+    s.caja(x, 0.43, ancho, 0.235, color=col)
+    s.pildora(x + 0.025, 0.627, etq, borde, size=12)
+    s.texto(x + 0.025, 0.597, sub, fontsize=12, color=C.INK_SUB, family=MONO)
+    s.texto(x + 0.022, 0.518, f'{ppg:.1f}', fontsize=72, fontweight='heavy', color=borde)
+    s.texto(x + 0.025, 0.492, 'puntos por partido', fontsize=13, color=C.INK_SUB)
+    for j, club in enumerate(grp.sort_values('n', ascending=False).club):
+        s.escudo(club, x + 0.045 + j * 0.068, 0.458, alto_pt=30)
+
+# Traducción para cualquiera: un torneo de 17 partidos
+s.texto(L, 0.385, 'En un torneo de 17 partidos son', fontsize=15)
+t = s.texto(L, 0.350, f'unos {round(ppg_l * 17)} puntos', fontsize=24, fontweight='heavy', color=VERDE)
+t2 = s.texto(s.der(t) + 0.02, 0.350, 'contra', fontsize=17, color=C.INK_SUB)
+s.texto(s.der(t2) + 0.02, 0.350, f'unos {round(ppg_c * 17)}', fontsize=24, fontweight='heavy', color=NARANJA)
+
+# Una barra por club, de más a menos puntos
+s.texto(L, 0.290, 'CLUB POR CLUB', fontsize=11, color=C.INK_SUB, family=MONO)
+x0, wmax, esc = L + 0.30, 0.50, 2.0
+for k, r in enumerate(R.sort_values('ppg', ascending=False).itertuples()):
+    y = 0.262 - k * 0.026
+    color = VERDE if r.n >= 35 else NARANJA
+    s.escudo(r.club, L + 0.012, y, alto_pt=17)
+    s.texto(L + 0.035, y, r.club, fontsize=12, fontweight='bold', va='center')
+    s.texto(L + 0.185, y, f'{r.n} partidos', fontsize=10.5, color=C.INK_MUTED, family=MONO, va='center')
+    barra(s, x0, y, wmax, 0.014, '#ebe7df')
+    barra(s, x0, y, wmax * r.ppg / esc, 0.014, color)
+    s.texto(x0 + wmax * r.ppg / esc + 0.012, y, f'{r.ppg:.2f}', fontsize=12, fontweight='bold', color=color,
+            va='center')
+
+s.pie(['Datos: FotMob · solo liga, solo partidos que dirigió él · escudos: Wikipedia',
+       'Ojo: también puede ser al revés, que se quedó más tiempo porque ganaba. Victoria = 3, empate = 1.'])
+s.guardar('carrusel/l3_etapas.png')
