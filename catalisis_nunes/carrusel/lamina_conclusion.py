@@ -64,20 +64,23 @@ s.guardar('carrusel/l12_conclusion.png')
 
 # ── Lámina 13: cierre (pregunta + comentar, compartir, guardar) ────────────
 s = Lamina('TIAGO NUNES · TU TURNO', f'13/{TOTAL}')
-s.titulo(['¿Le alcanzará', 'un año?'], y=0.80, size=72, paso=0.085)
-s.texto(L, 0.600, 'Tigres ya recupera el balón arriba como sus mejores equipos,', fontsize=16, fontweight='medium')
-s.texto(L, 0.572, 'pero le falta gol en los extremos y él necesita tiempo.', fontsize=16, fontweight='medium')
+s.titulo(['¿Le alcanzará', 'un año?'], y=0.815, size=76, paso=0.088)
+s.escudo('UANL', 1 - L - 0.085, 0.775, alto_pt=150)
+s.texto(L, 0.630, 'Tigres ya recupera el balón arriba como', fontsize=18, fontweight='medium')
+s.texto(L, 0.600, 'sus mejores equipos, pero le falta gol', fontsize=18, fontweight='medium')
+s.texto(L, 0.570, 'en los extremos y él necesita tiempo.', fontsize=18, fontweight='medium')
 s.texto(L, 0.520, '¿Tú qué crees? Te leemos en los comentarios.', fontsize=16, color=C.INK_SUB)
 
-acciones = [('Comenta', '¿funciona o no en Tigres?'), ('Comparte', 'con quien tenga dudas de Nunes'),
-            ('Guarda', 'y lo revisamos al final de su primer torneo')]
+acciones = [('Comenta', '¿funciona o no en Tigres?', VERDE), ('Comparte', 'con quien tenga dudas de Nunes', C.COLORES['azul'][0]),
+            ('Guarda', 'y lo revisamos al final de su primer torneo', C.COLORES['naranja'][0])]
 y = 0.420
-for verbo, detalle in acciones:
-    s.caja(L, y - 0.032, W, 0.064, color=None, lw=1.1)
-    s.texto(L + 0.025, y, verbo, fontsize=18, fontweight='heavy', va='center')
-    s.texto(L + 0.22, y, detalle, fontsize=14, color=C.INK_SUB, va='center')
-    y -= 0.085
-s.escudo('UANL', 1 - L - 0.05, 0.80, alto_pt=70)
-t = s.texto(L, 0.120, 'catálisis', fontsize=26, fontweight='heavy')
-s.texto(s.der(t) + 0.02, 0.120, 'futbol explicado con datos', fontsize=14, color=C.INK_SUB)
+for verbo, detalle, col in acciones:
+    s.caja(L, y - 0.043, W, 0.086, color=None, lw=1.2)
+    s.fig.add_artist(FancyBboxPatch((L, y - 0.043), 0.012, 0.086, transform=s.fig.transFigure,
+                                    boxstyle='round,pad=0,rounding_size=0.004', facecolor=col, edgecolor='none'))
+    s.texto(L + 0.040, y, verbo, fontsize=22, fontweight='heavy', va='center')
+    s.texto(L + 0.270, y, detalle, fontsize=15, color=C.INK_SUB, va='center')
+    y -= 0.108
+t = s.texto(L, 0.075, 'catálisis', fontsize=32, fontweight='heavy')
+s.texto(s.der(t) + 0.022, 0.075, 'futbol explicado con datos', fontsize=16, color=C.INK_SUB)
 s.guardar('carrusel/l13_cierre.png')
