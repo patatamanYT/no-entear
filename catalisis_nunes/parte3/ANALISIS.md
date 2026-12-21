@@ -80,3 +80,10 @@ Brunetta: se reporta renovación hasta 2030.
 `doce_candidatos_descartado.csv` queda solo como registro. Jaime descartó a Cuevas, Zendejas y Mateo Chávez.
 Regla nueva: primero viabilidad (sin contrato, por terminarlo, préstamo, o club dispuesto), después números. Ver `candidatos_viables.csv`.
 Faltan laterales viables de MLS y de Sudamérica: no se encontró uno con respaldo suficiente. No forzar dos por categoría.
+
+## Segunda búsqueda: laterales viables, método e historial
+- Laterales viables encontrados: Ignacio Galván (Racing) y Alexandros Katranis (libre). Lista final 3 + 3 en `candidatos_viables.csv`.
+- **Factor interno omitido antes: Marco Farfán**, lateral izquierdo de Tigres con contrato a 2028. Se perdió el Clausura 2026 por fractura y no
+  aparece con minutos en el Apertura 2026. Si está sano, baja la urgencia de comprar por la izquierda. Osvaldo Rodríguez también está lesionado y se reporta su salida.
+- Tigres 2023–2026: 23 altas contadas en Wikipedia y prensa (puede faltar alguna). 13 llegaron de México, 4 de Europa, 3 de Brasil, 3 de MLS.
+- Ángel Correa se vendió a River en julio de 2026 (15 a 19 mdd según la fuente): 6 goles y 8 asistencias en el Clausura.
