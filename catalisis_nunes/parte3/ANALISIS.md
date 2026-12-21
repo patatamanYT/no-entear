@@ -57,3 +57,13 @@ Balón parado contra jugada, defensa a la espalda, papel que le pidieron a Garza
 - Gallardo: https://www.capitalmexico.com.mx/deportes/jesus-gallardo-hace-oficial-su-renovacion-hasta-2029/
 - Campos: https://www.365scores.com/es/news/america-atlas-buscan-omar-campos/
 - Garza: https://www.mediotiempo.com/futbol/liga-mx/tigres-hace-oficial-la-renovacion-de-jesus-garza
+
+## Prioridades: lateral y extremo con gol (`parte3/prioridades.py`)
+- Extremos de Tigres: 0.07 goles por 90 contra 0.21 del resto; últimos de los 15 equipos que registran extremos con 900+ min.
+  En goles esperados 0.12 contra 0.20, lugar 12 de 15: una parte es falta de puntería, no solo de llegada.
+- Las cifras incluyen lo que Monreal y Emiliano Gómez jugaron en Necaxa y Puebla. Solo con Tigres: Lainez, Sánchez y Ozziel, 2 goles en 2,548 min.
+- Las diferencias por posición no se suman como goles que ganaría el equipo: Brunetta absorbe parte de esos tiros.
+- Ozziel Herrera: se reporta que no quiere renovar (contrato a junio de 2027); otra nota lo pone en duda.
+- Extremos: Daniel Arcila (León, 24; 4 goles, 0.32 esperados/90; contrato 2028 según las notas más recientes, sondeos de Europa y Brasil),
+  Ismael Díaz (León, 29; 4 goles en 751 min, 0.51 esperados/90; contrato 2028), Owen González (Necaxa, 23; 3 goles en 776 min, 0.33;
+  prestado por Pachuca con opción de compra). Poco viables: Vega, Helinho, Brian Rodríguez, Ocampos.
