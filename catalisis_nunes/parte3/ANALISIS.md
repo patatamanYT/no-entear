@@ -67,3 +67,11 @@ Balón parado contra jugada, defensa a la espalda, papel que le pidieron a Garza
 - Extremos: Daniel Arcila (León, 24; 4 goles, 0.32 esperados/90; contrato 2028 según las notas más recientes, sondeos de Europa y Brasil),
   Ismael Díaz (León, 29; 4 goles en 751 min, 0.51 esperados/90; contrato 2028), Owen González (Necaxa, 23; 3 goles en 776 min, 0.33;
   prestado por Pachuca con opción de compra). Poco viables: Vega, Helinho, Brian Rodríguez, Ocampos.
+
+## Doce candidatos, seis categorías (`parte3/doce_candidatos.csv`)
+Un lateral y un extremo por categoría. Solo los 6 de Liga MX se comparan con la misma fuente. Los de fuera van con goles,
+asistencias y minutos públicos leídos en resultados de búsqueda; falta una tabla de su liga para compararlos.
+Descartados: Julián Araujo (Rayados), Hirving Lozano (salario; San Diego no contaba con él), Rodrigo Huescas (volvió en octubre tras un año lesionado),
+Miguel Navarro (Colorado lo compró). Anthony Valencia (Flamengo, 23) se reportó en octubre como opción de Tigres, pero suma 11 minutos en el Brasileirão.
+fbplot no publica pases para tiro de defensas y a veces muestra mal el club: no usarlo para laterales.
+Brunetta: se reporta renovación hasta 2030.
