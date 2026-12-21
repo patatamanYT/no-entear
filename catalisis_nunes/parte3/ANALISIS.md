@@ -75,3 +75,8 @@ Descartados: Julián Araujo (Rayados), Hirving Lozano (salario; San Diego no con
 Miguel Navarro (Colorado lo compró). Anthony Valencia (Flamengo, 23) se reportó en octubre como opción de Tigres, pero suma 11 minutos en el Brasileirão.
 fbplot no publica pases para tiro de defensas y a veces muestra mal el club: no usarlo para laterales.
 Brunetta: se reporta renovación hasta 2030.
+
+## Corrección de Jaime: la lista de doce no era realista
+`doce_candidatos_descartado.csv` queda solo como registro. Jaime descartó a Cuevas, Zendejas y Mateo Chávez.
+Regla nueva: primero viabilidad (sin contrato, por terminarlo, préstamo, o club dispuesto), después números. Ver `candidatos_viables.csv`.
+Faltan laterales viables de MLS y de Sudamérica: no se encontró uno con respaldo suficiente. No forzar dos por categoría.
