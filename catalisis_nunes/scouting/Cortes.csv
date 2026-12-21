@@ -1,0 +1,10 @@
+﻿rol,minimo,externos,completos,principal,p75,apoyo,mediana,pasan
+Laterales,450,32,31,pases_clave_90,1.15709,xa_90,0.09549,7
+Laterales,600,25,24,pases_clave_90,1.13744,xa_90,0.09382,5
+Laterales,900,15,15,pases_clave_90,1.15589,xa_90,0.10273,3
+Extremos,450,39,38,xg_90,0.26489,regates_exitosos_90,1.60360,7
+Extremos,600,29,28,xg_90,0.28354,regates_exitosos_90,1.57393,5
+Extremos,900,12,11,xg_90,0.33450,regates_exitosos_90,1.86655,3
+Nueves,450,31,30,xg_90,0.63843,toques_area_rival_90,4.60313,7
+Nueves,600,25,24,xg_90,0.62206,toques_area_rival_90,4.70491,6
+Nueves,900,16,16,xg_90,0.54358,toques_area_rival_90,4.55620,3

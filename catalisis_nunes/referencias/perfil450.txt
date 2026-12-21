@@ -1,0 +1,35 @@
+
+== DEL (n liga=33, 450+ min) — percentil en liga (valor por 90)
+Guillermo Martínez [ST, 31a, 492m] xg:59(0.5), tiros:72(3.11), toques_area_rival:69(5.3), recuperaciones_campo_rival:7(0.18), duelos_ganados:59(4.94), recuperaciones:3(1.28)
+Rodrigo Aguirre [ST, 32a, 911m] xg:22(0.34), tiros:12(1.98), toques_area_rival:3(2.96), recuperaciones_campo_rival:31(0.4), duelos_ganados:66(5.04), recuperaciones:25(1.68)
+  n con dato: {'xg': 32, 'tiros': 32, 'toques_area_rival': 32, 'recuperaciones_campo_rival': 29, 'duelos_ganados': 32, 'recuperaciones': 32}
+
+== EXT (n liga=77, 450+ min) — percentil en liga (valor por 90)
+Ricardo Monreal [RW, 25a, 626m] regates_exitosos:49(1.29), pases_clave:16(1.15), xa:61(0.19), xg:36(0.16), toques_area_rival:69(4.03), recuperaciones_campo_rival:95(1.01), recuperaciones:99(6.76)
+Emiliano Gómez [LW, 25a, 830m] regates_exitosos:69(1.73), pases_clave:26(1.3), xa:59(0.18), xg:19(0.08), toques_area_rival:47(3.14), recuperaciones_campo_rival:11(0.22), recuperaciones:50(4.12)
+Juan Brunetta [AM, 29a, 1388m] regates_exitosos:66(1.62), pases_clave:93(3.5), xa:100(0.38), xg:96(0.48), toques_area_rival:96(5.45), recuperaciones_campo_rival:86(0.84), recuperaciones:14(3.18)
+Diego Lainez [RW, 26a, 1142m] regates_exitosos:55(1.5), pases_clave:42(1.65), xa:36(0.16), xg:14(0.07), toques_area_rival:49(3.15), recuperaciones_campo_rival:62(0.71), recuperaciones:82(4.96)
+Diego Sánchez [LW, 21a, 849m] regates_exitosos:47(1.27), pases_clave:32(1.48), xa:50(0.17), xg:28(0.13), toques_area_rival:66(3.92), recuperaciones_campo_rival:88(0.85), recuperaciones:84(5.09)
+Ozziel Herrera [LW, 25a, 557m] regates_exitosos:70(1.78), pases_clave:31(1.45), xa:11(0.09), xg:73(0.25), toques_area_rival:86(4.85), recuperaciones_campo_rival:23(0.32), recuperaciones:16(3.23)
+  n con dato: {'regates_exitosos': 74, 'pases_clave': 74, 'xa': 74, 'xg': 74, 'toques_area_rival': 74, 'recuperaciones_campo_rival': 64, 'recuperaciones': 74}
+
+== LAT (n liga=46, 450+ min) — percentil en liga (valor por 90)
+Jesús Garza [RB, 26a, 1094m] centros_precisos:5(0.16), pases_clave:18(0.58), xa:7(0.02), def:57(3.46), recuperaciones:50(3.87), regates_exitosos:19(0.33)
+Mauro Laínez [LB, 30a, 966m] centros_precisos:2(0.09), pases_clave:7(0.28), xa:5(0.02), def:84(4.1), recuperaciones:41(3.54), regates_exitosos:62(0.75)
+Vladimir Loroña [LB, 28a, 554m] centros_precisos:—(), pases_clave:14(0.49), xa:2(0.01), def:93(4.87), recuperaciones:18(2.92), regates_exitosos:14(0.32)
+  n con dato: {'centros_precisos': 42, 'pases_clave': 44, 'xa': 44, 'def': 44, 'recuperaciones': 44, 'regates_exitosos': 42}
+
+== MED (n liga=46, 450+ min) — percentil en liga (valor por 90)
+Fernando Gorriarán [DM, 31a, 1333m] recuperaciones:53(5.0), def:78(3.65), duelos_ganados:89(5.6), pases_clave:78(1.62), xa:80(0.14), recuperaciones_campo_rival:81(0.61)
+César Araujo [DM, 25a, 852m] recuperaciones:47(4.75), def:60(3.27), duelos_ganados:73(5.07), pases_clave:44(0.74), xa:23(0.03), recuperaciones_campo_rival:41(0.32)
+  n con dato: {'recuperaciones': 45, 'def': 45, 'duelos_ganados': 45, 'pases_clave': 45, 'xa': 44, 'recuperaciones_campo_rival': 37}
+
+== CEN (n liga=61, 450+ min) — percentil en liga (valor por 90)
+Alan Franco [CB, 30a, 1136m] duelos_ganados:80(5.23), intercepciones:55(1.43), recuperaciones:85(4.83), entradas:23(1.11)
+Joaquim [CB, 27a, 1114m] duelos_ganados:95(5.9), intercepciones:45(1.21), recuperaciones:17(2.42), entradas:50(1.37)
+Rômulo [CB, 26a, 781m] duelos_ganados:32(3.69), intercepciones:87(2.07), recuperaciones:64(3.69), entradas:65(1.61)
+Rafael Guerrero [CB, 23a, 661m] duelos_ganados:78(5.17), intercepciones:3(0.54), recuperaciones:73(4.36), entradas:48(1.36)
+  n con dato: {'duelos_ganados': 60, 'intercepciones': 60, 'recuperaciones': 59, 'entradas': 60}
+              jugador posicion  minutos
+378  Henrique Simeone       DM      184
+379   Francisco Reyes       LB      161

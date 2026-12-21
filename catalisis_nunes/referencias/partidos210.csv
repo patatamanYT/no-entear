@@ -1,0 +1,211 @@
+﻿fecha,temporada,rival,local_visita,goles_favor,goles_contra,xg_favor,xg_contra,posesion_pct,ppda,recuperaciones_campo_rival,dirigido_por_nunes,formacion,club,pts,grupo
+2018-07-19,2018,Internacional,local,2,2,,,53.000000,,,si,4-2-3-1,athletico,1,35+
+2018-07-22,2018,Cruzeiro,visita,1,2,,,41.000000,,,si,4-2-3-1,athletico,0,35+
+2018-07-29,2018,Vitória,local,4,0,,,48.000000,,,si,4-2-3-1,athletico,3,35+
+2018-08-04,2018,Corinthians,visita,0,0,,,43.000000,,,si,4-2-3-1,athletico,1,35+
+2018-08-11,2018,Ceará,visita,0,0,,,54.000000,,,si,4-3-3,athletico,1,35+
+2018-08-19,2018,Flamengo,local,3,0,,,33.000000,,,si,4-3-3,athletico,3,35+
+2018-08-25,2018,Grêmio,local,2,1,,,56.000000,,,si,4-2-3-1,athletico,3,35+
+2018-08-29,2018,Vasco da Gama,local,1,0,,,55.000000,,,si,4-5-1,athletico,3,35+
+2018-09-02,2018,Bahia,local,2,0,,,60.000000,,,si,4-5-1,athletico,3,35+
+2018-09-05,2018,Palmeiras,visita,0,2,,,53.000000,,,si,4-5-1,athletico,0,35+
+2018-09-10,2018,Atlético-MG,visita,1,3,,,47.000000,,,si,4-2-3-1,athletico,0,35+
+2018-09-13,2018,Chapecoense,visita,1,2,,,51.000000,,,si,4-2-3-1,athletico,0,35+
+2018-09-16,2018,Fluminense,local,3,1,,,49.000000,,,si,4-2-3-1,athletico,3,35+
+2018-09-23,2018,Paraná Clube,local,3,0,,,57.000000,,,si,4-3-3,athletico,3,35+
+2018-09-30,2018,Santos,visita,0,1,,,38.000000,,,si,4-2-3-1,athletico,0,35+
+2018-10-06,2018,América-MG,local,4,0,,,63.000000,,,si,4-2-3-1,athletico,3,35+
+2018-10-14,2018,Sport Recife,local,4,0,,,69.000000,,,si,4-2-3-1,athletico,3,35+
+2018-10-20,2018,São Paulo,visita,0,0,,,68.000000,,,si,4-3-3,athletico,1,35+
+2018-10-27,2018,Botafogo,local,2,1,,,70.000000,,,si,4-2-3-1,athletico,3,35+
+2018-11-04,2018,Internacional,visita,1,2,,,37.000000,,,si,4-2-3-1,athletico,0,35+
+2018-11-10,2018,Cruzeiro,local,2,0,,,45.000000,,,si,4-4-2,athletico,3,35+
+2018-11-14,2018,Vasco da Gama,visita,1,1,,,54.000000,,,si,4-3-3,athletico,1,35+
+2018-11-17,2018,Vitória,visita,2,1,,,48.000000,,,si,4-2-3-1,athletico,3,35+
+2018-11-21,2018,Corinthians,local,1,0,,,50.000000,,,si,4-2-3-1,athletico,3,35+
+2018-11-25,2018,Ceará,local,2,2,,,65.000000,,,si,4-2-3-1,athletico,1,35+
+2018-12-01,2018,Flamengo,visita,2,1,,,46.000000,,,si,4-2-3-1,athletico,3,35+
+2019-04-28,2019,Vasco da Gama,local,4,1,,,57.000000,,,si,4-3-3,athletico,3,35+
+2019-05-01,2019,Fortaleza,visita,1,2,,,64.000000,,,si,4-2-3-1,athletico,0,35+
+2019-05-05,2019,Chapecoense,visita,1,1,,,49.000000,,,si,4-1-4-1,athletico,1,35+
+2019-05-12,2019,Bahia,local,1,0,,,63.000000,,,si,4-4-2,athletico,3,35+
+2019-05-19,2019,Corinthians,local,0,2,,,62.000000,,,si,4-3-3,athletico,0,35+
+2019-05-26,2019,Flamengo,visita,2,3,,,50.000000,,,si,4-3-3,athletico,0,35+
+2019-06-02,2019,Fluminense,local,3,0,,,56.000000,,,si,4-2-3-1,athletico,3,35+
+2019-06-08,2019,Palmeiras,visita,0,1,,,57.000000,,,si,4-1-4-1,athletico,0,35+
+2019-06-13,2019,Goiás,visita,1,2,,,68.000000,,,si,4-3-3,athletico,0,35+
+2019-07-14,2019,Internacional,local,1,0,,,60.000000,,,si,4-2-3-1,athletico,3,35+
+2019-07-20,2019,CSA,visita,4,0,,,49.000000,,,si,4-4-2,athletico,3,35+
+2019-07-27,2019,Cruzeiro,visita,2,0,,,60.000000,,,si,4-2-3-1,athletico,3,35+
+2019-08-11,2019,Botafogo,visita,1,2,,,54.000000,,,si,4-2-3-1,athletico,0,35+
+2019-08-17,2019,Atlético-MG,local,1,0,,,50.000000,,,si,4-3-3,athletico,3,35+
+2019-08-21,2019,São Paulo,local,0,1,,,65.000000,,,si,4-3-3,athletico,0,35+
+2019-08-24,2019,Grêmio,visita,1,2,,,60.000000,,,si,4-3-3,athletico,0,35+
+2019-08-31,2019,Ceará,local,1,0,,,69.000000,,,si,4-2-3-1,athletico,3,35+
+2019-09-08,2019,Santos,visita,1,1,,,39.000000,,,si,4-2-3-1,athletico,1,35+
+2019-09-15,2019,Avaí,local,0,1,,,65.000000,,,si,4-3-3,athletico,0,35+
+2019-09-22,2019,Vasco da Gama,visita,1,1,,,52.000000,,,si,4-1-4-1,athletico,1,35+
+2019-09-26,2019,Fortaleza,local,4,1,,,65.000000,,,si,4-3-3,athletico,3,35+
+2019-09-29,2019,Chapecoense,local,1,1,,,70.000000,,,si,4-3-3,athletico,1,35+
+2019-10-05,2019,Bahia,visita,2,1,,,54.000000,,,si,4-3-3,athletico,3,35+
+2019-10-10,2019,Corinthians,visita,2,2,,,59.000000,,,si,4-4-2,athletico,1,35+
+2019-10-13,2019,Flamengo,local,0,2,,,60.000000,,,si,4-3-3,athletico,0,35+
+2019-10-17,2019,Fluminense,visita,2,1,,,49.000000,,,si,4-3-3,athletico,3,35+
+2019-10-20,2019,Palmeiras,local,1,1,,,52.000000,,,si,4-3-3,athletico,1,35+
+2019-10-27,2019,Goiás,local,4,1,,,68.000000,,,si,4-4-2,athletico,3,35+
+2019-10-31,2019,Internacional,visita,1,1,,,46.000000,,,si,4-2-3-1,athletico,1,35+
+2019-11-03,2019,CSA,local,1,0,,,66.000000,,,si,4-3-3,athletico,3,35+
+2020-08-12,2020,Atlético-MG,visita,2,3,1.060000,2.330000,45.000000,,,si,4-2-3-1,corinthians,0,hasta 20
+2020-08-15,2020,Grêmio,visita,0,0,,,52.000000,,,si,4-2-3-1,corinthians,1,hasta 20
+2020-08-19,2020,Coritiba,local,3,1,,,63.000000,,,si,4-2-3-1,corinthians,3,hasta 20
+2020-08-26,2020,Fortaleza,local,1,1,,,59.000000,,,si,4-2-3-1,corinthians,1,hasta 20
+2020-08-30,2020,São Paulo,visita,1,2,,,46.000000,,,si,4-2-3-1,corinthians,0,hasta 20
+2020-09-02,2020,Goiás,visita,2,1,,,54.000000,,,si,4-2-3-1,corinthians,3,hasta 20
+2020-09-05,2020,Botafogo,local,2,2,,,61.000000,,,si,4-2-3-1,corinthians,1,hasta 20
+2020-09-10,2020,Palmeiras,local,0,2,,,54.000000,,,si,4-2-3-1,corinthians,0,hasta 20
+2021-05-30,2021,Ceará,visita,2,3,,,65.000000,,,si,4-3-3,gremio,0,hasta 20
+2021-06-13,2021,Athletico Paranaense,local,0,1,,,64.000000,,,si,4-2-3-1,gremio,0,hasta 20
+2021-06-17,2021,Sport Recife,visita,0,1,,,66.000000,,,si,4-2-3-1,gremio,0,hasta 20
+2021-06-24,2021,Santos,local,2,2,,,47.000000,,,si,4-2-3-1,gremio,1,hasta 20
+2021-06-27,2021,Fortaleza,local,0,0,,,58.000000,,,si,4-3-3,gremio,1,hasta 20
+2021-06-30,2021,Juventude,visita,0,2,,,70.000000,,,si,4-3-3,gremio,0,hasta 20
+2021-07-04,2021,Atlético-GO,local,0,1,1.670000,0.980000,62.000000,,,si,4-2-3-1,gremio,0,hasta 20
+2021-09-12,2021,Grêmio,visita,0,2,,,59.000000,,,si,4-2-3-1,ceara,0,hasta 20
+2021-09-18,2021,Santos,local,0,0,,,51.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-09-25,2021,Chapecoense,local,1,0,3.620000,0.800000,58.000000,,,si,4-2-3-1,ceara,3,hasta 20
+2021-10-06,2021,Internacional,local,0,0,,,49.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-10-09,2021,Atlético-MG,visita,1,3,,,46.000000,,,si,4-2-3-1,ceara,0,hasta 20
+2021-10-14,2021,São Paulo,visita,1,1,,,36.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-10-17,2021,RB Bragantino,local,2,2,,,59.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-10-20,2021,Palmeiras,local,1,2,,,48.000000,,,si,4-2-3-1,ceara,0,hasta 20
+2021-10-23,2021,Juventude,visita,0,0,,,37.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-10-27,2021,Bahia,visita,1,1,,,46.000000,,,si,4-4-2,ceara,1,hasta 20
+2021-10-31,2021,Fluminense,local,1,0,,,28.000000,,,si,4-2-3-1,ceara,3,hasta 20
+2021-11-07,2021,Cuiabá,local,1,0,,,50.000000,,,si,4-2-3-1,ceara,3,hasta 20
+2021-11-10,2021,Athletico Paranaense,visita,1,2,,,48.000000,,,si,4-2-3-1,ceara,0,hasta 20
+2021-11-14,2021,Sport Recife,local,2,1,,,38.000000,,,si,4-2-3-1,ceara,3,hasta 20
+2021-11-17,2021,Fortaleza,visita,4,0,,,38.000000,,,si,4-2-3-1,ceara,3,hasta 20
+2021-11-20,2021,Atlético-GO,visita,1,1,,,40.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-11-25,2021,Corinthians,local,2,1,,,38.000000,,,si,4-2-3-1,ceara,3,hasta 20
+2021-11-30,2021,Flamengo,visita,1,2,,,49.000000,,,si,4-2-3-1,ceara,0,hasta 20
+2021-12-05,2021,América-MG,local,0,0,,,52.000000,,,si,4-2-3-1,ceara,1,hasta 20
+2021-12-09,2021,Palmeiras,visita,0,1,,,68.000000,,,si,4-2-3-1,ceara,0,hasta 20
+2023-02-12,2023,Carlos A. Mannucci,visita,1,1,,,64.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-02-17,2023,FBC Melgar,local,1,0,,,44.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-03-04,2023,Asociación Deportiva Tarma,local,0,0,,,73.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-03-12,2023,Deportivo Garcilaso,visita,4,4,,,46.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-03-19,2023,Atlético Grau,local,2,1,,,53.000000,,,si,4-3-2-1,sportingcristal,3,35+
+2023-03-25,2023,Academia Cantolao,local,2,0,,,60.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-03-31,2023,Deportivo Municipal,visita,1,1,,,43.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-04-14,2023,Sport Boys,local,1,1,,,73.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-04-24,2023,Universitario de Deportes,visita,0,2,,,57.000000,,,si,4-3-3,sportingcristal,0,35+
+2023-04-28,2023,Universidad César Vallejo,local,1,1,,,67.000000,,,si,4-3-1-2,sportingcristal,1,35+
+2023-05-07,2023,CD UT Cajamarca,visita,1,1,,,69.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-05-13,2023,Unión Comercio,visita,6,1,,,49.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-05-17,2023,Binacional,visita,1,0,,,40.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-05-20,2023,Cusco FC,local,3,2,,,66.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-05-28,2023,Sport Huancayo,visita,2,1,,,48.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-06-01,2023,Cienciano,local,4,2,,,62.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-06-11,2023,Alianza Atlético,visita,0,0,,,64.000000,,,si,3-4-3,sportingcristal,1,35+
+2023-06-22,2023,Academia Cantolao,visita,2,0,,,52.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-07-02,2023,Unión Comercio,local,3,0,,,65.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-07-08,2023,Alianza Lima,visita,0,0,,,56.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-07-15,2023,Carlos A. Mannucci,local,3,2,,,70.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-07-23,2023,FBC Melgar,visita,1,1,,,57.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-07-27,2023,Binacional,local,5,0,,,61.000000,,,si,4-4-2,sportingcristal,3,35+
+2023-08-06,2023,Asociación Deportiva Tarma,visita,1,1,,,64.000000,,,si,4-5-1,sportingcristal,1,35+
+2023-08-13,2023,Deportivo Garcilaso,local,3,0,,,56.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-08-17,2023,Atlético Grau,visita,3,2,,,50.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-08-20,2023,Deportivo Municipal,local,1,0,,,63.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-09-10,2023,Sport Boys,visita,1,1,,,69.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-09-16,2023,Universitario de Deportes,local,0,0,,,57.000000,,,si,4-4-2,sportingcristal,1,35+
+2023-09-21,2023,Universidad César Vallejo,visita,1,0,,,43.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-09-25,2023,CD UT Cajamarca,local,1,1,,,68.000000,,,si,4-3-3,sportingcristal,1,35+
+2023-09-29,2023,Cusco FC,visita,1,4,,,66.000000,,,si,4-3-3,sportingcristal,0,35+
+2023-10-03,2023,Sport Huancayo,local,2,0,,,49.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-10-22,2023,Cienciano,visita,0,1,,,63.000000,,,si,5-2-3,sportingcristal,0,35+
+2023-10-29,2023,Alianza Atlético,local,3,0,,,54.000000,,,si,4-3-3,sportingcristal,3,35+
+2023-11-23,2023,Fortaleza,visita,2,2,0.800000,1.970000,69.000000,,,si,4-3-3,botafogo,1,hasta 20
+2023-11-26,2023,Santos,local,1,1,1.620000,0.260000,46.000000,,,si,3-5-2,botafogo,1,hasta 20
+2023-11-29,2023,Coritiba,visita,1,1,2.010000,1.720000,53.000000,,,si,3-5-2,botafogo,1,hasta 20
+2023-12-03,2023,Cruzeiro,local,0,0,1.010000,0.870000,60.000000,,,si,3-4-3,botafogo,1,hasta 20
+2023-12-06,2023,Internacional,visita,1,3,0.350000,1.230000,46.000000,,,si,4-3-3,botafogo,0,hasta 20
+2024-03-30,2024,Huachipato,visita,0,0,,,51.000000,,,si,4-2-3-1,ucatolica,1,35+
+2024-04-06,2024,Cobresal,local,2,0,,,41.000000,,,si,4-2-3-1,ucatolica,3,35+
+2024-04-13,2024,Deportes Iquique,visita,3,2,,,41.000000,,,si,4-4-2,ucatolica,3,35+
+2024-04-20,2024,Colo Colo,local,0,1,,,48.000000,,,si,4-4-2,ucatolica,0,35+
+2024-04-27,2024,Deportes Copiapó,visita,1,0,,,60.000000,,,si,4-1-2-3,ucatolica,3,35+
+2024-05-04,2024,Unión Española,visita,2,1,,,51.000000,,,si,4-4-2,ucatolica,3,35+
+2024-05-11,2024,O'Higgins,local,3,2,,,56.000000,,,si,4-4-2,ucatolica,3,35+
+2024-05-18,2024,Universidad de Chile,visita,2,1,,,40.000000,,,si,5-3-2,ucatolica,3,35+
+2024-05-25,2024,Cobreloa,local,4,1,,,51.000000,,,si,4-4-2,ucatolica,3,35+
+2024-06-02,2024,Coquimbo Unido,visita,0,2,,,54.000000,,,si,3-3-2-2,ucatolica,0,35+
+2024-07-20,2024,Unión La Calera,local,2,0,,,50.000000,,,si,4-2-2-2,ucatolica,3,35+
+2024-07-28,2024,Ñublense,visita,2,1,,,54.000000,,,si,4-4-2,ucatolica,3,35+
+2024-08-03,2024,Palestino,local,1,1,,,48.000000,,,si,4-2-2-2,ucatolica,1,35+
+2024-08-11,2024,Everton CD,visita,0,0,,,50.000000,,,si,4-4-2,ucatolica,1,35+
+2024-08-18,2024,Audax Italiano,visita,1,2,,,65.000000,,,si,4-4-2,ucatolica,0,35+
+2024-08-25,2024,Huachipato,local,4,0,,,56.000000,,,si,4-4-2,ucatolica,3,35+
+2024-08-28,2024,Cobresal,visita,1,3,,,61.000000,,,si,4-4-2,ucatolica,0,35+
+2024-08-31,2024,Deportes Iquique,local,2,2,,,56.000000,,,si,4-4-2,ucatolica,1,35+
+2024-09-25,2024,Deportes Copiapó,local,4,1,,,70.000000,,,si,4-4-2,ucatolica,3,35+
+2024-09-29,2024,Unión Española,local,0,2,,,35.000000,,,si,4-4-2,ucatolica,0,35+
+2024-10-03,2024,Colo Colo,visita,0,1,,,34.000000,,,si,4-2-3-1,ucatolica,0,35+
+2024-10-06,2024,O'Higgins,visita,2,0,,,56.000000,,,si,4-3-3,ucatolica,3,35+
+2024-10-19,2024,Universidad de Chile,local,1,2,,,44.000000,,,si,4-2-3-1,ucatolica,0,35+
+2024-11-02,2024,Cobreloa,visita,2,2,,,56.000000,,,si,4-4-2,ucatolica,1,35+
+2024-11-09,2024,Coquimbo Unido,local,1,2,,,62.000000,,,si,4-2-2-2,ucatolica,0,35+
+2025-02-17,2025,Audax Italiano,local,3,1,,,57.000000,,,si,3-4-3,ucatolica,3,35+
+2025-02-22,2025,Coquimbo Unido,visita,0,1,,,62.000000,,,si,3-4-3,ucatolica,0,35+
+2025-03-01,2025,Deportes Iquique,local,1,0,,,62.000000,,,si,3-4-3,ucatolica,3,35+
+2025-03-08,2025,Ñublense,visita,1,1,,,47.000000,,,si,3-4-3,ucatolica,1,35+
+2025-03-28,2025,Unión Española,visita,2,1,,,49.000000,,,si,4-3-3,ucatolica,3,35+
+2025-04-12,2025,Cobresal,visita,1,1,,,47.000000,,,si,4-4-2,ucatolica,1,35+
+2025-04-19,2025,Deportes Limache,local,2,1,,,70.000000,,,si,4-4-2,ucatolica,3,35+
+2025-04-25,2025,Everton CD,local,6,0,,,58.000000,,,si,4-3-3,ucatolica,3,35+
+2025-05-03,2025,Universidad de Chile,visita,0,1,,,36.000000,,,si,4-1-4-1,ucatolica,0,35+
+2025-05-17,2025,O'Higgins,visita,0,2,,,63.000000,,,si,4-1-4-1,ucatolica,0,35+
+2025-05-25,2025,La Serena,local,1,3,,,63.000000,,,si,4-2-3-1,ucatolica,0,35+
+2025-06-14,2025,Vinotinto del Ecuador,visita,2,1,,,72.000000,,,si,3-4-3,lduquito,3,35+
+2025-06-18,2025,Barcelona SC,local,3,1,,,64.000000,,,si,4-1-4-1,lduquito,3,35+
+2025-06-22,2025,Independiente del Valle,local,1,1,,,58.000000,,,si,4-2-3-1,lduquito,1,35+
+2025-06-28,2025,Orense,visita,1,2,,,63.000000,,,si,4-1-4-1,lduquito,0,35+
+2025-07-06,2025,Delfín,visita,4,0,,,49.000000,,,si,3-4-3,lduquito,3,35+
+2025-07-12,2025,Emelec,local,2,0,,,57.000000,,,si,3-4-3,lduquito,3,35+
+2025-07-20,2025,Deportivo Cuenca,local,2,2,,,64.000000,,,si,3-4-3,lduquito,1,35+
+2025-07-24,2025,Barcelona SC,visita,1,0,,,46.000000,,,si,3-1-4-2,lduquito,3,35+
+2025-08-03,2025,Mushuc Runa,local,2,1,,,67.000000,,,si,3-1-4-2,lduquito,3,35+
+2025-08-09,2025,Aucas,visita,0,1,,,70.000000,,,si,3-1-4-2,lduquito,0,35+
+2025-08-17,2025,Manta,local,1,1,,,66.000000,,,si,3-4-3,lduquito,1,35+
+2025-09-12,2025,Libertad,visita,1,0,,,53.000000,,,si,3-4-2-1,lduquito,3,35+
+2025-09-21,2025,Universidad Católica,local,2,4,,,56.000000,,,si,3-4-2-1,lduquito,0,35+
+2025-09-28,2025,Técnico Universitario,visita,3,1,,,38.000000,,,si,3-5-2,lduquito,3,35+
+2025-10-04,2025,Universidad Católica,visita,2,2,,,51.000000,,,si,3-5-2,lduquito,1,35+
+2025-10-17,2025,Barcelona SC,local,3,0,,,56.000000,,,si,3-5-2,lduquito,3,35+
+2025-11-04,2025,Orense,local,4,0,,,57.000000,,,si,4-1-4-1,lduquito,3,35+
+2025-11-08,2025,Libertad,local,3,1,,,55.000000,,,si,4-1-4-1,lduquito,3,35+
+2025-11-23,2025,Barcelona SC,visita,2,2,,,38.000000,,,si,3-5-1-1,lduquito,1,35+
+2025-11-28,2025,Independiente del Valle,local,2,1,,,68.000000,,,si,3-4-2-1,lduquito,3,35+
+2025-12-06,2025,Orense,visita,1,2,,,58.000000,,,si,3-4-3,lduquito,0,35+
+2025-12-10,2025,Independiente del Valle,visita,0,0,,,48.000000,,,si,3-4-3,lduquito,1,35+
+2025-12-14,2025,Libertad,visita,1,2,,,47.000000,,,si,5-3-2,lduquito,0,35+
+2025-12-21,2025,Universidad Católica,local,2,0,,,43.000000,,,si,5-3-2,lduquito,3,35+
+2026-02-20,2026,Orense,visita,2,1,,,39.000000,,,si,4-2-3-1,lduquito,3,35+
+2026-03-01,2026,CSD Macará,local,0,2,,,55.000000,,,si,4-2-3-1,lduquito,0,35+
+2026-03-07,2026,Libertad,visita,1,2,,,49.000000,,,si,4-2-3-1,lduquito,0,35+
+2026-03-14,2026,Universidad Católica,local,1,1,,,46.000000,,,si,5-4-1,lduquito,1,35+
+2026-03-17,2026,Leones del Norte,visita,2,0,,,50.000000,,,si,5-4-1,lduquito,3,35+
+2026-03-21,2026,Manta,local,1,0,,,60.000000,,,si,5-3-2,lduquito,3,35+
+2026-04-03,2026,Barcelona SC,local,0,2,,,66.000000,,,si,4-2-3-1,lduquito,0,35+
+2026-04-10,2026,Delfín,visita,0,1,,,72.000000,,,si,4-2-3-1,lduquito,0,35+
+2026-04-19,2026,Independiente del Valle,visita,2,0,,,30.000000,,,si,4-4-2,lduquito,3,35+
+2026-04-22,2026,Aucas,local,0,0,,,50.000000,,,si,5-4-1,lduquito,1,35+
+2026-04-25,2026,Emelec,visita,0,1,,,54.000000,,,si,3-4-3,lduquito,0,35+
+2026-05-02,2026,Guayaquil City,local,1,0,,,47.000000,,,si,3-4-3,lduquito,3,35+
+2026-05-11,2026,Mushuc Runa,visita,3,1,,,42.000000,,,si,3-4-3,lduquito,3,35+
+2026-05-15,2026,Técnico Universitario,local,2,1,,,72.000000,,,si,3-5-2,lduquito,3,35+
+2026-05-23,2026,Deportivo Cuenca,visita,1,1,,,44.000000,,,si,3-5-2,lduquito,1,35+
+2026-07-01,2026,Orense,local,3,0,,,47.000000,,,si,3-4-2-1,lduquito,3,35+
+2026-07-05,2026,CSD Macará,visita,0,1,,,60.000000,,,si,5-3-2,lduquito,0,35+
+2026-07-12,2026,Libertad,local,0,0,,,66.000000,,,si,3-1-4-2,lduquito,1,35+
+2026-07-15,2026,Universidad Católica,visita,0,1,,,44.000000,,,si,3-4-3,lduquito,0,35+

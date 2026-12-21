@@ -1,0 +1,59 @@
+# Parte 3 · Laterales para Tigres (borrador para Jaime, 21 dic 2026)
+
+Rendimiento: FotMob, Liga MX Apertura 2026 (corte 19 dic). Mercado: resultados de búsqueda del 21 dic 2026. La red de
+la sesión no permitió abrir las notas, así que lo de mercado va como **reportado** y hay que abrir cada liga antes de publicar.
+No se vieron partidos. Script: `parte3/laterales.py`.
+
+## Lo que cambió desde el relevo
+- Nunes ya es oficial (20–21 dic). Se reporta contrato hasta diciembre de 2027. Portada, historia y caption de la parte 1
+  dicen "encajaría" y "acuerdo de palabra": quedaron viejos si se publican ahora.
+- En octubre, con Vucetich, se reportó que Tigres buscaba central, contención, volante ofensivo y delantero. Lateral no.
+- No encontré altas ni bajas oficiales de laterales en Tigres.
+- Febrero 2026: Futbol Total, citando a Tom Bogert, reportó interés de Tigres en Mauricio Cuevas. Firmó con Santos en julio.
+
+## Qué dicen los datos
+- Laterales de Tigres: 15 pases para tiro en 2,775 min, 0.49 por 90. Último de los 14 equipos que registran laterales; resto 1.07.
+- Izquierda (Mauro Laínez, Loroña, Reyes) 0.43 contra 1.08 del resto; derecha (Garza) 0.58 contra 1.07. FotMob registra a Loroña de lateral izquierdo.
+- No es solo que Tigres ataque poco: Santos generó casi los mismos goles esperados (26.15 contra 25.34) y sus laterales dieron 47
+  pases para tiro contra 15.
+
+## Correcciones al filtro del relevo
+- Dejaba fuera a los carrileros. Con ellos (600+ min, 32 jugadores) entran Walter Portales, Anderson Duarte y Omar Campos,
+  y salen Gallardo y Kevin Álvarez. Con 900+ min solo quedan Cuevas y Portales.
+- Por eso "tres laterales robustos" no se sostiene: el único que pasa los tres cortes en las dos versiones es Cuevas.
+  Venegas pasa todos menos el de 900 con carrileros; Gallardo depende de no incluirlos.
+- Duarte es delantero de origen; no presentarlo como lateral.
+- Dos filas de Guadalajara (Rubén González y José Castillo) traen columnas recorridas. No tocan a ningún lateral, pero no usarlas.
+
+## Candidatos
+| Jugador | Banda, edad | Pases para tiro/90 | Goles esperados de sus pases/90 | Mercado reportado | Riesgo |
+|---|---|---:|---:|---|---|
+| Mauricio Cuevas, Santos | Der., 23 | 2.03 | 0.18 | Llegó en julio 2026; contrato hasta jun 2029 | No sabemos cuántos fueron a balón parado. Es la banda de Garza |
+| Walter Portales, Atlante | Der. (carrilero), 22 | 1.44 | 0.17 | Contrato hasta dic 2027; América conservaría un porcentaje | Juega de carrilero; falta verlo en línea de 4 |
+| Francisco Venegas, Pachuca | Izq., 28 | 1.88 | 0.10 | Préstamo de un año de Querétaro con opción de compra (fuentes no coinciden). Ex Tigres 2019–22 | Muchos pases, de menor peligro. Tres clubes en la operación |
+| Emmanuel Echeverría, Santos | Izq., 23 | 1.37 | 0.10 | Sin dato de contrato | 854 min |
+| Jesús Gallardo, Toluca | Izq., 32 | 1.17 | 0.14 | Renovó hasta 2029 | Edad y contrato: poco viable |
+| Omar Campos, Cruz Azul | Izq. (carrilero), 24 | 1.23 | 0.14 | Cruz Azul habría rechazado más de 9 MDD | Poco viable |
+| Kevin Álvarez, América | Der., 27 | 1.14 | 0.11 | Contrato hasta 2027 | Entra al filtro por margen mínimo |
+| **Jesús Garza, Tigres** | Der., 26 | 0.58 | 0.02 | Contrato hasta 2029 | Referencia interna |
+| **Mauro Laínez, Tigres** | Izq., 30 | 0.28 | 0.02 | Sin dato | Referencia interna |
+
+## Conclusión provisional
+Por números, Cuevas es el lateral que más cambia lo que hoy tiene Tigres. La duda es la banda: ahí está Garza, con contrato
+largo, y el hueco más grande está en la izquierda, donde Venegas y Echeverría son las opciones. Es un ejercicio de datos:
+no afirmar interés actual ni precio.
+
+## No se puede demostrar todavía
+Balón parado contra jugada, defensa a la espalda, papel que le pidieron a Garza, salarios y precios.
+
+## Fuentes de mercado
+- Nunes oficial: https://www.infobae.com/peru/deportes/2026/12/21/tiago-nunes-es-oficializado-como-tecnico-de-tigres-club-mexicano-destaco-su-paso-por-sporting-cristal/
+- Contrato: https://bh24horas.com.br/esportes/tigres-oficializa-tiago-nunes-como-treinador-ate-dezembro-de-2027/
+- Cuatro posiciones: https://www.futboltotal.com.mx/futbol-mexicano/liga-mx/tigres-vucetich-buscan-refuerzos-clausura-2027/2026/10/
+- Cuevas y Tigres: https://www.futboltotal.com.mx/futbol-mexicano/liga-mx/mauricio-cuevas-es-colocado-en-la-orbita-de-tigres/2026/02/
+- Contrato Cuevas: https://www.soccerway.com/player/cuevas-mauricio/EaqEf3mN/
+- Venegas: https://criteriohidalgo.com/la-copa/pachuca-y-queretaro-intercambian-talento
+- Portales: https://www.futboltotal.com.mx/futbol-mexicano/liga-mx/quien-es-walter-portales-figura-atlante/2026/09/
+- Gallardo: https://www.capitalmexico.com.mx/deportes/jesus-gallardo-hace-oficial-su-renovacion-hasta-2029/
+- Campos: https://www.365scores.com/es/news/america-atlas-buscan-omar-campos/
+- Garza: https://www.mediotiempo.com/futbol/liga-mx/tigres-hace-oficial-la-renovacion-de-jesus-garza

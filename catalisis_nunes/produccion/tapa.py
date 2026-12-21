@@ -1,0 +1,15 @@
+exec(open('retratos.py').read().split("page(2,")[0].replace('retrato.pdf','tapa.pdf'))
+import glob
+box(0,0,1080,1350,bg)
+tx(60,81,'catálisis',40);box(242,48,2,40,line);tx(266,79,'ESPECIAL NUNES · 2 DE 3',22,gray,'m');tx(967,79,'1/8',22,gray,'m')
+tx(54,222,'¿Quién encaja',106,m=800);tx(54,332,'con Nunes?',106)
+c.drawImage('escudos/UANL.png',890,1015,122,186,mask='auto',preserveAspectRatio=True)
+c.saveState();p=c.beginPath();p.roundRect(60,322,960,640,20);c.clipPath(p,stroke=0)
+c.drawImage(glob.glob('../generated_images/*.png')[0],60,322,960,640);c.restoreState()
+for x,n,a,b in [(60,'19','jugadores','de campo'),(421,'6','posiciones','analizadas'),(766,'2','equipos','de Nunes')]:
+ tx(x,1140,n,81);xx=x+fm.stringWidth(n,'b',81)+26;tx(xx,1102,a,26);tx(xx,1135,b,26)
+box(60,1184,960,2,line)
+tx(60,1251,'¿Qué posición reforzarías primero?',34);tx(846,1251,'Desliza →',32,blue)
+tx(60,1311,'Datos · FotMob     Fotomontaje · catálisis     Escudo · Wikipedia',19,gray,'m')
+c.showPage();c.save()
+fitz.open('tapa.pdf')[0].get_pixmap().save('../shared/downloads/01_Portada.png')
