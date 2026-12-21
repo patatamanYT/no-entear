@@ -92,3 +92,14 @@ Faltan laterales viables de MLS y de Sudamérica: no se encontró uno con respal
 Jaime confirma que sigue lesionado. En septiembre de 2026 él mismo dijo que la fractura no sanó como esperaban y que reiniciaba la recuperación
 (https://abcnoticias.mx/deportes/2026/9/16/marco-farfan-rompe-el-silencio-sobre-su-lesion-no-sano-como-esperabamos-289823.html). Sin fecha de regreso encontrada.
 Decisión: el carrusel lleva las dos prioridades, lateral izquierdo y extremo. Farfán tiene contrato a 2028: conviene un fichaje corto, no otro contrato largo.
+
+## Contraste con el scouting externo (referencias/Scouting_Mercado_Tigres_codex.xlsx)
+Tasas de Liga MX comprobadas contra nuestro CSV: coinciden. Esta sección sustituye la lista de `candidatos_viables.csv`.
+- Corrección nuestra: faltaba Osvaldo Rodríguez (León, 2024). Quedan 24 altas, 14 de México y 4 laterales.
+- Corrección nuestra: Arcila NO sale como libre probable. Las notas recientes ponen contrato a junio de 2028.
+- Venegas: 1.º de 12 LI en pases para tiro/90 (1.88), pero 3.º en xA (0.103) y 11.º en duelos ganados. Préstamo de un año de Querétaro a Pachuca con
+  opción de compra (una nota lo llama definitivo). Difícil en invierno. Fue de Tigres hasta enero de 2023.
+- Echeverría: 23 años, 2.º en pases para tiro (1.37), 4.º en xA (0.099, casi igual que Venegas), 10.º en duelos ganados, 854 min.
+  Vanguardia (26 nov): su continuidad en Santos está en evaluación, cuestionado por su desempeño. Contrato: dic 2026 o jun 2027 según la fuente.
+- Arcila: 6.º de 32 extremos en xG/90 (0.32). En xA/90 (0.19) está a la par de Gómez y Monreal: su ventaja clara es el remate, no la creación.
+- Orden propuesto: Angulo y Echeverría (primera llamada); Katranis alternativa de corto plazo; Arcila y Venegas ideales deportivos, operación difícil.
