@@ -87,3 +87,8 @@ Faltan laterales viables de MLS y de Sudamérica: no se encontró uno con respal
   aparece con minutos en el Apertura 2026. Si está sano, baja la urgencia de comprar por la izquierda. Osvaldo Rodríguez también está lesionado y se reporta su salida.
 - Tigres 2023–2026: 23 altas contadas en Wikipedia y prensa (puede faltar alguna). 13 llegaron de México, 4 de Europa, 3 de Brasil, 3 de MLS.
 - Ángel Correa se vendió a River en julio de 2026 (15 a 19 mdd según la fuente): 6 goles y 8 asistencias en el Clausura.
+
+## Farfán: confirmado fuera (Jaime, 21 dic)
+Jaime confirma que sigue lesionado. En septiembre de 2026 él mismo dijo que la fractura no sanó como esperaban y que reiniciaba la recuperación
+(https://abcnoticias.mx/deportes/2026/9/16/marco-farfan-rompe-el-silencio-sobre-su-lesion-no-sano-como-esperabamos-289823.html). Sin fecha de regreso encontrada.
+Decisión: el carrusel lleva las dos prioridades, lateral izquierdo y extremo. Farfán tiene contrato a 2028: conviene un fichaje corto, no otro contrato largo.
