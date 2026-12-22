@@ -19,7 +19,7 @@ W = X1 - X0
 class S(Lamina):
     """Lámina en pixeles de 1080×1350, medidos desde arriba."""
     def __init__(self, enc, n):
-        super().__init__(enc, f'{n}/15')
+        super().__init__(enc, f'{n}/16')
         self.pegar = []
 
     def t(self, x, y, s, px, peso='normal', c=C.INK, ha='left', **k):
@@ -207,7 +207,7 @@ for y, m, a in ((640, '90+2’', 'Bullaude cabeceó y Nahuel atajó.'), (800, '9
     s.t(94, y + 90, m, 56, 'heavy', AZUL)
     s.t(330, y + 82, a, 32, 'heavy')
 s.t(X0, 1010, 'Pases para tiro en el torneo: 13 según FotMob y 14 según ESPN.', 24, c=C.INK_SUB)
-s.cierre('Nuestra primera opción en Liga MX.',
+s.cierre('Nuestra primera opción de Liga MX por izquierda.',
          ['Creó ocasiones en siete partidos. Según ESPN, diez centros', 'suyos acabaron en tiro en jugada abierta.'])
 s.notas('Datos: FotMob y ESPN · Apertura 2026 · Fase regular', 'Foto: FotMob · Escudo: Wikipedia')
 s.fin('05_b')
@@ -439,6 +439,8 @@ LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_are
             entradas=22, duelos_ganados=60)      # FotMob, Serie A de Ecuador 2026, 1,835 min
 LOOR = {k: v / 1835 * 90 for k, v in LOOR.items()}
 TI = 'Laterales de Tigres, las dos bandas'
+sys.path.insert(0, 'parte3')
+from encaje import T as ENC      # calificación de encaje: fórmula y pesos en parte3/encaje.py
 for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, pie in (
     (7, '07', 'IZQUIERDA · NUESTRA ELECCIÓN', 'loor', 'Layan Loor', 'Independiente del Valle · 25 años', None, perfil(LOOR), TIG, 'Loor', TI,
      'El que más genera de todos', 'Disputa pocos duelos, pero gana el 57%.', ['Y solo lo superaron 11 veces en regate en toda la liga.', 'Ojo: sus números son de la liga de Ecuador.'], 'azul',
@@ -454,6 +456,10 @@ for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, p
     s = S(enc, n)
     s.jugador(foto, nombre, club, eq)
     s.t(X0 - 3, 368, tit, 54, 'heavy')
+    s.caja_px(872, 268, 144, 150, AZUL, C.PANEL, lw=2.2)
+    s.t(944, 299, 'ENCAJE', 20, 'bold', AZUL, 'center', family=MONO)
+    s.t(944, 365, f'{ENC.nota["Eder López" if foto == "eder" else nombre]:.1f}', 62, 'heavy', AZUL, 'center')
+    s.t(944, 401, 'de 10', 22, 'medium', TXT, 'center')
     nums = (textos(LOOR if foto == 'loor' else 'Eder López' if foto == 'eder' else nombre), N4[0])
     print(nombre, nums[0])
     radar(s, V, TG, na, ng, nums=nums)
@@ -461,8 +467,34 @@ for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, p
     s.notas(*pie)
     s.fin(arch, True)
 
+# 14 · Encaje con Nunes
+s = S('NUNES · EL ENCAJE', 14)
+s.tit('¿Quién encaja', 'mejor con Nunes?')
+s.sub('Nuestra calificación, del 1 al 10', 'Genera vale 40%, llega 20% y defiende 40%')
+COLS = (('genera', 'Genera', 420), ('llega', 'Llega', 562), ('cuida', 'Defiende', 704))
+CLUB = {'Layan Loor': ('loor', 'Loor', 'Izquierda'), 'Francisco Nevárez': ('nev', 'Nevárez', 'Derecha'), 'Anderson Duarte': ('duarte', 'Duarte', 'Izquierda'),
+        'Emmanuel Echeverría': ('eche', 'Echeverría', 'Izquierda'), 'Eder López': ('eder', 'Éder López', 'Izquierda')}
+for _, et, x in COLS:
+    s.t(x, 414, et, 23, 'bold', TXT)
+s.t(988, 414, 'Nota', 23, 'bold', TXT, 'right')
+for i, (n, q) in enumerate(ENC.loc[list(CLUB)].sort_values('nota', ascending=False).iterrows()):
+    k, a, lado = CLUB[n]
+    y = 430 + i * 114
+    s.caja_px(X0, y, W, 104, AZUL if i == 0 else C.PANEL_EDGE, C.PANEL, lw=2.4 if i == 0 else 1.4)
+    s.pegar.append((k, 76, y + 10, 84))
+    s.t(178, y + 49, a, 31, 'heavy'); s.t(178, y + 80, lado, 23, c=C.INK_SUB)
+    for c, _, x in COLS:
+        s.t(x, y + 46, f'{q[c] / 10:.1f}', 28, 'bold')
+        s.barra(x, y + 72, 118, q[c] / 100, AZUL if i == 0 else GRIS, 14)
+    s.t(988, y + 72, f'{q.nota:.1f}', 58, 'heavy', AZUL if i == 0 else C.INK, 'right')
+s.t(X0, 1042, 'Hoy en Tigres, con la misma fórmula:', 25, c=TXT)
+s.t(1012, 1042, f'Mauro {ENC.nota["Mauro Laínez"]:.1f}  ·  Chuy {ENC.nota["Jesús Garza"]:.1f}', 27, 'heavy', NARANJA, 'right')
+s.cierre('Loor es el que mejor combina las dos cosas.', ['Pero sus datos son de Ecuador, y Éder solo jugó 349', 'minutos. Es una guía, no una garantía.'])
+s.notas('Genera: pases para tiro y centros · Llega: regates y toques en el área', 'Defiende: % de duelos, regateado, intercepciones, recuperaciones')
+s.fin('14', True)
+
 # 11 · Valores
-s = S('MERCADO · DÓLARES', 14)
+s = S('MERCADO · DÓLARES', 15)
 s.tit('¿Cuánto', 'valen?')
 s.sub('Valor de mercado estimado', 'En millones de dólares estadounidenses')
 for i, (k, a, m, v) in enumerate((('nev', 'Francisco Nevárez', 'FC Juárez · Derecha', .82), ('loor', 'Layan Loor', 'Independiente del Valle · Izquierda', 1.04),
@@ -480,10 +512,10 @@ s.t(X0, 1065, 'cambio del 1 de diciembre de 2026.', 23, c=C.INK_SUB)
 s.cierre('Nevárez y Loor son los de menor valoración.',
          ['Uno por banda. Pero el precio de venta depende de la', 'negociación, y no conocemos los sueldos.'])
 s.notas('Datos: SciSports · FotMob · Banco Central Europeo · 1 dic 2026', 'Fotos: FotMob')
-s.fin('14', True)
+s.fin('15', True)
 
 # 12 · Cierre
-s = S('TIGRES · NUESTRA ELECCIÓN', 15)
+s = S('TIGRES · NUESTRA ELECCIÓN', 16)
 s.tit('Si solo llega uno,', '¿a quién eliges?')
 for i, (k, a, m, ext) in enumerate((('loor', 'Layan Loor', 'El que más genera y casi no lo superan.', 1), ('eche', 'Emmanuel Echeverría', 'Genera y ya conoce la Liga MX.', 0),
                                     ('duarte', 'Anderson Duarte', 'Si Nunes quiere jugar con carrileros.', 1), ('eder', 'Éder López', 'Si hay tiempo para desarrollarlo.', 0),
@@ -504,4 +536,4 @@ s.t(92, 1100, 'PRÓXIMAMENTE · CUARTA Y ÚLTIMA PARTE', 21, 'bold', AZUL, famil
 s.t(92, 1154, 'Como aficionados de Tigres, ¿qué', 40, 'heavy')
 s.t(92, 1205, 'podemos esperar de Tiago Nunes?', 40, 'heavy')
 s.notas('Propuestas de catálisis · Parte 3 de 4 · Fotos: FotMob')
-s.fin('15', True)
+s.fin('16', True)

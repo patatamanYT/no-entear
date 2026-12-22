@@ -178,3 +178,8 @@ Promedio simple por 90 min de los laterales de Liga MX con 600+ min (33-34 con d
 ## Lámina 5: Mauro y Garza (carrusel de 15)
 Calificación promedio de FotMob en Liga MX. Garza: 7.20 (2024-25), 7.05 (2025-26), 6.71 (Apertura 2026). Mauro: 6.42, 6.52 (Mazatlán), 6.93. Garza jugó casi todo hasta el 19 de septiembre y 285 de los últimos 630 minutos; ABC Noticias reportó un golpe en el pie derecho el 17 de septiembre. No se sabe cuánto de la baja se debe a eso.
 - Veces regateado por 90 min (FotMob, 22-dic; incluye liguilla para los clubes que la jugaron): promedio de 35 laterales 1.00; Garza 1.56 (56% más, cuarto más alto); Mauro 0.93 (7% menos). No es "el doble" del promedio. Tabla en `verificacion/laterales_regateados_fotmob_20261222.csv`.
+
+## Calificación de encaje 1-10 (lámina 14 y láminas de jugador; carrusel de 16)
+Fórmula y pesos en `encaje.py`: genera 40%, llega 20%, defiende 40%. Loor 8.0, Nevárez 7.0, Duarte 6.5, Echeverría 6.5, Éder 6.3; Mauro 3.2, Garza 2.6.
+Los pesos son criterio editorial. En defensa pesan % de duelos y veces regateado, no duelos y entradas totales, porque los equipos de Nunes suelen tener el balón y el volumen depende de cuánto se defiende.
+Sensibilidad: con pesos de 15 a 60% por bloque, Loor es primero en 70% de los casos y Duarte en 30%. Si se promedian los 8 datos del radar (volumen), Duarte 8.1, Nevárez 7.6, Loor 5.5. No hay ajuste por nivel de liga ni por minutos; no incluye precio ni plaza de extranjero.
