@@ -128,3 +128,11 @@ Informes en `informes/`, 12 perfiles sin verificar en `swarm_perfiles_ronda2.csv
 - Duarte: 1.º en duelos y regates, 17.º de 17 en intercepciones; solo visto como carrilero; San Luis tiene opción de compra.
 - Joab Gutiérrez (Real Estelí, 20, diestro): apuesta de desarrollo como central. Ficha de CC Scouting comprobada por 90; contrato no encontrado.
 - No se recomienda cerrar ningún fichaje sin video.
+
+## Rondas 3 a 5 (22 dic) y lista final
+- Rondas: 25 búsquedas de mercado con agentes (9 + 4 + 8 + 2 + 2), más 2 auditorías de finalistas. 71 perfiles distintos en `swarm_perfiles*.csv`; solo los de `lista_final.csv` se volvieron a revisar.
+- **Regla de menores**: 1,170 min por torneo con formados en México nacidos en 2004 o después; incumplir cuesta 3 puntos. Tigres sumó 1,197 en el Apertura 2026 (una sola fuente),
+  849 de Diego Sánchez (extremo). Fichar extremo titular obliga a dar minutos a otro menor. Ver `informes/regla_menores.md`; reglamento oficial no abierto.
+- Omar Moreno: 3 goles con 0.81 xG, no es remate sostenido. Éder López: 7 pases para tiro en 349 min, muestra mínima.
+- Expansión: ningún fichaje recomendado. Extremo Erick Robles (10 goles, 4 de penal según una fuente) y lateral Raúl Sandoval (6 asistencias en el Apertura 2025) en seguimiento.
+- Maicon (Levski): perfil ideal de lateral, 5 M€ pedidos y competencia europea.
