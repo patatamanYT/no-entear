@@ -165,3 +165,4 @@ Límite: es la mayor carencia EN GENERACIÓN. Los delanteros también salen mal 
 - Lámina 3: laterales en equipos de Nunes. Athletico 2019: 1.32 pases para tiro por 90 (8 goles, 8 asistencias; dirigió 30 de 38). LDU 2025: 1.44 (1 gol, 6 asistencias; 24 de 40; solo 2 registrados como laterales, los carrileros de otro puesto no cuentan). Tigres: 0.49. Ligas distintas y temporadas completas: referencia, no comparación exacta.
 - Radares: el fondo naranja es la suma de los 4 laterales de Tigres (dos bandas) y la escala, los 34 laterales de Liga MX con 600+ min.
 - Echeverría vs Tigres (J6) comprobado en FotMob: entró 22 min, cabezazo de Bullaude 90+2' atajado por Nahuel y remate bloqueado 90+6'.
+- Lámina 4: Garza (superado 19 veces en 1,094 min, 1.56 por 90; 46.6% de duelos) contra Mauro Laínez (10 en 966 min, 0.93; 68.3%). Mauro fue presentado como extremo, pero ya había jugado de lateral en Mazatlán: por eso no se escribe "improvisado".

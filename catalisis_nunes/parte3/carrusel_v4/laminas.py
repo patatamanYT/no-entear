@@ -265,7 +265,7 @@ def perfil(nombres):
     return [pct(tasa(d, c), c) for c, _, _ in EJES]
 
 
-IZQ = perfil(['Mauro Laínez', 'Vladimir Loroña', 'Francisco Reyes'])
+MAURO = perfil(['Mauro Laínez'])
 DER = perfil(['Jesús Garza'])
 TIG = perfil(['Jesús Garza', 'Mauro Laínez', 'Vladimir Loroña', 'Francisco Reyes'])
 CX, CY, R = 540, 762, 222
@@ -288,8 +288,11 @@ def radar(s, V, TG, na, ng, ca=AZUL):
     ax.set_xlim(0, 1080); ax.set_ylim(1350, 0); ax.axis('off'); ax.patch.set_alpha(0)
     ang = [a for _, _, a in EJES]
     cierra = lambda q: ([p[0] for p in q] + [q[0][0]], [p[1] for p in q] + [q[0][1]])
-    for r, est in ((100, '-'), (50, (0, (4, 3)))):
-        ax.plot(*cierra([punto(r, a) for a in ang]), color='#cfc8bb', lw=1.5, ls=est)
+    for r, est, cc in ((100, '-', '#cfc8bb'), (50, (0, (3, 2)), '#7a756c')):      # 50 = lo normal en la liga
+        ax.plot(*cierra([punto(r, a) for a in ang]), color=cc, lw=1.7, ls=est)
+    s.esc('Liga MX', 112, 1034, 22)
+    ax.plot([142, 178], [1036, 1036], color='#7a756c', lw=2, ls=(0, (3, 2)))
+    s.t(188, 1043, 'Lo normal: 50', 21, 'bold', '#5d584f')
     for a in ang:
         ax.plot([CX, punto(100, a)[0]], [CY, punto(100, a)[1]], color='#e3ddd1', lw=1.2)
     for vals, c, al, lw in ((TG, NARANJA, .14, 2.4), (V, ca, .2, 3)):
@@ -382,10 +385,11 @@ s.fin('03', True)
 # 4 · El problema
 s = S('TIGRES · EL PROBLEMA', 4)
 s.tit('Defienden, pero', 'casi no generan', 172, 78)
-s.t(X0, 336, 'Los laterales de Tigres contra los demás de la Liga MX', 29, 'medium')
-radar(s, DER, IZQ, 'Garza, por derecha', 'Los de la izquierda¹', '#16151a')
-s.cierre('La oportunidad está en las dos bandas.', ['Número: a cuántos de cada 100 laterales de la liga superan.', 'La línea punteada, 50, es lo normal en la liga.'])
-s.notas('¹ Laínez, Loroña y Reyes, en conjunto. Farfán sigue lesionado.', 'Por 90 min · FotMob · Apertura 2026 · Contra 33-34 con 600+ min')
+s.t(X0, 332, 'Los dos laterales que más jugaron, contra los de la Liga MX', 29, 'medium')
+s.t(X0, 370, 'Número: a cuántos de cada 100 laterales de la liga superan', 25, c=C.INK_SUB)
+radar(s, DER, MAURO, 'Garza, derecha', 'Mauro Laínez, izquierda', '#16151a')
+s.cierre('Mauro Laínez, la grata sorpresa en defensa.', ['Llegó como extremo, acabó de lateral y ganó el 68% de sus', 'duelos. Lo superaron 10 veces en regate; a Garza, 19.'])
+s.notas('Por 90 min · FotMob · Apertura 2026 · Contra 33-34 con 600+ min', 'Garza: 1,094 min · Laínez: 966 min · Farfán sigue lesionado')
 s.fin('04', True)
 
 PIE = ('Número: % de los laterales de Liga MX que supera (33-34, 600+ min)', 'Por 90 min · FotMob · Liga MX · Apertura 2026 · Foto: FotMob')
