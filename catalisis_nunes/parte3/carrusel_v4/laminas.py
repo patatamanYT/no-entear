@@ -265,8 +265,6 @@ def perfil(nombres):
     return [pct(tasa(d, c), c) for c, _, _ in EJES]
 
 
-MAURO = perfil(['Mauro Laínez'])
-DER = perfil(['Jesús Garza'])
 TIG = perfil(['Jesús Garza', 'Mauro Laínez', 'Vladimir Loroña', 'Francisco Reyes'])
 # Promedio simple por 90 min de los laterales de la liga (600+ min), y a cuántos supera ese promedio en cada dato
 PROM = {c: (LIGA[c] / LIGA.minutos * 90).dropna().mean() for c, _, _ in EJES}
@@ -280,9 +278,10 @@ def punto(v, ang):
     return CX + R * v / 100 * np.cos(a), CY - R * v / 100 * np.sin(a)
 
 
-def radar(s, V, TG, na, ng, ca=AZUL):
+def radar(s, V, TG, na, ng, ca=AZUL, cg=NARANJA, nums=None):
+    """nums: textos (V, TG) por eje; sin él se escribe el % de laterales que supera cada uno."""
     print(na, [round(v) for v in V], '|', ng, [round(v) for v in TG], 'gana en', sum(a > b for a, b in zip(V, TG)))
-    for x, c, tx in ((X0 + 8, ca, na), (X0 + 62 + 15.5 * len(na), NARANJA, ng)):
+    for x, c, tx in ((X0 + 8, ca, na), (X0 + 62 + 15.5 * len(na), cg, ng)):
         s.fig.add_artist(plt.Line2D([x / 1080], [1 - 407 / 1350], marker='o', ms=10, color=c, ls=''))
         s.t(x + 20, 416, tx, 26, 'bold')
     s.caja_px(X0, 440, W, 632)
@@ -294,17 +293,19 @@ def radar(s, V, TG, na, ng, ca=AZUL):
     cierra = lambda q: ([p[0] for p in q] + [q[0][0]], [p[1] for p in q] + [q[0][1]])
     for rs, est, cc in (([100] * 8, '-', '#cfc8bb'), (P50, (0, (3, 2)), '#5d584f')):      # punteada = promedio de la liga
         ax.plot(*cierra([punto(r, a) for r, a in zip(rs, ang)]), color=cc, lw=1.8, ls=est)
-    s.esc('Liga MX', 112, 1034, 22)
-    ax.plot([142, 178], [1036, 1036], color='#7a756c', lw=2, ls=(0, (3, 2)))
-    s.t(188, 1043, 'Promedio de laterales', 21, 'bold', '#5d584f')
+    if cg == NARANJA:
+        s.esc('Liga MX', 112, 1034, 22)
+        ax.plot([142, 178], [1036, 1036], color='#7a756c', lw=2, ls=(0, (3, 2)))
+        s.t(188, 1043, 'Promedio de laterales', 21, 'bold', '#5d584f')
     for a in ang:
         ax.plot([CX, punto(100, a)[0]], [CY, punto(100, a)[1]], color='#e3ddd1', lw=1.2)
-    for vals, c, al, lw in ((TG, NARANJA, .14, 2.4), (V, ca, .2, 3)):
+    for vals, c, al, lw in ((TG, cg, .14, 2.4), (V, ca, .2, 3)):
         q = [punto(v, a) for v, a in zip(vals, ang)]
         ax.fill(*cierra(q), color=c, alpha=al, lw=0)
         ax.plot(*cierra(q), color=c, lw=lw, solid_joinstyle='round')
         ax.scatter(*zip(*q), s=62, color=c, edgecolor='white', lw=1.6, zorder=6)
-    for (c, et, a), v, g in zip(EJES, V, TG):
+    tv, tg = nums or ([f'{v:.0f}' for v in V], [f'{g:.0f}' for g in TG])
+    for (c, et, a), v, g in zip(EJES, tv, tg):
         x, y = punto(100, a)
         der = np.cos(np.radians(a)) > 0
         x += 26 if der else -26
@@ -315,9 +316,9 @@ def radar(s, V, TG, na, ng, ca=AZUL):
         for i, l in enumerate(li):
             s.t(x, y0 + 27 * i, l, 24, 'bold', ha=ha)
         yn = y0 + 27 * len(li) + 14
-        s.t(x, yn, f'{v:.0f}', 42, 'heavy', ca, ha)
-        dx = 27 * len(f'{v:.0f}') + 14
-        s.t(x + (dx if der else -dx), yn, f'{g:.0f}', 27, 'bold', NARANJA, ha)
+        s.t(x, yn, v, 42, 'heavy', ca, ha)
+        dx = 27 * len(v.replace('.', '')) + 12 * v.count('.') + 20
+        s.t(x + (dx if der else -dx), yn, g, 27, 'bold', cg, ha)
 
 
 # 2 · Por qué los laterales: cada posición de Tigres contra la misma posición de los otros equipos
@@ -389,14 +390,19 @@ s.fin('03', True)
 # 4 · El problema
 s = S('TIGRES · EL PROBLEMA', 4)
 s.tit('Defienden, pero', 'casi no generan', 172, 78)
-s.t(X0, 332, 'Los dos laterales que más jugaron, contra los de la Liga MX', 29, 'medium')
-s.t(X0, 370, 'Número: a cuántos de cada 100 laterales de la liga superan', 25, c=C.INK_SUB)
-radar(s, DER, MAURO, 'Garza, derecha', 'Mauro Laínez, izquierda', '#16151a')
-s.cierre('Mauro Laínez, la grata sorpresa en defensa.', ['Llegó como extremo, acabó de lateral y ganó el 68% de sus', 'duelos. Lo superaron 10 veces en regate; a Garza, 19.'])
-s.notas('Por 90 min · FotMob · Apertura 2026, fase regular · 600+ min', 'Garza: 1,094 min · Laínez: 966 min · Farfán sigue lesionado')
+s.t(X0, 332, 'Sus laterales contra el promedio de la Liga MX', 29, 'medium')
+s.t(X0, 370, 'Promedio por cada 90 minutos', 25, c=C.INK_SUB)
+D4 = j[j.jugador.isin(['Jesús Garza', 'Mauro Laínez', 'Vladimir Loroña', 'Francisco Reyes'])]
+N4 = ([f'{tasa(D4, c):.2f}' for c, _, _ in EJES], [f'{PROM[c]:.2f}' for c, _, _ in EJES])
+print('lamina 4', N4)
+radar(s, TIG, P50, 'Laterales de Tigres¹', 'Promedio Liga MX', NARANJA, '#5d584f', N4)
+s.esc('Liga MX', 728, 407, 32)
+s.cierre('Menos de la mitad de pases para tiro.', ['Mauro Laínez fue la grata sorpresa: llegó como extremo y', 'ganó el 68% de sus duelos. A Garza lo regatearon 19 veces.'])
+s.notas('¹ Garza, Laínez, Loroña y Reyes, en conjunto. Farfán sigue lesionado.', 'FotMob · Apertura 2026, fase regular · Liga: laterales con 600+ min')
 s.fin('04', True)
 
-PIE = ('Número: % de los laterales de Liga MX que supera (33-34, 600+ min)', 'Por 90 min · FotMob · Apertura 2026, fase regular · Foto: FotMob')
+PIE = ('Promedio por 90 min · Dibujo: lugar entre los de Liga MX, 600+ min', 'FotMob · Apertura 2026, fase regular · Foto: FotMob')
+textos = lambda q: [f'{q[c] if isinstance(q, dict) else tasa(j[j.jugador == q], c):.2f}' for c, _, _ in EJES]
 LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_area_rival=28, intercepciones=23, recuperaciones=91,
             entradas=22, duelos_ganados=60)      # FotMob, Serie A de Ecuador 2026, 1,835 min
 LOOR = {k: v / 1835 * 90 for k, v in LOOR.items()}
@@ -404,7 +410,7 @@ TI = 'Laterales de Tigres, las dos bandas'
 for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, pie in (
     (6, '06', 'IZQUIERDA · NUESTRA ELECCIÓN', 'loor', 'Layan Loor', 'Independiente del Valle · 25 años', None, perfil(LOOR), TIG, 'Loor', TI,
      'El que más genera de todos', 'Disputa pocos duelos, pero gana el 57%.', ['Y solo lo superaron 11 veces en regate en toda la liga.', 'Ojo: sus números son de la liga de Ecuador.'], 'azul',
-     ('Número: % de los laterales de Liga MX que superaría (600+ min)', 'Por 90 min · FotMob · Loor: Ecuador 2026, 1,835 min')),
+     ('Promedio por 90 min · Dibujo: lugar entre los de Liga MX, 600+ min', 'FotMob · Loor: Ecuador 2026, 1,835 min · Tigres: Apertura 2026')),
     (8, '08', 'IZQUIERDA · LIGA MX', 'eche', 'Emmanuel Echeverría', 'Santos Laguna · 23 años', 'Santos Laguna', perfil(['Emmanuel Echeverría']), TIG, 'Echeverría', TI,
      'Genera, pero defiende menos', 'Le daría a Tigres lo que le falta en ataque.', ['A cambio, gana menos duelos y hace menos entradas que', 'los laterales que ya tiene.'], 'azul', PIE),
     (10, '10', 'IZQUIERDA · LIGA MX', 'duarte', 'Anderson Duarte', 'Atlético San Luis · 22 años', 'Atlético San Luis', perfil(['Anderson Duarte']), TIG, 'Duarte', TI,
@@ -416,7 +422,9 @@ for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, p
     s = S(enc, n)
     s.jugador(foto, nombre, club, eq)
     s.t(X0 - 3, 368, tit, 54, 'heavy')
-    radar(s, V, TG, na, ng)
+    nums = (textos(LOOR if foto == 'loor' else 'Eder López' if foto == 'eder' else nombre), N4[0])
+    print(nombre, nums[0])
+    radar(s, V, TG, na, ng, nums=nums)
     s.cierre(l1, cuerpo, col)
     s.notas(*pie)
     s.fin(arch, True)
