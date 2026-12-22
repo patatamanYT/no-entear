@@ -36,11 +36,14 @@ def punto(v, ang):
     return CX + R * v / 100 * np.cos(a), CY - R * v / 100 * np.sin(a)
 
 
-def radar(k, csv, corto, nombre, club, eq, n, tit, caja, nota):
-    d = j[j.jugador == csv]
-    V = [pct(tasa(d, c), c)[0] for c, _, _ in EJES]
+def radar(k, csv, corto, nombre, club, eq, n, tit, caja, nota, sec='LATERALES · LIGA MX'):
+    if isinstance(csv, dict):   # datos por 90 de otra liga
+        V = [pct(csv[c], c)[0] for c, _, _ in EJES]
+    else:
+        d = j[j.jugador == csv]
+        V = [pct(tasa(d, c), c)[0] for c, _, _ in EJES]
     print(corto, [round(v) for v in V], 'supera a Tigres en', sum(a > b for a, b in zip(V, TG)))
-    s = S('LATERALES · LIGA MX', n)
+    s = S(sec, n)
     s.jugador(k, nombre, club, eq)
     s.t(X0 - 3, 368, tit, 54, 'heavy')
     for x, c, tx in ((X0 + 8, AZUL, corto), (X0 + 60 + 17 * len(corto), NARANJA, 'Laterales izquierdos de Tigres')):
@@ -76,7 +79,7 @@ def radar(k, csv, corto, nombre, club, eq, n, tit, caja, nota):
         dx = 27 * len(f'{v:.0f}') + 14
         s.t(x + (dx if der else -dx), yn, f'{g:.0f}', 27, 'bold', NARANJA, ha)
     s.cierre(*caja)
-    s.notas('Número: % de los 17 laterales y carrileros izquierdos que supera', nota)
+    s.notas(*(nota if isinstance(nota, tuple) else ('Número: % de los 17 laterales y carrileros izquierdos que supera', nota)))
     s.fin(f'radar_{k}', True)
     return V
 
@@ -88,3 +91,9 @@ radar('eche', 'Emmanuel Echeverría', 'Echeverría', 'Emmanuel Echeverría', 'Sa
       ('Le daría a Tigres lo que le falta en ataque.', ['A cambio, gana menos duelos y hace menos entradas que', 'los laterales que ya tiene.']), F)
 radar('eder', 'Eder López', 'Éder', 'Éder López', 'FC Juárez · 20 años', 'FC Juárez', 6, 'Promete, con pocos minutos',
       ('Ojo: solo jugó 349 minutos.', ['Son menos de cuatro partidos completos. Es una apuesta', 'a futuro, no una certeza.'], 'naranja'), F)
+
+# Loor: totales de FotMob, Serie A de Ecuador 2026, 1,835 min (consultado el 22-dic-2026)
+LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_area_rival=28, intercepciones=23, recuperaciones=91, entradas=22, duelos_ganados=60)
+radar('loor', {k: v / 1835 * 90 for k, v in LOOR.items()}, 'Loor', 'Layan Loor', 'Independiente del Valle · 25 años', None, 5, 'El que más genera de todos',
+      ('Ojo: sus números son de la liga de Ecuador.', ['Gana pocos duelos porque disputa pocos: ganó el 57%.', 'Duarte ganó más, pero solo el 47% de los suyos.']),
+      ('Número: % de los 17 laterales izquierdos de Liga MX que superaría', 'Por 90 min · FotMob · Loor: Serie A de Ecuador 2026, 1,835 minutos'), 'LATERALES · ECUADOR')

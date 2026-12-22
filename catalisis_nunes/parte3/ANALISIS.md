@@ -144,3 +144,9 @@ Informes en `informes/`, 12 perfiles sin verificar en `swarm_perfiles_ronda2.csv
 - **Owen González entra, con reserva**: 1 gol en 12 PJ (2023-24), 1 en 22 (2024-25), 1 en 18 (2025-26) y 3 en 12 (Apertura 2026), según Wikipedia.
   Es la misma duda de Batalla, aunque sus 2.87 xG respaldan los 3 goles de este torneo.
 - **Choque entre Owen y la regla**: Diego (849) + Éder (349) = 1,198, pero solo si Diego conserva sus minutos. Owen no cuenta por edad. Si Diego baja a la mitad (425), Éder necesitaría 745.
+
+## Loor: datos completos (FotMob, abierto el 22-dic-2026)
+Serie A de Ecuador 2026, 22 partidos, 1,835 min. Totales: 45 pases para tiro, 43 centros precisos, 12 regates exitosos, 28 toques en área rival, 60 duelos ganados (56.6%), 22 entradas, 23 intercepciones, 91 recuperaciones, 11 veces superado en regate, 5 asistencias.
+- Las definiciones coinciden con nuestra base (comprobado con Duarte, Echeverría y Éder en la misma página). También quedan comprobadas las 24 veces que superaron a Duarte en regate y su 46.9% de duelos.
+- Contrato: FotMob y 365Scores ponen fin el 31-dic-2026. Una lista de El Relato de contratos que vencen en el club NO lo incluye. Sin confirmar.
+- Comparar su nivel con Liga MX es hipótesis: es otra liga y su equipo fue campeón.
