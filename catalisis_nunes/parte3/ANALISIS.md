@@ -103,3 +103,15 @@ Tasas de Liga MX comprobadas contra nuestro CSV: coinciden. Esta sección sustit
   Vanguardia (26 nov): su continuidad en Santos está en evaluación, cuestionado por su desempeño. Contrato: dic 2026 o jun 2027 según la fuente.
 - Arcila: 6.º de 32 extremos en xG/90 (0.32). En xA/90 (0.19) está a la par de Gómez y Monreal: su ventaja clara es el remate, no la creación.
 - Orden propuesto: Angulo y Echeverría (primera llamada); Katranis alternativa de corto plazo; Arcila y Venegas ideales deportivos, operación difícil.
+
+## Búsqueda ampliada con nueve agentes (22 dic) · fichas en `swarm_perfiles.csv`
+Las fichas son hallazgos SIN verificar, salvo los finalistas de abajo, que se volvieron a buscar. Todo el mercado sale de resúmenes del buscador.
+- **Batalla** (EXT, Bucaramanga, 25): 19 goles y 9 asistencias en 3,407 min de 2026 (otra fuente: 17 y 7). El club pide unos 3 mdd, solo venta.
+  En contra: primera temporada de tantos goles, transiciones, extranjero, competencia de Cruz Azul (versiones encontradas).
+- **Jesús "Canelo" Angulo** (Toluca, 29, mexicano): pidió salir, contrato a junio 2027. Datos propios: 676 min, xG/90 0.21, xA/90 0.26, 3.59 pases para tiro/90.
+  FotMob lo etiqueta mediapunta: puede encimarse con Brunetta. Suenan Querétaro y Xolos, no Tigres. Valor reportado de 4.4 a 5 mdd.
+- **Elordi** (LI, Racing, cedido en Ind. Rivadavia, 32): 7 asistencias en 3,198 min; opción de 0.5 mdd. En contra: edad, extranjero, Rivadavia negocia por él.
+- **Cristián Cuevas** (LI, U. Católica, 31): dirigido por Nunes; 7 asistencias en 24 partidos de liga; contrato a dic 2026. La UC lo quiere renovar y también juega de volante.
+- **Anderson Duarte** (LI, San Luis, 22): 1.35 pases para tiro/90, 6.92 duelos ganados/90; cesión de Toluca a dic 2026. Delantero de origen, extranjero.
+- Caen al verificar: Amuzu (Grêmio avanza en renovar), Abada (Middlesbrough, Stoke y Wolves; salario alto), Ruvalcaba (casi en Toluca), F. Martínez (goles sin cuadrar), Montes (precio de mitad de año).
+- Dupla propuesta: Echeverría + Batalla. Usa una sola plaza de extranjero.
