@@ -136,3 +136,11 @@ Informes en `informes/`, 12 perfiles sin verificar en `swarm_perfiles_ronda2.csv
 - Omar Moreno: 3 goles con 0.81 xG, no es remate sostenido. Éder López: 7 pases para tiro en 349 min, muestra mínima.
 - Expansión: ningún fichaje recomendado. Extremo Erick Robles (10 goles, 4 de penal según una fuente) y lateral Raúl Sandoval (6 asistencias en el Apertura 2025) en seguimiento.
 - Maicon (Levski): perfil ideal de lateral, 5 M€ pedidos y competencia europea.
+
+## Contraste con el segundo documento externo (22 dic)
+- Sus cifras por 90 coinciden con nuestra base, salvo regates de Duarte (1.44 contra 1.53). No pudimos comprobar porcentajes de duelos, posiciones por partido, penales ni xG por remate: no vienen en la base.
+- El documento reporta haber leído el artículo 49 oficial; confirma 1,170 min, nacidos en 2004 o después, tope de 225 y 3 puntos.
+- **Omar Moreno sale** de los finalistas. **Arcila baja**: 2 de sus 4 goles serían de penal.
+- **Owen González entra, con reserva**: 1 gol en 12 PJ (2023-24), 1 en 22 (2024-25), 1 en 18 (2025-26) y 3 en 12 (Apertura 2026), según Wikipedia.
+  Es la misma duda de Batalla, aunque sus 2.87 xG respaldan los 3 goles de este torneo.
+- **Choque entre Owen y la regla**: Diego (849) + Éder (349) = 1,198, pero solo si Diego conserva sus minutos. Owen no cuenta por edad. Si Diego baja a la mitad (425), Éder necesitaría 745.
