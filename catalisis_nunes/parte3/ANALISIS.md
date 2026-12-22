@@ -174,3 +174,6 @@ Con los totales de hoy, Tigres sigue último en pases para tiro de laterales (0.
 ## Línea punteada = promedio (pedido de Jaime, 22-dic)
 Promedio simple por 90 min de los laterales de Liga MX con 600+ min (33-34 con dato): pases para tiro 1.01, centros precisos 0.65, regates 0.72, toques en el área 1.47, intercepciones 1.09, recuperaciones 3.88, entradas 2.13, duelos ganados 4.47. En el radar se dibuja en el lugar que ese promedio ocupa en cada dato (50, 50, 61, 62, 53, 47, 65, 59). La lámina 2 usa los mismos promedios. Antes se usaba la mediana.
 - Lámina 4 (v12): los 4 laterales de Tigres en conjunto (total entre minutos) contra el promedio de la liga. Todos los radares escriben promedios por 90 min; el dibujo sigue usando el lugar entre los laterales de Liga MX, porque cada dato tiene su propia escala.
+
+## Lámina 5: Mauro y Garza (carrusel de 15)
+Calificación promedio de FotMob en Liga MX. Garza: 7.20 (2024-25), 7.05 (2025-26), 6.71 (Apertura 2026). Mauro: 6.42, 6.52 (Mazatlán), 6.93. Garza jugó casi todo hasta el 19 de septiembre y 285 de los últimos 630 minutos; ABC Noticias reportó un golpe en el pie derecho el 17 de septiembre. No se sabe cuánto de la baja se debe a eso.
