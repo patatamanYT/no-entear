@@ -5,3 +5,14 @@
 - Los recorridos y los rivales son aproximados, vistos en el video de los goles. El 2-0 fue de penal y no sale.
 - Tigres con 3-5-2 y Brunetta llegando al área es una idea nuestra; el video lo dice ("Todavía no se ha visto").
 - Foto de apertura: publicación de @clubtigres en Instagram, enviada por Jaime. Solo se le quitó el fondo.
+
+## Cómo sale jugando (22-dic-2026)
+Datos: FotMob, 43 partidos de liga de LDU y 36 de U. Católica con Nunes (`salida/`, se recalcula con `mide.py`).
+- Pases largos del portero: LDU 33% (383 de 1,144) y sus rivales 61%; menos que el rival en 35 de 43 partidos. U. Católica 43% y sus rivales 53%.
+- LDU con línea de tres (25 partidos): el central izquierdo es el que más pasa (49.5 por 90) y el que más manda al último tercio (9.4). El derecho, 44.2 y 7.6; el del medio, 40.9 y 5.0.
+- Leonel Quiñónez fue titular sobre todo de central izquierdo en liga; contra Palmeiras, FotMob lo pone de carrilero.
+- Contra Palmeiras (3-0) el portero sacó largo 23 de 37 (62%): cambió el plan. Así nace el 3-0.
+- Declaración en Chile (La Tercera, leída en un resumen del buscador, falta abrirla): "Yo no soy fanático de salir jugando en todas".
+- Botafogo (botafogohoje.com.br, también en resumen): dos centrales y un volante como tercero para facilitar la salida.
+- Los datos dicen quién pasa y si es largo o corto; no dicen cómo se acomodan ni el movimiento de cada saque.
+- Dibujo: 167 de 210 partidos con cuatro atrás; LDU 32 de 43 con tres o cinco. No está confirmado cuál usará en Tigres.
