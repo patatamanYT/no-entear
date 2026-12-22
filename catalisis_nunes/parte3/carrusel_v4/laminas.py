@@ -1,0 +1,393 @@
+"""Parte 3 con el diseño de catálisis (partes 1 y 2). Correr desde catalisis_nunes/:
+   python parte3/carrusel_v4/laminas.py <carpeta_con_los_originales>
+De los originales solo se recortan fotos y clips. No se modifican."""
+import os
+import subprocess
+import sys
+import tempfile
+sys.path.insert(0, 'carrusel')
+from estilo import Lamina, C, MONO, plt, FancyBboxPatch   # noqa: E402
+from PIL import Image, ImageDraw                          # noqa: E402
+
+ORI, OUT, TMP = sys.argv[1], os.path.dirname(os.path.abspath(__file__)), os.environ.get('CAPAS') or tempfile.mkdtemp()
+AZUL, NARANJA, GRIS, TXT = '#2f6fd0', '#e0603c', '#b9b2a6', '#4a463f'
+PT = 1080 / 9 / 72
+X0, X1 = 64, 1016
+W = X1 - X0
+
+
+class S(Lamina):
+    """Lámina en pixeles de 1080×1350, medidos desde arriba."""
+    def __init__(self, enc, n):
+        super().__init__(enc, f'{n}/12')
+        self.pegar = []
+
+    def t(self, x, y, s, px, peso='normal', c=C.INK, ha='left', **k):
+        return self.fig.text(x / 1080, 1 - y / 1350, s, fontsize=px / PT, fontweight=peso, color=c, ha=ha,
+                             va='baseline', **k)
+
+    def caja_px(self, x, y, w, h, borde=C.PANEL_EDGE, relleno=C.PANEL, r=14, lw=1.4):
+        self.fig.add_artist(FancyBboxPatch(
+            (x / 1080, 1 - (y + h) / 1350), w / 1080, h / 1350, transform=self.fig.transFigure,
+            boxstyle=f'round,pad=0,rounding_size={r / 1080}', mutation_aspect=.8, facecolor=relleno,
+            edgecolor=borde, linewidth=lw))
+
+    def linea(self, y):
+        self.fig.add_artist(plt.Line2D([X0 / 1080, X1 / 1080], [1 - y / 1350] * 2, color='#d9d3c8', lw=1.2))
+
+    def barra(self, x, y, w, frac, c, h=30):
+        self.caja_px(x, y - h / 2, w, h, relleno='#e9e4da', borde='none', r=6)
+        self.caja_px(x, y - h / 2, w * frac, h, relleno=c, borde='none', r=6)
+
+    def tit(self, a, b, y=172, px=78):
+        self.t(X0 - 4, y, a, px, 'heavy')
+        self.t(X0 - 4, y + px * 1.12, b, px, 'heavy')
+
+    def sub(self, a, b, y=332):
+        self.t(X0, y, a, 29, 'medium')
+        self.t(X0, y + 38, b, 25, c=C.INK_SUB)
+
+    def esc(self, eq, x, y, pt=30):
+        self.escudo(eq, x / 1080, 1 - y / 1350, pt)
+
+    def cierre(self, l1, cuerpo, color='azul', y=1094):
+        b, f = C.COLORES[color]
+        self.caja_px(X0, y, W, 76 + 36 * len(cuerpo), b, f, lw=1.8)
+        self.t(X0 + 28, y + 46, l1, 28, 'heavy')
+        for i, s in enumerate(cuerpo):
+            self.t(X0 + 28, y + 84 + 35 * i, s, 25, c=TXT)
+
+    def notas(self, *ls):
+        for i, s in enumerate(ls):
+            self.t(X0, 1290 + 27 * i, s, 18.5, c='#7a756c', family=MONO)
+
+    def credito(self, y, s):
+        self.t(X0, y, s, 18.5, c='#7a756c', family=MONO)
+
+    def jugador(self, k, nombre, club, eq):
+        self.pegar.append((k, X0, 100, 190))
+        self.t(284, 190, nombre, 58, 'heavy')
+        if eq:
+            self.esc(eq, 306, 238, 26)
+        else:
+            self.pegar.append(('idv', 284, 212, 52))
+        self.t(348, 247, club, 28, c=TXT)
+
+    def trio(self, y, datos):
+        w = (W - 32) / 3
+        for i, (n, a) in enumerate(datos):
+            x = X0 + i * (w + 16)
+            self.caja_px(x, y, w, 158)
+            self.t(x + w / 2, y + 78, n, 62, 'heavy', AZUL, 'center')
+            for j, l in enumerate(a.split('\n')):
+                self.t(x + w / 2, y + 114 + 27 * j, l, 23, c=TXT, ha='center')
+
+    def fin(self, n, final=False):
+        p = f'{TMP}/{n}.png'
+        self.revisar()
+        plt.savefig(p, dpi=self.fig.dpi, facecolor=C.BG)
+        plt.close(self.fig)
+        im = Image.open(p).convert('RGB').resize((1080, 1350), Image.LANCZOS)
+        for k, x, y, lado in self.pegar:
+            f = FOTOS[k].resize((lado, lado), Image.LANCZOS)
+            im.paste(f, (x, y), None if k == 'idv' else mascara(lado, lado, 20 * lado // 190 + 4))
+        im.save(f'{OUT}/{n}.png' if final else p)
+        print('ok', n)
+
+
+def mascara(w, h, r):
+    m = Image.new('L', (w * 4, h * 4))
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 4 - 1, h * 4 - 1), r * 4, fill=255)
+    return m.resize((w, h), Image.LANCZOS)
+
+
+def cuadro(f, seg):
+    p = f'{TMP}/c.png'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(seg), '-i', f'{ORI}/{f}', '-frames:v', '1', p], check=True)
+    return Image.open(p).convert('RGB').copy()
+
+
+FOTOS = {}
+for k, im in (('loor', cuadro('04.mp4', .5)), ('eche', cuadro('05.mp4', .5)), ('duarte', cuadro('07.mp4', .5)),
+              ('eder', Image.open(f'{ORI}/06.png').convert('RGB'))):
+    FOTOS[k] = im.crop((67, 149, 263, 345))
+    if k == 'loor':
+        FOTOS['idv'] = im.crop((296, 258, 350, 312))
+
+_n = 'parte3/carrusel_v4/nevarez.png'
+if os.path.exists(_n):      # retrato de FotMob sobre fondo verde, como los demás
+    _p = Image.open(_n).convert('RGBA').resize((196, 196), Image.LANCZOS)
+    FOTOS['nev'] = Image.new('RGBA', (196, 196), '#1f3d2c')
+    FOTOS['nev'].alpha_composite(_p)
+    FOTOS['nev'] = FOTOS['nev'].convert('RGB')
+else:
+    FOTOS['nev'] = Image.new('RGB', (196, 196), '#1f3d2c')
+
+
+def video(n, caja, y, hasta, b=False, audio=False, cola=5.5):
+    """Clip recortado del original (primeros `hasta` s) sobre la lámina n_a; luego funde a n_b."""
+    cx, cy, w, h = caja
+    mascara(w, h, 22).save(f'{TMP}/m.png')
+    fija = ['-loop', '1', '-framerate', '30']
+    f = (f'[1:v]trim=0:{hasta},setpts=PTS-STARTPTS,crop={w}:{h}:{cx}:{cy},format=rgba[c];[2:v]format=gray[m];'
+         f'[c][m]alphamerge[k];[0:v][k]overlay={X0}:{y}:shortest=1,fps=30,format=yuv420p,settb=AVTB[a]')
+    ent = [*fija, '-t', str(hasta), '-i', f'{TMP}/{n}_a.png', '-i', f'{ORI}/{n}.mp4', *fija, '-t', str(hasta), '-i', f'{TMP}/m.png']
+    if b:
+        ent += [*fija, '-t', str(cola + .4), '-i', f'{TMP}/{n}_b.png']
+        f += f';[3:v]fps=30,format=yuv420p,settb=AVTB[b];[a][b]xfade=transition=fade:duration=0.4:offset={hasta - .4:.2f}[v]'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ent, '-filter_complex', f, '-map', '[v]' if b else '[a]',
+                    *(['-map', '1:a', '-c:a', 'copy'] if audio else ['-an']), '-c:v', 'libx264', '-crf', '17',
+                    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{OUT}/{n}.mp4'], check=True)
+    print('ok video', n)
+
+
+# 1 · Portada
+s = S('ESPECIAL NUNES · 3 DE 4', 1)
+s.tit('¿A quién debería', 'fichar Tigres?', y=180, px=82)
+s.esc('UANL', 962, 196, 84)
+for x, n, a, b in ((X0, '5', 'opciones para', 'los laterales'), (560, '2', 'bandas: izquierda', 'y derecha')):
+    s.t(x, 1108, n, 82, 'heavy')
+    s.t(x + 66, 1077, a, 25, 'medium')
+    s.t(x + 66, 1108, b, 25, 'medium')
+s.linea(1150)
+s.t(X0, 1210, '¿Cuánto valen?', 34, 'heavy')
+s.t(X1, 1210, 'Desliza →', 34, 'heavy', AZUL, 'right')
+s.notas('Video de @clubtigres · Foto vía ABC Noticias')
+s.fin('01_a')
+
+# 4 · Loor
+P = ('loor', 'Layan Loor', 'Independiente del Valle · 25 años', None)
+s = S('ECUADOR · LIGAPRO 2026', 3)
+s.jugador(*P)
+for i, (n, a) in enumerate((('45', 'pases para tiro'), ('15', 'ocasiones claras\ncreadas'), ('5', 'asistencias'))):
+    y = 320 + i * 246
+    s.caja_px(664, y, 352, 228)
+    s.t(694, y + 112, n, 88, 'heavy', AZUL)
+    for j, l in enumerate(a.split('\n')):
+        s.t(694, y + 154 + 34 * j, l, 28, 'medium')
+s.credito(1072, 'Archivo · Universidad Católica · @independientedelvalle')
+s.cierre('En Ecuador, nadie creó más en su puesto.',
+         ['Por 90 minutos, entre laterales y carrileros izquierdos', 'con 900 minutos o más.'])
+s.notas('Datos: FotMob · LigaPro 2026 · 1,835 minutos')
+s.fin('04_a')
+s = S('ECUADOR · LIGAPRO 2026', 3)
+s.jugador(*P)
+s.tit('El líder en', 'pases para tiro', 392, 74)
+s.t(X0, 540, 'Con 2.21 por 90 minutos, fue primero entre 24 laterales', 29, 'medium')
+s.t(X0, 578, 'y carrileros izquierdos de Ecuador (900 minutos o más).', 29, 'medium')
+s.trio(640, (('45', 'pases para tiro'), ('15', 'ocasiones claras\ncreadas'), ('5', 'asistencias')))
+s.caja_px(X0, 826, W, 200)
+s.t(94, 886, 'También en 2025', 31, 'heavy')
+s.t(94, 934, 'El año pasado dio otras 5 asistencias.', 27, c=TXT)
+s.t(94, 976, 'Sus números de 2026 son en 1,835 minutos de liga.', 27, c=TXT)
+s.cierre('Nuestra primera llamada sería por Loor.',
+         ['Falta confirmar si puede salir y cuánto de lo que genera', 'viene de jugadas a balón parado.'])
+s.notas('Datos: FotMob · LigaPro 2025 y 2026 · Foto: FotMob')
+s.fin('04_b')
+
+# 5 · Echeverría
+P = ('eche', 'Emmanuel Echeverría', 'Santos Laguna · 23 años', 'Santos Laguna')
+s = S('MÉXICO · SANTOS LAGUNA', 5)
+s.jugador(*P)
+s.credito(974, 'Archivo · Santos vs. Rayados · Clausura 2026 · @arcangel.rap')
+s.t(X0, 1052, '10 centros acabaron en tiro', 44, 'heavy')
+s.cierre('Todos fueron en jugada abierta, en el Apertura.', ['Dos de sus centros encontraron a Bullaude', 'contra Tigres, en la jornada 6.'])
+s.notas('Datos: ESPN · Apertura 2026 · 854 minutos')
+s.fin('05_a')
+s = S('MÉXICO · SANTOS LAGUNA', 5)
+s.jugador(*P)
+s.tit('Dos centros que', 'Tigres ya sufrió', 392, 74)
+s.t(X0, 540, 'En la jornada 6, Echeverría entró al minuto 69.', 29, 'medium')
+s.t(X0, 578, 'Ya en la compensación encontró dos veces a Bullaude.', 29, 'medium')
+for y, m, a in ((640, '90+2’', 'Bullaude cabeceó y Nahuel atajó.'), (800, '90+6’', 'La defensa bloqueó el remate.')):
+    s.caja_px(X0, y, W, 140)
+    s.t(94, y + 90, m, 56, 'heavy', AZUL)
+    s.t(330, y + 82, a, 32, 'heavy')
+s.t(X0, 1010, 'Pases para tiro en el torneo: 13 según FotMob y 14 según ESPN.', 24, c=C.INK_SUB)
+s.cierre('Nuestra primera opción en Liga MX.',
+         ['Creó ocasiones en siete partidos. Según ESPN, diez centros', 'suyos acabaron en tiro en jugada abierta.'])
+s.notas('Datos: FotMob y ESPN · Apertura 2026 · Fase regular', 'Foto: FotMob · Escudo: Wikipedia')
+s.fin('05_b')
+
+# 7 · Duarte
+P = ('duarte', 'Anderson Duarte', 'Atlético San Luis · 22 años', 'Atlético San Luis')
+s = S('MÉXICO · ATLÉTICO SAN LUIS', 7)
+s.jugador(*P)
+s.credito(890, 'Archivo · Mazatlán FC · @mazatlanfc')
+s.trio(918, (('15', 'pases para tiro'), ('14', 'en jugada abierta'), ('2', 'asistencias')))
+s.cierre('En San Luis, solo uno salió de un tiro de esquina.',
+         ['Su facilidad para desbordar nos gusta', 'para jugar con tres centrales.'])
+s.notas('Datos: ESPN y FotMob · Apertura 2026 · 1,002 minutos')
+s.fin('07_a')
+s = S('MÉXICO · ATLÉTICO SAN LUIS', 7)
+s.jugador(*P)
+s.tit('Si Nunes juega con', 'tres centrales…', 392, 74)
+s.t(X0, 540, 'Duarte sería nuestra elección como carrilero.', 29, 'medium')
+s.t(X0, 578, 'Creó ocasiones en 11 de sus 16 partidos.', 29, 'medium')
+s.caja_px(X0, 640, W, 380)
+s.t(94, 700, '14 de sus 15 pases para tiro', 34, 'heavy')
+s.t(94, 740, 'llegaron en jugada abierta. El otro nació de un córner.', 26, c=TXT)
+for k in range(15):
+    s.caja_px(94 + k * 59.6, 780, 50, 110, relleno=AZUL if k < 14 else GRIS, borde='none', r=8)
+s.t(94, 966, 'Sus dos asistencias fueron centros en jugada abierta.', 26, c=TXT)
+s.cierre('¿Cómo defendería en una línea de cuatro?',
+         ['Lo superaron en regate 24 veces en 1,002 minutos. Queda por', 'ver cómo responde sin un tercer central que lo cubra.'], 'naranja')
+s.notas('Datos: FotMob y ESPN · Apertura 2026 · Fase regular', 'Foto: FotMob · Escudo: Wikipedia')
+s.fin('07_b')
+
+# ── Radares ──
+import numpy as np        # noqa: E402
+import pandas as pd       # noqa: E402
+EJES = [('pases_clave', 'Pases\npara tiro', 67.5), ('centros_precisos', 'Centros\nprecisos', 22.5), ('regates_exitosos', 'Regates\nexitosos', -22.5),
+        ('toques_area_rival', 'Toques en el\nárea rival', -67.5), ('intercepciones', 'Intercepciones', -112.5), ('recuperaciones', 'Recuperaciones', -157.5),
+        ('entradas', 'Entradas', 157.5), ('duelos_ganados', 'Duelos\nganados', 112.5)]
+j = pd.read_csv('datos/jugadores_apertura2026.csv')
+BANDA = {'izq': j[j.posicion.isin(['LB', 'LWB']) & (j.minutos >= 600)], 'der': j[j.posicion.isin(['RB', 'RWB']) & (j.minutos >= 600)]}
+
+
+def tasa(d, c):
+    d = d[d[c].notna()]
+    return d[c].sum() / d.minutos.sum() * 90
+
+
+def pct(v, c, b):
+    """% de laterales y carrileros de esa banda (600+ min) a los que supera v; los empates cuentan medio."""
+    x = (BANDA[b][c] / BANDA[b].minutos * 90).dropna()
+    assert len(x) in (16, 17)
+    return 100 * ((x < v - 1e-9).sum() + .5 * (abs(x - v) <= 1e-9).sum()) / len(x)
+
+
+def perfil(nombres, b):
+    if isinstance(nombres, dict):
+        return [pct(nombres[c], c, b) for c, _, _ in EJES]
+    d = j[j.jugador.isin(nombres)]
+    assert len(d) == len(nombres), nombres
+    return [pct(tasa(d, c), c, b) for c, _, _ in EJES]
+
+
+IZQ = perfil(['Mauro Laínez', 'Vladimir Loroña', 'Francisco Reyes'], 'izq')
+DER = perfil(['Jesús Garza'], 'der')
+CX, CY, R = 540, 762, 222
+
+
+def punto(v, ang):
+    a = np.radians(ang)
+    return CX + R * v / 100 * np.cos(a), CY - R * v / 100 * np.sin(a)
+
+
+def radar(s, V, TG, na, ng, ca=AZUL):
+    print(na, [round(v) for v in V], '|', ng, [round(v) for v in TG], 'gana en', sum(a > b for a, b in zip(V, TG)))
+    for x, c, tx in ((X0 + 8, ca, na), (X0 + 62 + 15.5 * len(na), NARANJA, ng)):
+        s.fig.add_artist(plt.Line2D([x / 1080], [1 - 407 / 1350], marker='o', ms=10, color=c, ls=''))
+        s.t(x + 20, 416, tx, 26, 'bold')
+    s.caja_px(X0, 440, W, 632)
+    s.t(94, 484, 'DEFENSA', 21, 'bold', '#7a756c', family=MONO)
+    s.t(986, 484, 'ATAQUE', 21, 'bold', '#7a756c', 'right', family=MONO)
+    ax = s.fig.add_axes([0, 0, 1, 1], zorder=5)
+    ax.set_xlim(0, 1080); ax.set_ylim(1350, 0); ax.axis('off'); ax.patch.set_alpha(0)
+    ang = [a for _, _, a in EJES]
+    cierra = lambda q: ([p[0] for p in q] + [q[0][0]], [p[1] for p in q] + [q[0][1]])
+    for r, est in ((100, '-'), (50, (0, (4, 3)))):
+        ax.plot(*cierra([punto(r, a) for a in ang]), color='#cfc8bb', lw=1.5, ls=est)
+    for a in ang:
+        ax.plot([CX, punto(100, a)[0]], [CY, punto(100, a)[1]], color='#e3ddd1', lw=1.2)
+    for vals, c, al, lw in ((TG, NARANJA, .14, 2.4), (V, ca, .2, 3)):
+        q = [punto(v, a) for v, a in zip(vals, ang)]
+        ax.fill(*cierra(q), color=c, alpha=al, lw=0)
+        ax.plot(*cierra(q), color=c, lw=lw, solid_joinstyle='round')
+        ax.scatter(*zip(*q), s=62, color=c, edgecolor='white', lw=1.6, zorder=6)
+    for (c, et, a), v, g in zip(EJES, V, TG):
+        x, y = punto(100, a)
+        der = np.cos(np.radians(a)) > 0
+        x += 26 if der else -26
+        li = et.split('\n')
+        arriba, lado = np.sin(np.radians(a)) > 0, abs(np.cos(np.radians(a))) > .5
+        y0 = y - (20 + 28 * (len(li) - 1) + (0 if lado else 22)) if arriba or lado else y + 6
+        ha = 'left' if der else 'right'
+        for i, l in enumerate(li):
+            s.t(x, y0 + 27 * i, l, 24, 'bold', ha=ha)
+        yn = y0 + 27 * len(li) + 14
+        s.t(x, yn, f'{v:.0f}', 42, 'heavy', ca, ha)
+        dx = 27 * len(f'{v:.0f}') + 14
+        s.t(x + (dx if der else -dx), yn, f'{g:.0f}', 27, 'bold', NARANJA, ha)
+
+
+# 2 · El problema
+s = S('TIGRES · EL PROBLEMA', 2)
+s.tit('Defienden, pero', 'casi no generan', 172, 78)
+s.t(X0, 336, 'Los laterales de Tigres contra los demás de la Liga MX', 29, 'medium')
+radar(s, DER, IZQ, 'Garza, por derecha', 'Los de la izquierda¹', '#16151a')
+s.cierre('Faltan laterales que ataquen, en las dos bandas.', ['Número: a cuántos de cada 100 laterales de su banda superan.', 'La línea punteada, 50, es lo normal en la liga.'])
+s.notas('¹ Laínez, Loroña y Reyes, en conjunto. Farfán sigue lesionado.', 'Por 90 min · FotMob · Apertura 2026 · Contra 16-17 con 600+ min')
+s.fin('02', True)
+
+PIE = ('Número: % de los 17 laterales izquierdos que supera (600+ min)', 'Por 90 min · FotMob · Liga MX · Apertura 2026 · Foto: FotMob')
+LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_area_rival=28, intercepciones=23, recuperaciones=91,
+            entradas=22, duelos_ganados=60)      # FotMob, Serie A de Ecuador 2026, 1,835 min
+LOOR = {k: v / 1835 * 90 for k, v in LOOR.items()}
+TI = 'Los de Tigres por izquierda'
+for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, pie in (
+    (4, '04', 'IZQUIERDA · NUESTRA ELECCIÓN', 'loor', 'Layan Loor', 'Independiente del Valle · 25 años', None, perfil(LOOR, 'izq'), IZQ, 'Loor', TI,
+     'El que más genera de todos', 'Disputa pocos duelos, pero gana el 57%.', ['Y solo lo superaron 11 veces en regate en toda la liga.', 'Ojo: sus números son de la liga de Ecuador.'], 'azul',
+     ('Número: % de los 17 laterales izq. de Liga MX que superaría', 'Por 90 min · FotMob · Loor: Ecuador 2026, 1,835 min')),
+    (6, '06', 'IZQUIERDA · LIGA MX', 'eche', 'Emmanuel Echeverría', 'Santos Laguna · 23 años', 'Santos Laguna', perfil(['Emmanuel Echeverría'], 'izq'), IZQ, 'Echeverría', TI,
+     'Genera, pero defiende menos', 'Le daría a Tigres lo que le falta en ataque.', ['A cambio, gana menos duelos y hace menos entradas que', 'los laterales que ya tiene.'], 'azul', PIE),
+    (8, '08', 'IZQUIERDA · LIGA MX', 'duarte', 'Anderson Duarte', 'Atlético San Luis · 22 años', 'Atlético San Luis', perfil(['Anderson Duarte'], 'izq'), IZQ, 'Duarte', TI,
+     'Mucho ataque, con riesgo', 'Supera a los de Tigres en siete de ocho.', ['El riesgo: perdió más duelos de los que ganó. Disputa', 'muchos, pero solo se quedó con el 47%.'], 'azul', PIE),
+    (9, '09', 'IZQUIERDA · LIGA MX', 'eder', 'Éder López', 'FC Juárez · 20 años', 'FC Juárez', perfil(['Eder López'], 'izq'), IZQ, 'Éder', TI,
+     'Promete, con pocos minutos', 'Ojo: solo jugó 349 minutos.', ['Y 4 de sus 7 pases para tiro fueron en un solo partido.', 'Es una apuesta a futuro, no una certeza.'], 'naranja', PIE),
+    (10, '10', 'DERECHA · LIGA MX', 'nev', 'Francisco Nevárez', 'FC Juárez · 26 años', 'FC Juárez', perfil(['Francisco Nevárez'], 'der'), DER, 'Nevárez', 'Garza, el titular de Tigres',
+     'Para competirle a Garza', 'Genera más del doble de pases para tiro.', ['1.38 por 90 minutos, contra 0.58 de Garza. En julio lo', 'quiso Cruz Azul, según El Futbolero.'], 'azul',
+     ('Número: % de los laterales derechos que supera (16-17 con dato)', PIE[1]))):
+    s = S(enc, n)
+    s.jugador(foto, nombre, club, eq)
+    s.t(X0 - 3, 368, tit, 54, 'heavy')
+    radar(s, V, TG, na, ng)
+    s.cierre(l1, cuerpo, col)
+    s.notas(*pie)
+    s.fin(arch, True)
+
+# 11 · Valores
+s = S('MERCADO · DÓLARES', 11)
+s.tit('¿Cuánto', 'valen?')
+s.sub('Valor de mercado estimado', 'En millones de dólares estadounidenses')
+for i, (k, a, m, v) in enumerate((('nev', 'Francisco Nevárez', 'FC Juárez · Derecha', .82), ('loor', 'Layan Loor', 'Independiente del Valle · Izquierda', 1.04),
+                                  ('eche', 'Emmanuel Echeverría', 'Santos Laguna · Izquierda', 1.39), ('duarte', 'Anderson Duarte', 'Atlético San Luis · Izquierda', 1.89),
+                                  ('eder', 'Éder López', 'FC Juárez · Izquierda', 1.99))):
+    y = 396 + i * 122
+    s.caja_px(X0, y, W, 112)
+    s.pegar.append((k, 74, y + 10, 92))
+    s.t(188, y + 42, a, 30, 'heavy')
+    s.t(188, y + 71, m, 22, c=C.INK_SUB)
+    s.t(988, y + 60, f'{v:.2f}', 46, 'heavy', AZUL if i < 2 else C.INK, 'right')
+    s.barra(188, y + 92, 800, v / 2, AZUL if i < 2 else GRIS, 16)
+s.t(X0, 1034, 'Estimaciones de SciSports en FotMob, convertidas a dólares al tipo de', 23, c=C.INK_SUB)
+s.t(X0, 1065, 'cambio del 1 de diciembre de 2026.', 23, c=C.INK_SUB)
+s.cierre('Nevárez y Loor son los de menor valoración.',
+         ['Uno por banda. Pero el precio de venta depende de la', 'negociación, y no conocemos los sueldos.'])
+s.notas('Datos: SciSports · FotMob · Banco Central Europeo · 1 dic 2026', 'Fotos: FotMob')
+s.fin('11', True)
+
+# 12 · Cierre
+s = S('TIGRES · NUESTRA ELECCIÓN', 12)
+s.tit('Si solo llega uno,', '¿a quién eliges?')
+for i, (k, a, m, ext) in enumerate((('loor', 'Layan Loor', 'El que más genera y casi no lo superan.', 1), ('eche', 'Emmanuel Echeverría', 'Genera y ya conoce la Liga MX.', 0),
+                                    ('duarte', 'Anderson Duarte', 'Si Nunes quiere jugar con carrileros.', 1), ('eder', 'Éder López', 'Si hay tiempo para desarrollarlo.', 0),
+                                    ('nev', 'Francisco Nevárez', 'Si la prioridad es la banda derecha.', 0))):
+    y = 296 + i * 148
+    if i == 0:
+        s.caja_px(X0, y, W, 136, AZUL, C.PANEL, lw=2.4)
+        s.t(988, y + 44, 'NUESTRA ELECCIÓN', 20, 'bold', AZUL, 'right', family=MONO)
+    else:
+        s.caja_px(X0, y, W, 136)
+    s.pegar.append((k, 76, y + 12, 112))
+    s.t(212, y + 45, a, 33, 'heavy')
+    s.t(212, y + 81, m, 26, c=TXT)
+    s.t(212, y + 115, 'Ocupa plaza de extranjero' if ext else 'No ocupa plaza de extranjero', 22, 'bold', NARANJA if ext else '#1a8447')
+b, f = C.COLORES['azul']
+s.caja_px(X0, 1056, W, 186, b, f, lw=1.8)
+s.t(92, 1100, 'PRÓXIMAMENTE · CUARTA Y ÚLTIMA PARTE', 21, 'bold', AZUL, family=MONO)
+s.t(92, 1154, 'Como aficionados de Tigres, ¿qué', 40, 'heavy')
+s.t(92, 1205, 'podemos esperar de Tiago Nunes?', 40, 'heavy')
+s.notas('Propuestas de catálisis · Parte 3 de 4 · Fotos: FotMob')
+s.fin('12', True)

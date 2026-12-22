@@ -150,3 +150,9 @@ Serie A de Ecuador 2026, 22 partidos, 1,835 min. Totales: 45 pases para tiro, 43
 - Las definiciones coinciden con nuestra base (comprobado con Duarte, Echeverría y Éder en la misma página). También quedan comprobadas las 24 veces que superaron a Duarte en regate y su 46.9% de duelos.
 - Contrato: FotMob y 365Scores ponen fin el 31-dic-2026. Una lista de El Relato de contratos que vencen en el club NO lo incluye. Sin confirmar.
 - Comparar su nivel con Liga MX es hipótesis: es otra liga y su equipo fue campeón.
+
+## Banda derecha y carrusel v4 (22-dic-2026)
+- Garza: 0.58 pases para tiro por 90 min; mediana de laterales derechos 0.99. Tigres casi no genera por ninguna banda.
+- Candidato: Francisco Nevárez (Juárez, 26, mexicano, lateral natural). 1,107 min, 1.38 pases para tiro por 90, 51.2% de duelos, 18 veces superado. Supera a Garza en 7 de 8. Contrato no encontrado. Cruz Azul lo quiso en julio (El Futbolero, 365Scores; cifras entre 1.5 y 3 MDD sin confirmar).
+- Descartado Portales frente a él: carrilero, 45.5% de duelos, FotMob lo lista como estadounidense.
+- `carrusel_v4/` es la versión vigente (12 láminas).
