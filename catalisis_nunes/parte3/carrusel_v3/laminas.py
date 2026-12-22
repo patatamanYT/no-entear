@@ -174,7 +174,7 @@ s.sub('Pases que terminaron en tiro de un compañero', 'Por cada 90 minutos en e
 for i, (eq, a, m, v, c) in enumerate((('FC Juárez', 'Éder López', '349 minutos', 1.81, AZUL),
                                       ('Santos Laguna', 'Echeverría', '854 minutos', 1.37, AZUL),
                                       ('Atlético San Luis', 'Duarte', '1,002 minutos', 1.35, AZUL),
-                                      (None, 'Liga MX¹', 'El valor de en medio', 1.04, '#8d867a'),
+                                      ('Liga MX', 'Liga MX¹', 'El valor de en medio', 1.04, '#8d867a'),
                                       ('UANL', 'Tigres²', '1,681 minutos', .43, NARANJA))):
     y = 446 + i * 108
     if eq:
@@ -182,7 +182,7 @@ for i, (eq, a, m, v, c) in enumerate((('FC Juárez', 'Éder López', '349 minuto
     s.t(140, y - 3, a, 31, 'heavy')
     s.t(140, y + 27, m, 21, c=C.INK_SUB)
     s.barra(400, y, 490, v / 2, c, 34)
-    s.t(X1, y + 13, f'{v:.2f}', 38, 'heavy', C.INK if eq is None else c, 'right')
+    s.t(X1, y + 13, f'{v:.2f}', 38, 'heavy', C.INK if eq == 'Liga MX' else c, 'right')
     if i < 4:
         s.linea(y + 54)
 s.t(X0, 977, '¹ Entre 12 laterales izquierdos con 600 minutos o más.', 23, c=C.INK_SUB)
