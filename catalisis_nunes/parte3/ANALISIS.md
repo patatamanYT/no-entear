@@ -115,3 +115,16 @@ Las fichas son hallazgos SIN verificar, salvo los finalistas de abajo, que se vo
 - **Anderson Duarte** (LI, San Luis, 22): 1.35 pases para tiro/90, 6.92 duelos ganados/90; cesión de Toluca a dic 2026. Delantero de origen, extranjero.
 - Caen al verificar: Amuzu (Grêmio avanza en renovar), Abada (Middlesbrough, Stoke y Wolves; salario alto), Ruvalcaba (casi en Toluca), F. Martínez (goles sin cuadrar), Montes (precio de mitad de año).
 - Dupla propuesta: Echeverría + Batalla. Usa una sola plaza de extranjero.
+
+## Segunda ronda (22 dic): ¿buen futbolista o su mejor temporada?
+Informes en `informes/`, 12 perfiles sin verificar en `swarm_perfiles_ronda2.csv`.
+- **Batalla baja a seguimiento.** Goles por partido de liga: 2 en 33 (2023), 4 en 30 (2024), 4 en 22 en Brasil (2025), 13 en 26 (Clausura 2026).
+  Bucaramanga tuvo 46 a 48% de posesión. Dice que ahora juega junto a Pons o detrás. Penales, contragolpes y xG de temporada: no encontrados.
+  Corte parcial de FotMob: 4 goles con 2.56 xG en 956 min. 15 de 19 goles identificados; ninguno descrito contra defensa cerrada.
+- **La misma duda aplica a Iván Angulo.** 7 goles en 41 partidos de 2026 contra 11 en 132 antes (0.17 contra 0.08; resta propia de 18 en 173 con Orlando).
+  Las 13 asistencias chocan con 5 o 6 de otras fuentes (la MLS cuenta también el pase previo, hipótesis). Unas fuentes lo ponen de carrilero y otras de extremo.
+- **Arcila** es el único extremo con remate respaldado por xG completo y comparable: 4 goles con 4.21 xG en 1186 min.
+- Echeverría: autogol contra León en J17; cobra algún córner; Santos busca otro lateral izquierdo; contrato y precio sin resolver.
+- Duarte: 1.º en duelos y regates, 17.º de 17 en intercepciones; solo visto como carrilero; San Luis tiene opción de compra.
+- Joab Gutiérrez (Real Estelí, 20, diestro): apuesta de desarrollo como central. Ficha de CC Scouting comprobada por 90; contrato no encontrado.
+- No se recomienda cerrar ningún fichaje sin video.
