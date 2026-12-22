@@ -352,7 +352,7 @@ for i, (n, a) in enumerate((('0.49', 'pases para tiro por 90 min.\nLo normal: 1.
     for k, l in enumerate(a.split('\n')):
         s.t(x + w / 2, 1000 + 30 * k, l, 21.5, c=TXT, ha='center')
 s.cierre('Son los que menos generan de la liga.', ['Defender no es el problema: son segundos en duelos ganados.', 'Buscaríamos laterales que también ayuden en ataque.'])
-s.notas('FotMob · Apertura 2026 · Garza, Laínez, Loroña y Reyes', 'Tigres: punto grande · No todos los equipos usan cada posición')
+s.notas('FotMob · Apertura 2026, fase regular · Garza, Laínez, Loroña, Reyes', 'Tigres: punto grande · No todos los equipos usan cada posición')
 s.fin('02', True)
 
 # 3 · Los laterales en los equipos de Nunes
@@ -389,10 +389,10 @@ s.t(X0, 332, 'Los dos laterales que más jugaron, contra los de la Liga MX', 29,
 s.t(X0, 370, 'Número: a cuántos de cada 100 laterales de la liga superan', 25, c=C.INK_SUB)
 radar(s, DER, MAURO, 'Garza, derecha', 'Mauro Laínez, izquierda', '#16151a')
 s.cierre('Mauro Laínez, la grata sorpresa en defensa.', ['Llegó como extremo, acabó de lateral y ganó el 68% de sus', 'duelos. Lo superaron 10 veces en regate; a Garza, 19.'])
-s.notas('Por 90 min · FotMob · Apertura 2026 · Contra 33-34 con 600+ min', 'Garza: 1,094 min · Laínez: 966 min · Farfán sigue lesionado')
+s.notas('Por 90 min · FotMob · Apertura 2026, fase regular · 600+ min', 'Garza: 1,094 min · Laínez: 966 min · Farfán sigue lesionado')
 s.fin('04', True)
 
-PIE = ('Número: % de los laterales de Liga MX que supera (33-34, 600+ min)', 'Por 90 min · FotMob · Liga MX · Apertura 2026 · Foto: FotMob')
+PIE = ('Número: % de los laterales de Liga MX que supera (33-34, 600+ min)', 'Por 90 min · FotMob · Apertura 2026, fase regular · Foto: FotMob')
 LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_area_rival=28, intercepciones=23, recuperaciones=91,
             entradas=22, duelos_ganados=60)      # FotMob, Serie A de Ecuador 2026, 1,835 min
 LOOR = {k: v / 1835 * 90 for k, v in LOOR.items()}

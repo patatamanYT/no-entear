@@ -166,3 +166,7 @@ Límite: es la mayor carencia EN GENERACIÓN. Los delanteros también salen mal 
 - Radares: el fondo naranja es la suma de los 4 laterales de Tigres (dos bandas) y la escala, los 34 laterales de Liga MX con 600+ min.
 - Echeverría vs Tigres (J6) comprobado en FotMob: entró 22 min, cabezazo de Bullaude 90+2' atajado por Nahuel y remate bloqueado 90+6'.
 - Lámina 4: Garza (superado 19 veces en 1,094 min, 1.56 por 90; 46.6% de duelos) contra Mauro Laínez (10 en 966 min, 0.93; 68.3%). Mauro fue presentado como extremo, pero ya había jugado de lateral en Mazatlán: por eso no se escribe "improvisado".
+
+## Verificación de la base de laterales contra FotMob (22-dic-2026)
+Los 35 laterales con 600+ min, jugador por jugador. Los que no tienen minutos extra coinciden, salvo ajustes de 1 a 3 acciones (Nevárez, Monárrez, R. López, Duarte). Las demás diferencias están en 8 equipos (América, Atlas, Cruz Azul, Guadalajara, León, Monterrey, Pachuca, Toluca): FotMob hoy suma sus partidos de liguilla y nuestra base es solo fase regular.
+Con los totales de hoy, Tigres sigue último en pases para tiro de laterales (0.49; penúltimo Atlas 0.78; mediana 1.05). Los lugares de Garza cambian hasta 7 puntos; los de Laínez hasta 5. Se publica el corte de fase regular.
