@@ -9,7 +9,7 @@ sys.path.insert(0, 'carrusel')
 from estilo import Lamina, C, MONO, plt, FancyBboxPatch   # noqa: E402
 from PIL import Image, ImageDraw                          # noqa: E402
 
-ORI, OUT, TMP = sys.argv[1], os.path.dirname(os.path.abspath(__file__)), tempfile.mkdtemp()
+ORI, OUT, TMP = sys.argv[1], os.path.dirname(os.path.abspath(__file__)), os.environ.get('CAPAS') or tempfile.mkdtemp()
 AZUL, NARANJA, GRIS, TXT = '#2f6fd0', '#e0603c', '#b9b2a6', '#4a463f'
 PT = 1080 / 9 / 72
 X0, X1 = 64, 1016
@@ -229,7 +229,7 @@ s = S('MÉXICO · SANTOS LAGUNA', 5)
 s.jugador(*P)
 s.credito(974, 'Archivo · Santos vs. Rayados · Clausura 2026 · @arcangel.rap')
 s.t(X0, 1052, '10 centros acabaron en tiro', 44, 'heavy')
-s.cierre('Todos fueron en jugada abierta, en el Apertura.', ['Dos de sus centros encontraron a Bullaude contra Tigres.'])
+s.cierre('Todos fueron en jugada abierta, en el Apertura.', ['Dos de sus centros encontraron a Bullaude', 'contra Tigres, en la jornada 6.'])
 s.notas('Datos: ESPN · Apertura 2026 · 854 minutos')
 s.fin('05_a')
 s = S('MÉXICO · SANTOS LAGUNA', 5)
@@ -338,7 +338,8 @@ s.t(92, 1204, 'podemos esperar de Tiago Nunes?', 40, 'heavy')
 s.notas('Propuestas de catálisis · Parte 3 de 4 · Fotos: FotMob')
 s.fin('09', True)
 
-video('01', (64, 366, 952, 688), 316, 8.8, audio=True)
-video('04', (64, 380, 576, 720), 320, 5.9, b=True)
-video('05', (64, 380, 952, 618), 320, 10.1, b=True)
-video('07', (64, 380, 952, 536), 320, 7.7, b=True)
+if not os.environ.get('CAPAS'):   # con CAPAS solo se dibujan las láminas; los videos los arma animacion.py
+    video('01', (64, 366, 952, 688), 316, 8.8, audio=True)
+    video('04', (64, 380, 576, 720), 320, 5.9, b=True)
+    video('05', (64, 380, 952, 618), 320, 10.1, b=True)
+    video('07', (64, 380, 952, 536), 320, 7.7, b=True)
