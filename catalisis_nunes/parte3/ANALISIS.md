@@ -177,3 +177,4 @@ Promedio simple por 90 min de los laterales de Liga MX con 600+ min (33-34 con d
 
 ## Lámina 5: Mauro y Garza (carrusel de 15)
 Calificación promedio de FotMob en Liga MX. Garza: 7.20 (2024-25), 7.05 (2025-26), 6.71 (Apertura 2026). Mauro: 6.42, 6.52 (Mazatlán), 6.93. Garza jugó casi todo hasta el 19 de septiembre y 285 de los últimos 630 minutos; ABC Noticias reportó un golpe en el pie derecho el 17 de septiembre. No se sabe cuánto de la baja se debe a eso.
+- Veces regateado por 90 min (FotMob, 22-dic; incluye liguilla para los clubes que la jugaron): promedio de 35 laterales 1.00; Garza 1.56 (56% más, cuarto más alto); Mauro 0.93 (7% menos). No es "el doble" del promedio. Tabla en `verificacion/laterales_regateados_fotmob_20261222.csv`.

@@ -410,9 +410,9 @@ s.tit('Mauro sorprendió,', 'Chuy bajó')
 s.sub('Los dos laterales que más jugaron en Tigres', 'Calificación promedio de FotMob en Liga MX')
 VERDE = '#1a8447'
 w = (W - 24) / 2
-for i, (k, nom, rol, a, b, c, filas) in enumerate((
-        ('mauro', 'Mauro\nLaínez', 'Izquierda', '6.52', '6.93', VERDE, ('68%', '10', '966')),
-        ('garza', 'Chuy\nGarza', 'Derecha', '7.05', '6.71', NARANJA, ('47%', '19', '1,094')))):
+for i, (k, nom, rol, a, b, c, filas, comp, ctx) in enumerate((
+        ('mauro', 'Mauro\nLaínez', 'Izquierda', '6.52', '6.93', VERDE, ('68%', '10'), '7% menos que el promedio', ('Llegó como extremo', 'y acabó de titular')),
+        ('garza', 'Chuy\nGarza', 'Derecha', '7.05', '6.71', NARANJA, ('47%', '19'), '56% más que el promedio', ('Golpe en el pie derecho', 'en septiembre')))):
     x = X0 + i * (w + 24)
     s.caja_px(x, 400, w, 662)
     s.pegar.append((k, int(x + 24), 424, 150))
@@ -423,13 +423,14 @@ for i, (k, nom, rol, a, b, c, filas) in enumerate((
     s.t(x + 146, 666, '→', 40, 'bold', '#7a756c')
     s.t(x + 208, 674, b, 78, 'heavy', c)
     s.t(x + 26, 708, '2025-26', 21, c='#7a756c'); s.t(x + 212, 708, 'Apertura 2026', 21, c='#7a756c')
-    for m, (v, et) in enumerate(zip(filas, ('duelos ganados', 'veces regateado', 'minutos jugados'))):
-        y = 736 + m * 106
+    for y in (736, 834, 956):
         s.fig.add_artist(plt.Line2D([(x + 24) / 1080, (x + w - 24) / 1080], [1 - y / 1350] * 2, color='#e3ddd1', lw=1.2))
-        s.t(x + 26, y + 68, v, 46, 'heavy', c if m < 2 else C.INK)
-        s.t(x + w - 26, y + 65, et, 25, 'medium', TXT, 'right')
+    s.t(x + 26, 802, filas[0], 46, 'heavy', c); s.t(x + w - 26, 799, 'duelos ganados', 25, 'medium', TXT, 'right')
+    s.t(x + 26, 912, filas[1], 46, 'heavy', c); s.t(x + w - 26, 886, 'veces regateado', 25, 'medium', TXT, 'right')
+    s.t(x + w - 26, 924, comp, 23, 'bold', c, 'right')
+    s.t(x + 26, 1002, ctx[0], 26, 'bold'); s.t(x + 26, 1035, ctx[1], 26, 'bold')
 s.cierre('Pero ninguno de los dos genera mucho.', ['Juntos dieron 10 pases para tiro en 2,060 minutos.', 'Por eso buscaríamos laterales que también ataquen.'])
-s.notas('Mauro: 2025-26 en Mazatlán · Garza: golpe en el pie en septiembre', 'FotMob · ABC Noticias · 2025-26 incluye Apertura y Clausura')
+s.notas('Mauro: 966 min; 2025-26 en Mazatlán · Garza: 1,094 min', 'Promedio: 35 laterales de Liga MX, por 90 min · FotMob, ABC Noticias')
 s.fin('05', True)
 
 PIE = ('Promedio por 90 min · Dibujo: lugar entre los de Liga MX, 600+ min', 'FotMob · Apertura 2026, fase regular · Foto: FotMob')
