@@ -160,3 +160,8 @@ Serie A de Ecuador 2026, 22 partidos, 1,835 min. Totales: 45 pases para tiro, 43
 ## ¿Por qué laterales? (lámina 2 de carrusel_v4)
 Pases para tiro por 90 de cada posición, contra la misma posición de los otros equipos (sin jugadores de dos clubes): centrales 2/18, mediapuntas 2/15, medios 6/18, extremos 10/15, delanteros 16/18, laterales 18/18 (0.49 vs mediana 1.05). También últimos en centros precisos (0.16 vs 0.64) y xA. 0 goles y 0 asistencias en 2,775 min. Segundos en duelos ganados.
 Límite: es la mayor carencia EN GENERACIÓN. Los delanteros también salen mal (16/18 en pases para tiro, 18/18 en toques en el área).
+
+## Carrusel v4 final: 14 láminas (22-dic-2026)
+- Lámina 3: laterales en equipos de Nunes. Athletico 2019: 1.32 pases para tiro por 90 (8 goles, 8 asistencias; dirigió 30 de 38). LDU 2025: 1.44 (1 gol, 6 asistencias; 24 de 40; solo 2 registrados como laterales, los carrileros de otro puesto no cuentan). Tigres: 0.49. Ligas distintas y temporadas completas: referencia, no comparación exacta.
+- Radares: el fondo naranja es la suma de los 4 laterales de Tigres (dos bandas) y la escala, los 34 laterales de Liga MX con 600+ min.
+- Echeverría vs Tigres (J6) comprobado en FotMob: entró 22 min, cabezazo de Bullaude 90+2' atajado por Nahuel y remate bloqueado 90+6'.
