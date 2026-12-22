@@ -170,3 +170,6 @@ Límite: es la mayor carencia EN GENERACIÓN. Los delanteros también salen mal 
 ## Verificación de la base de laterales contra FotMob (22-dic-2026)
 Los 35 laterales con 600+ min, jugador por jugador. Los que no tienen minutos extra coinciden, salvo ajustes de 1 a 3 acciones (Nevárez, Monárrez, R. López, Duarte). Las demás diferencias están en 8 equipos (América, Atlas, Cruz Azul, Guadalajara, León, Monterrey, Pachuca, Toluca): FotMob hoy suma sus partidos de liguilla y nuestra base es solo fase regular.
 Con los totales de hoy, Tigres sigue último en pases para tiro de laterales (0.49; penúltimo Atlas 0.78; mediana 1.05). Los lugares de Garza cambian hasta 7 puntos; los de Laínez hasta 5. Se publica el corte de fase regular.
+
+## Línea punteada = promedio (pedido de Jaime, 22-dic)
+Promedio simple por 90 min de los laterales de Liga MX con 600+ min (33-34 con dato): pases para tiro 1.01, centros precisos 0.65, regates 0.72, toques en el área 1.47, intercepciones 1.09, recuperaciones 3.88, entradas 2.13, duelos ganados 4.47. En el radar se dibuja en el lugar que ese promedio ocupa en cada dato (50, 50, 61, 62, 53, 47, 65, 59). La lámina 2 usa los mismos promedios. Antes se usaba la mediana.

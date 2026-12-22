@@ -268,6 +268,10 @@ def perfil(nombres):
 MAURO = perfil(['Mauro Laínez'])
 DER = perfil(['Jesús Garza'])
 TIG = perfil(['Jesús Garza', 'Mauro Laínez', 'Vladimir Loroña', 'Francisco Reyes'])
+# Promedio simple por 90 min de los laterales de la liga (600+ min), y a cuántos supera ese promedio en cada dato
+PROM = {c: (LIGA[c] / LIGA.minutos * 90).dropna().mean() for c, _, _ in EJES}
+P50 = [pct(PROM[c], c) for c, _, _ in EJES]
+print('promedio liga', {c: round(v, 2) for c, v in PROM.items()}, [round(v) for v in P50])
 CX, CY, R = 540, 762, 222
 
 
@@ -288,11 +292,11 @@ def radar(s, V, TG, na, ng, ca=AZUL):
     ax.set_xlim(0, 1080); ax.set_ylim(1350, 0); ax.axis('off'); ax.patch.set_alpha(0)
     ang = [a for _, _, a in EJES]
     cierra = lambda q: ([p[0] for p in q] + [q[0][0]], [p[1] for p in q] + [q[0][1]])
-    for r, est, cc in ((100, '-', '#cfc8bb'), (50, (0, (3, 2)), '#7a756c')):      # 50 = lo normal en la liga
-        ax.plot(*cierra([punto(r, a) for a in ang]), color=cc, lw=1.7, ls=est)
+    for rs, est, cc in (([100] * 8, '-', '#cfc8bb'), (P50, (0, (3, 2)), '#5d584f')):      # punteada = promedio de la liga
+        ax.plot(*cierra([punto(r, a) for r, a in zip(rs, ang)]), color=cc, lw=1.8, ls=est)
     s.esc('Liga MX', 112, 1034, 22)
     ax.plot([142, 178], [1036, 1036], color='#7a756c', lw=2, ls=(0, (3, 2)))
-    s.t(188, 1043, 'Lo normal: 50', 21, 'bold', '#5d584f')
+    s.t(188, 1043, 'Promedio de laterales', 21, 'bold', '#5d584f')
     for a in ang:
         ax.plot([CX, punto(100, a)[0]], [CY, punto(100, a)[1]], color='#e3ddd1', lw=1.2)
     for vals, c, al, lw in ((TG, NARANJA, .14, 2.4), (V, ca, .2, 3)):
@@ -344,7 +348,7 @@ lat = un[un.equipo.str.contains('UANL') & un.posicion.isin(['LB', 'LWB', 'RB', '
 print('laterales', len(lat), lat.minutos.sum(), lat.goles.sum(), lat.asistencias.sum())
 assert lat.minutos.sum() == 2775 and lat.goles.sum() == 0 and lat.asistencias.sum() == 0
 w = (W - 32) / 3
-for i, (n, a) in enumerate((('0.49', 'pases para tiro por 90 min.\nLo normal: 1.05'), ('0.16', 'centros precisos por 90 min.\nLo normal: 0.64'),
+for i, (n, a) in enumerate((('0.49', 'pases para tiro por 90 min.\nPromedio: 1.01'), ('0.16', 'centros precisos por 90 min.\nPromedio: 0.65'),
                             ('0', 'goles y 0 asistencias\nen 2,775 minutos'))):
     x = X0 + i * (w + 16)
     s.caja_px(x, 880, w, 186)
