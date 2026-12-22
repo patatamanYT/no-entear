@@ -156,3 +156,7 @@ Serie A de Ecuador 2026, 22 partidos, 1,835 min. Totales: 45 pases para tiro, 43
 - Candidato: Francisco Nevárez (Juárez, 26, mexicano, lateral natural). 1,107 min, 1.38 pases para tiro por 90, 51.2% de duelos, 18 veces superado. Supera a Garza en 7 de 8. Contrato no encontrado. Cruz Azul lo quiso en julio (El Futbolero, 365Scores; cifras entre 1.5 y 3 MDD sin confirmar).
 - Descartado Portales frente a él: carrilero, 45.5% de duelos, FotMob lo lista como estadounidense.
 - `carrusel_v4/` es la versión vigente (12 láminas).
+
+## ¿Por qué laterales? (lámina 2 de carrusel_v4)
+Pases para tiro por 90 de cada posición, contra la misma posición de los otros equipos (sin jugadores de dos clubes): centrales 2/18, mediapuntas 2/15, medios 6/18, extremos 10/15, delanteros 16/18, laterales 18/18 (0.49 vs mediana 1.05). También últimos en centros precisos (0.16 vs 0.64) y xA. 0 goles y 0 asistencias en 2,775 min. Segundos en duelos ganados.
+Límite: es la mayor carencia EN GENERACIÓN. Los delanteros también salen mal (16/18 en pases para tiro, 18/18 en toques en el área).

@@ -19,7 +19,7 @@ W = X1 - X0
 class S(Lamina):
     """Lámina en pixeles de 1080×1350, medidos desde arriba."""
     def __init__(self, enc, n):
-        super().__init__(enc, f'{n}/12')
+        super().__init__(enc, f'{n}/13')
         self.pegar = []
 
     def t(self, x, y, s, px, peso='normal', c=C.INK, ha='left', **k):
@@ -157,7 +157,7 @@ s.fin('01_a')
 
 # 4 · Loor
 P = ('loor', 'Layan Loor', 'Independiente del Valle · 25 años', None)
-s = S('ECUADOR · LIGAPRO 2026', 3)
+s = S('ECUADOR · LIGAPRO 2026', 4)
 s.jugador(*P)
 for i, (n, a) in enumerate((('45', 'pases para tiro'), ('15', 'ocasiones claras\ncreadas'), ('5', 'asistencias'))):
     y = 320 + i * 246
@@ -170,7 +170,7 @@ s.cierre('En Ecuador, nadie creó más en su puesto.',
          ['Por 90 minutos, entre laterales y carrileros izquierdos', 'con 900 minutos o más.'])
 s.notas('Datos: FotMob · LigaPro 2026 · 1,835 minutos')
 s.fin('04_a')
-s = S('ECUADOR · LIGAPRO 2026', 3)
+s = S('ECUADOR · LIGAPRO 2026', 4)
 s.jugador(*P)
 s.tit('El líder en', 'pases para tiro', 392, 74)
 s.t(X0, 540, 'Con 2.21 por 90 minutos, fue primero entre 24 laterales', 29, 'medium')
@@ -187,14 +187,14 @@ s.fin('04_b')
 
 # 5 · Echeverría
 P = ('eche', 'Emmanuel Echeverría', 'Santos Laguna · 23 años', 'Santos Laguna')
-s = S('MÉXICO · SANTOS LAGUNA', 5)
+s = S('MÉXICO · SANTOS LAGUNA', 6)
 s.jugador(*P)
 s.credito(974, 'Archivo · Santos vs. Rayados · Clausura 2026 · @arcangel.rap')
 s.t(X0, 1052, '10 centros acabaron en tiro', 44, 'heavy')
 s.cierre('Todos fueron en jugada abierta, en el Apertura.', ['Dos de sus centros encontraron a Bullaude', 'contra Tigres, en la jornada 6.'])
 s.notas('Datos: ESPN · Apertura 2026 · 854 minutos')
 s.fin('05_a')
-s = S('MÉXICO · SANTOS LAGUNA', 5)
+s = S('MÉXICO · SANTOS LAGUNA', 6)
 s.jugador(*P)
 s.tit('Dos centros que', 'Tigres ya sufrió', 392, 74)
 s.t(X0, 540, 'En la jornada 6, Echeverría entró al minuto 69.', 29, 'medium')
@@ -211,7 +211,7 @@ s.fin('05_b')
 
 # 7 · Duarte
 P = ('duarte', 'Anderson Duarte', 'Atlético San Luis · 22 años', 'Atlético San Luis')
-s = S('MÉXICO · ATLÉTICO SAN LUIS', 7)
+s = S('MÉXICO · ATLÉTICO SAN LUIS', 8)
 s.jugador(*P)
 s.credito(890, 'Archivo · Mazatlán FC · @mazatlanfc')
 s.trio(918, (('15', 'pases para tiro'), ('14', 'en jugada abierta'), ('2', 'asistencias')))
@@ -219,7 +219,7 @@ s.cierre('En San Luis, solo uno salió de un tiro de esquina.',
          ['Su facilidad para desbordar nos gusta', 'para jugar con tres centrales.'])
 s.notas('Datos: ESPN y FotMob · Apertura 2026 · 1,002 minutos')
 s.fin('07_a')
-s = S('MÉXICO · ATLÉTICO SAN LUIS', 7)
+s = S('MÉXICO · ATLÉTICO SAN LUIS', 8)
 s.jugador(*P)
 s.tit('Si Nunes juega con', 'tres centrales…', 392, 74)
 s.t(X0, 540, 'Duarte sería nuestra elección como carrilero.', 29, 'medium')
@@ -312,14 +312,53 @@ def radar(s, V, TG, na, ng, ca=AZUL):
         s.t(x + (dx if der else -dx), yn, f'{g:.0f}', 27, 'bold', NARANJA, ha)
 
 
-# 2 · El problema
-s = S('TIGRES · EL PROBLEMA', 2)
+# 2 · Por qué los laterales: cada posición de Tigres contra la misma posición de los otros equipos
+s = S('TIGRES · EL PORQUÉ', 2)
+s.tit('La mayor área de', 'oportunidad: laterales', 172, 78)
+s.sub('Pases para tiro de cada posición, contra los demás equipos', 'Cada punto es un equipo de la Liga MX, del peor al mejor')
+un = j[~j.equipo.str.contains('/')]                       # fuera los que jugaron en dos equipos
+s.t(330, 432, '← generan menos', 21, 'bold', '#7a756c', family=MONO)
+s.t(850, 432, 'más →', 21, 'bold', '#7a756c', 'right', family=MONO)
+for i, (g, pos) in enumerate((('Centrales', ['CB']), ('Mediapuntas', ['AM']), ('Medios', ['DM', 'CM']), ('Extremos', ['LW', 'RW', 'LM', 'RM']),
+                              ('Delanteros', ['ST', 'FW']), ('Laterales', ['LB', 'LWB', 'RB', 'RWB']))):
+    d = un[un.posicion.isin(pos) & un.pases_clave.notna()].groupby('equipo')[['pases_clave', 'minutos']].sum()
+    v = d.pases_clave / d.minutos * 90
+    t = v[[k for k in v.index if 'UANL' in k][0]]
+    lug, n = int((v > t + 1e-9).sum()) + 1, len(v)
+    print(g, lug, 'de', n, round(t, 2), 'mediana del resto', round(v[~v.index.str.contains('UANL')].median(), 2))
+    y, ult = 478 + i * 66, g == 'Laterales'
+    if ult:
+        s.caja_px(X0 - 8, y - 33, W + 16, 66, NARANJA, C.COLORES['naranja'][1], lw=1.8)
+    s.t(X0 + 10, y + 10, g, 28, 'heavy' if ult else 'bold')
+    ax = s.fig.add_axes([0, 0, 1, 1], zorder=5)
+    ax.set_xlim(0, 1080); ax.set_ylim(1350, 0); ax.axis('off'); ax.patch.set_alpha(0)
+    xs = [336 + 508 * k / (n - 1) for k in range(n)]
+    ax.scatter(xs, [y] * n, s=62, color='#cfc8bb', lw=0)
+    ax.scatter([xs[n - lug]], [y], s=330, color=NARANJA if ult else '#16151a', edgecolor='white', lw=1.6)
+    s.t(1006, y + 10, f'{lug} de {n}', 28, 'heavy', NARANJA if ult else C.INK, 'right')
+lat = un[un.equipo.str.contains('UANL') & un.posicion.isin(['LB', 'LWB', 'RB', 'RWB'])]
+print('laterales', len(lat), lat.minutos.sum(), lat.goles.sum(), lat.asistencias.sum())
+assert lat.minutos.sum() == 2775 and lat.goles.sum() == 0 and lat.asistencias.sum() == 0
+w = (W - 32) / 3
+for i, (n, a) in enumerate((('0.49', 'pases para tiro por 90 min.\nLo normal: 1.05'), ('0.16', 'centros precisos por 90 min.\nLo normal: 0.64'),
+                            ('0', 'goles y 0 asistencias\nen 2,775 minutos'))):
+    x = X0 + i * (w + 16)
+    s.caja_px(x, 880, w, 186)
+    s.t(x + w / 2, 956, n, 66, 'heavy', NARANJA, 'center')
+    for k, l in enumerate(a.split('\n')):
+        s.t(x + w / 2, 1000 + 30 * k, l, 21.5, c=TXT, ha='center')
+s.cierre('Son los que menos generan de la liga.', ['Defender no es el problema: son segundos en duelos ganados.', 'Buscaríamos laterales que también ayuden en ataque.'])
+s.notas('FotMob · Apertura 2026 · Garza, Laínez, Loroña y Reyes', 'Tigres: punto grande · No todos los equipos usan cada posición')
+s.fin('02', True)
+
+# 3 · El problema
+s = S('TIGRES · EL PROBLEMA', 3)
 s.tit('Defienden, pero', 'casi no generan', 172, 78)
 s.t(X0, 336, 'Los laterales de Tigres contra los demás de la Liga MX', 29, 'medium')
 radar(s, DER, IZQ, 'Garza, por derecha', 'Los de la izquierda¹', '#16151a')
 s.cierre('Faltan laterales que ataquen, en las dos bandas.', ['Número: a cuántos de cada 100 laterales de su banda superan.', 'La línea punteada, 50, es lo normal en la liga.'])
 s.notas('¹ Laínez, Loroña y Reyes, en conjunto. Farfán sigue lesionado.', 'Por 90 min · FotMob · Apertura 2026 · Contra 16-17 con 600+ min')
-s.fin('02', True)
+s.fin('03', True)
 
 PIE = ('Número: % de los 17 laterales izquierdos que supera (600+ min)', 'Por 90 min · FotMob · Liga MX · Apertura 2026 · Foto: FotMob')
 LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_area_rival=28, intercepciones=23, recuperaciones=91,
@@ -327,16 +366,16 @@ LOOR = dict(pases_clave=45, centros_precisos=43, regates_exitosos=12, toques_are
 LOOR = {k: v / 1835 * 90 for k, v in LOOR.items()}
 TI = 'Los de Tigres por izquierda'
 for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, pie in (
-    (4, '04', 'IZQUIERDA · NUESTRA ELECCIÓN', 'loor', 'Layan Loor', 'Independiente del Valle · 25 años', None, perfil(LOOR, 'izq'), IZQ, 'Loor', TI,
+    (5, '05', 'IZQUIERDA · NUESTRA ELECCIÓN', 'loor', 'Layan Loor', 'Independiente del Valle · 25 años', None, perfil(LOOR, 'izq'), IZQ, 'Loor', TI,
      'El que más genera de todos', 'Disputa pocos duelos, pero gana el 57%.', ['Y solo lo superaron 11 veces en regate en toda la liga.', 'Ojo: sus números son de la liga de Ecuador.'], 'azul',
      ('Número: % de los 17 laterales izq. de Liga MX que superaría', 'Por 90 min · FotMob · Loor: Ecuador 2026, 1,835 min')),
-    (6, '06', 'IZQUIERDA · LIGA MX', 'eche', 'Emmanuel Echeverría', 'Santos Laguna · 23 años', 'Santos Laguna', perfil(['Emmanuel Echeverría'], 'izq'), IZQ, 'Echeverría', TI,
+    (7, '07', 'IZQUIERDA · LIGA MX', 'eche', 'Emmanuel Echeverría', 'Santos Laguna · 23 años', 'Santos Laguna', perfil(['Emmanuel Echeverría'], 'izq'), IZQ, 'Echeverría', TI,
      'Genera, pero defiende menos', 'Le daría a Tigres lo que le falta en ataque.', ['A cambio, gana menos duelos y hace menos entradas que', 'los laterales que ya tiene.'], 'azul', PIE),
-    (8, '08', 'IZQUIERDA · LIGA MX', 'duarte', 'Anderson Duarte', 'Atlético San Luis · 22 años', 'Atlético San Luis', perfil(['Anderson Duarte'], 'izq'), IZQ, 'Duarte', TI,
+    (9, '09', 'IZQUIERDA · LIGA MX', 'duarte', 'Anderson Duarte', 'Atlético San Luis · 22 años', 'Atlético San Luis', perfil(['Anderson Duarte'], 'izq'), IZQ, 'Duarte', TI,
      'Mucho ataque, con riesgo', 'Supera a los de Tigres en siete de ocho.', ['El riesgo: perdió más duelos de los que ganó. Disputa', 'muchos, pero solo se quedó con el 47%.'], 'azul', PIE),
-    (9, '09', 'IZQUIERDA · LIGA MX', 'eder', 'Éder López', 'FC Juárez · 20 años', 'FC Juárez', perfil(['Eder López'], 'izq'), IZQ, 'Éder', TI,
+    (10, '10', 'IZQUIERDA · LIGA MX', 'eder', 'Éder López', 'FC Juárez · 20 años', 'FC Juárez', perfil(['Eder López'], 'izq'), IZQ, 'Éder', TI,
      'Promete, con pocos minutos', 'Ojo: solo jugó 349 minutos.', ['Y 4 de sus 7 pases para tiro fueron en un solo partido.', 'Es una apuesta a futuro, no una certeza.'], 'naranja', PIE),
-    (10, '10', 'DERECHA · LIGA MX', 'nev', 'Francisco Nevárez', 'FC Juárez · 26 años', 'FC Juárez', perfil(['Francisco Nevárez'], 'der'), DER, 'Nevárez', 'Garza, el titular de Tigres',
+    (11, '11', 'DERECHA · LIGA MX', 'nev', 'Francisco Nevárez', 'FC Juárez · 26 años', 'FC Juárez', perfil(['Francisco Nevárez'], 'der'), DER, 'Nevárez', 'Garza, el titular de Tigres',
      'Para competirle a Garza', 'Genera más del doble de pases para tiro.', ['1.38 por 90 minutos, contra 0.58 de Garza. En julio lo', 'quiso Cruz Azul, según El Futbolero.'], 'azul',
      ('Número: % de los laterales derechos que supera (16-17 con dato)', PIE[1]))):
     s = S(enc, n)
@@ -348,7 +387,7 @@ for n, arch, enc, foto, nombre, club, eq, V, TG, na, ng, tit, l1, cuerpo, col, p
     s.fin(arch, True)
 
 # 11 · Valores
-s = S('MERCADO · DÓLARES', 11)
+s = S('MERCADO · DÓLARES', 12)
 s.tit('¿Cuánto', 'valen?')
 s.sub('Valor de mercado estimado', 'En millones de dólares estadounidenses')
 for i, (k, a, m, v) in enumerate((('nev', 'Francisco Nevárez', 'FC Juárez · Derecha', .82), ('loor', 'Layan Loor', 'Independiente del Valle · Izquierda', 1.04),
@@ -366,10 +405,10 @@ s.t(X0, 1065, 'cambio del 1 de diciembre de 2026.', 23, c=C.INK_SUB)
 s.cierre('Nevárez y Loor son los de menor valoración.',
          ['Uno por banda. Pero el precio de venta depende de la', 'negociación, y no conocemos los sueldos.'])
 s.notas('Datos: SciSports · FotMob · Banco Central Europeo · 1 dic 2026', 'Fotos: FotMob')
-s.fin('11', True)
+s.fin('12', True)
 
 # 12 · Cierre
-s = S('TIGRES · NUESTRA ELECCIÓN', 12)
+s = S('TIGRES · NUESTRA ELECCIÓN', 13)
 s.tit('Si solo llega uno,', '¿a quién eliges?')
 for i, (k, a, m, ext) in enumerate((('loor', 'Layan Loor', 'El que más genera y casi no lo superan.', 1), ('eche', 'Emmanuel Echeverría', 'Genera y ya conoce la Liga MX.', 0),
                                     ('duarte', 'Anderson Duarte', 'Si Nunes quiere jugar con carrileros.', 1), ('eder', 'Éder López', 'Si hay tiempo para desarrollarlo.', 0),
@@ -390,4 +429,4 @@ s.t(92, 1100, 'PRÓXIMAMENTE · CUARTA Y ÚLTIMA PARTE', 21, 'bold', AZUL, famil
 s.t(92, 1154, 'Como aficionados de Tigres, ¿qué', 40, 'heavy')
 s.t(92, 1205, 'podemos esperar de Tiago Nunes?', 40, 'heavy')
 s.notas('Propuestas de catálisis · Parte 3 de 4 · Fotos: FotMob')
-s.fin('12', True)
+s.fin('13', True)

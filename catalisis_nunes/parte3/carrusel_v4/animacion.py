@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 ORI, CAP, N = sys.argv[1:4]
 OUT = os.path.dirname(os.path.abspath(__file__))
-SALE_COMO = {'01': '01', '04': '03', '05': '05', '07': '07'}      # número del original -> número en el carrusel
+SALE_COMO = {'01': '01', '04': '04', '05': '06', '07': '08'}      # número del original -> número en el carrusel
 FPS, SUB = 30, 5
 BG = np.array([244, 241, 236], np.float32)
 PANEL = np.array([252, 251, 248], np.float32)
