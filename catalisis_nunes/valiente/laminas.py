@@ -7,7 +7,7 @@ _s = open('parte3/carrusel_v4/laminas.py').read()          # mismas piezas que l
 sys.argv = [sys.argv[0], '']
 exec(_s[:_s.index('def cuadro(')])
 from PIL import ImageChops   # noqa: E402
-OUT, VERDE, AMBAR, N = AQUI, '#1f9d55', '#c98a12', 8
+OUT, VERDE, AMBAR, N = AQUI, '#1f9d55', '#c98a12', 9
 ENC = 'TIGRES · TIAGO NUNES'
 
 
@@ -182,4 +182,16 @@ for i, (c, a, b) in enumerate(P):
     for j, l in enumerate(b): s.t(X0 + 286, y + 112 + 36 * j, l, 27, c=TXT)
 s.cierre('¿Cuántos torneos le das a Nunes?', ['Guárdalo y el 10 de enero vemos qué se cumplió.'], 'verde', 1078)
 s.notas('Son expectativas nuestras, no promesas.', 'Amistoso: Récord.')
+s.fin()
+
+# 9. Cierre de la afición (ventana 64,400,952,600 para el video)
+s = V(9)
+s.tit('Los Tigres', 'siempre volvemos', 190, 98)
+s.t(X0, 366, 'En las buenas y en las malas, ahí se está.', 34, 'bold')
+s.img(Image.new('RGB', (9, 9), '#0d1b33'), X0, 410, 952, 600, 22)
+s.t(X0, 1080, 'Después de 23 Liguillas seguidas, tocó quedarse fuera.', 32, 'medium', TXT)
+s.t(X0, 1126, 'El 9 de enero se empieza de nuevo.', 32, 'medium', TXT)
+s.t(X0, 1206, '¿Tú ahí vas a estar? 🐯'.replace(' 🐯', ''), 46, 'heavy')
+s.esc('UANL', 956, 1170, 74)
+s.notas('Video: @eduardoalvarez127 en TikTok', 'Dato: TUDN')
 s.fin()
