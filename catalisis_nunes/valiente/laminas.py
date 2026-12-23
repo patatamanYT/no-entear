@@ -6,6 +6,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 _s = open('parte3/carrusel_v4/laminas.py').read()          # mismas piezas que la parte 3
 sys.argv = [sys.argv[0], '']
 exec(_s[:_s.index('def cuadro(')])
+from PIL import ImageChops   # noqa: E402
 OUT, VERDE, AMBAR, N = AQUI, '#1f9d55', '#c98a12', 8
 ENC = 'TIGRES · TIAGO NUNES'
 
@@ -31,7 +32,7 @@ class V(S):
         plt.savefig(p, dpi=self.fig.dpi, facecolor=C.BG); plt.close(self.fig)
         b = Image.open(p).convert('RGB').resize((1080, 1350), Image.LANCZOS)
         for im, x, y, w, h, r in self.imgs:
-            if im.mode == 'RGBA': im = im.resize((w, h), Image.LANCZOS); b.paste(im, (x, y), im)
+            if im.mode == 'RGBA': im = im.resize((w, h), Image.LANCZOS); b.paste(im, (x, y), ImageChops.multiply(im.split()[3], mascara(w, h, 22)))
             else: b.paste(im.resize((w, h), Image.LANCZOS), (x, y), mascara(w, h, r))
         b.save(f'{OUT}/{n}.png')
 
@@ -46,10 +47,14 @@ def recorte(f, w, h, cy=.5):
 s = V(1)
 s.tit('Un Tigres', 'valiente', 190, 118)
 s.t(X0, 392, 'Eso puedes esperar de Tiago Nunes.', 34, 'bold')
-s.img(recorte('fotos/nunes_bolavip.webp', 952, 640, .3), X0, 430, 952, 640, 22)
-s.t(X0, 1130, 'Y también lo que te va a hacer sufrir.', 34, 'medium', TXT)
-s.t(X0, 1215, 'Desliza →', 42, 'heavy')
-s.notas('Foto: Bolavip')
+# Recuadro gráfico con Nunes y ventana (64,430,952,600) para el video: portada_video.py
+s.img(Image.new('RGB', (316, 322), '#f2b21b'), 700, 88, 316, 322, 22)
+nu = Image.open('parte4/rec/nunes.png').convert('RGBA').crop((60, 0, 703, 655))
+s.img(nu, 700, 88, 316, 322)
+s.img(Image.new('RGB', (9, 9), '#0d1b33'), X0, 430, 952, 600, 22)
+s.t(X0, 1096, 'Y también lo que te va a hacer sufrir.', 34, 'medium', TXT)
+s.t(X0, 1184, 'Desliza →', 42, 'heavy')
+s.notas('Video: @eduardoalvarez127 en TikTok', 'Fotos: Club Tigres')
 s.fin()
 
 # 2. La historia
@@ -100,8 +105,8 @@ from matplotlib.patches import Ellipse, Rectangle
 def rect(x, y, w, h): s.fig.add_artist(Rectangle((x / 1080, 1 - (y + h) / 1350), w / 1080, h / 1350, transform=s.fig.transFigure, fill=False, ec='#c2d0bc', lw=1.8))
 rect(px + 256, py + ph - 105, 440, 105); rect(px + 256, py, 440, 60)
 s.fig.add_artist(plt.Line2D([px / 1080, (px + pw) / 1080], [1 - 732 / 1350] * 2, color='#c2d0bc', lw=1.8))
-XI = [('guzman', 'Guzmán', 540, 1022), ('mauro', 'M. Laínez', 160, 880), ('franco', 'Franco', 405, 905), ('joaquim', 'Joaquim', 675, 905), ('garza', 'Garza', 920, 880),
-      ('araujo', 'Araujo', 405, 758), ('gorriaran', 'Gorriarán', 675, 758), ('emi', 'Emi Gómez', 180, 590), ('lainez', 'D. Lainez', 900, 590), ('ozziel', 'Ozziel', 540, 446)]
+XI = [('guzman', 'Guzmán', 540, 1010), ('mauro', 'M. Lainez', 160, 862), ('franco', 'Franco', 405, 890), ('joaquim', 'Joaquim', 675, 890), ('garza', 'Garza', 920, 862),
+      ('araujo', 'Araujo', 405, 758), ('gorriaran', 'Gorriarán', 675, 758), ('emi', 'Emi Gómez', 180, 590), ('lainez', 'D. Lainez', 900, 590), ('ozziel', 'Ozziel', 540, 456)]
 for k, nom, x, y in XI:
     s.cara(k, x - 41, y - 41, 82); s.t(x, y + 66, nom, 24, 'bold', ha='center')
 s.fig.add_artist(Ellipse((540 / 1080, 1 - 612 / 1350), 150 / 1080, 150 / 1350, transform=s.fig.transFigure, fc=AMBAR, ec='none'))
@@ -161,17 +166,20 @@ s.fin()
 s = V(8)
 s.tit('Empieza a verlo', 'el 9 de enero', 172, 82)
 s.sub('Tigres contra Santos, en el Universitario.', 'Fíjate en estas tres cosas:')
-P = [(['ozziel', 'aguirre'], '¿Quién es el 9?', ['Ozziel salió ahí en el amistoso;', 'Aguirre no jugó, se recuperaba.']),
+P = [(['ozziel', 'aguirre', 'memote'], '¿Quién es el 9?', ['Ozziel lo fue en el amistoso. Aguirre', 'y Memote se recuperaban.']),
      (['garza', 'mauro'], '¿Los laterales llegan al área?', ['Garza por derecha y Mauro', 'por izquierda.']),
-     (['brunetta'], 'Si va ganando, ¿se mete atrás?', ['Mira a quién mete después', 'del minuto 70.'])]
+     (['nunes_c'], 'Si va ganando, ¿se mete atrás?', ['Mira a quién mete después', 'del minuto 70.'])]
 for i, (c, a, b) in enumerate(P):
     y = 408 + 216 * i
     s.caja_px(X0, y, W, 196)
-    if i < 2:
-        for j, k in enumerate(c): s.cara(k, X0 + 26 + 100 * j, y + 46, 104)
-    else: s.cara('nunes_c', X0 + 72, y + 46, 104)
-    s.t(X0 + 262, y + 68, a, 37, 'heavy')
-    for j, l in enumerate(b): s.t(X0 + 262, y + 112 + 36 * j, l, 27, c=TXT)
+    lado = 88 if len(c) == 3 else 108; paso = lado - 14 if len(c) == 3 else lado + 10
+    x0 = X0 + 146 - (paso * (len(c) - 1) + lado) / 2
+    for k, q in enumerate(c):
+        xx, yy = int(x0 + paso * k), int(y + 98 - lado / 2)
+        s.img(Image.new('RGB', (8, 8), C.PANEL), xx - 5, yy - 5, lado + 10, lado + 10, (lado + 10) // 2)   # aro que separa
+        s.cara(q, xx, yy, lado); s.imgs[-1] = s.imgs[-1][:5] + (lado // 2,)
+    s.t(X0 + 286, y + 68, a, 36, 'heavy')
+    for j, l in enumerate(b): s.t(X0 + 286, y + 112 + 36 * j, l, 27, c=TXT)
 s.cierre('¿Cuántos torneos le das a Nunes?', ['Guárdalo y el 10 de enero vemos qué se cumplió.'], 'verde', 1078)
 s.notas('Son expectativas nuestras, no promesas.', 'Amistoso: Récord.')
 s.fin()
