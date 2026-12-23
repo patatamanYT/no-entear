@@ -9,11 +9,15 @@ SOLO = []
 W_, H_ = 1080, 1350
 
 
-def capa(px, txt, x, y):
-    """Máscara de un texto en la misma letra de los títulos (línea base en y)."""
-    f = ImageFont.truetype(fm.findfont(fm.FontProperties(family=plt.rcParams['font.family'], weight='heavy')), px * 4)
-    m = Image.new('L', (W_ * 4, H_ * 4), 0); ImageDraw.Draw(m).text((x * 4, y * 4), txt, font=f, fill=255, anchor='ls')
-    return m.resize((W_, H_), Image.LANCZOS)
+def capa(txt, x0, x1, y, alto=1.0, junta=0.05):
+    """Máscara del texto de x0 a x1 (base en y): letra gruesa y junta; alto la estira un poco hacia arriba."""
+    ruta = fm.findfont(fm.FontProperties(family=plt.rcParams['font.family'], weight='black'))
+    f = ImageFont.truetype(ruta, 1000); av = [f.getlength(c) - junta * 1000 for c in txt]
+    g = Image.new('L', (int(sum(av)) + 300, 1500), 0); x = 100
+    for c, a in zip(txt, av):
+        t = Image.new('L', g.size, 0); ImageDraw.Draw(t).text((x, 1100), c, font=f, fill=255, anchor='ls'); g = ImageChops.lighter(g, t); x += a
+    b = g.getbbox(); e = (x1 - x0) / (b[2] - b[0]); g = g.crop((b[0], b[1], b[2], b[3])).resize((x1 - x0, round((b[3] - b[1]) * e * alto)), Image.LANCZOS)
+    m = Image.new('L', (W_, H_), 0); m.paste(g, (x0, y - g.height)); return m
 
 
 def armar(n, base, masc, clip, ini, dur, crop, caja, eq):
@@ -33,20 +37,21 @@ def armar(n, base, masc, clip, ini, dur, crop, caja, eq):
 
 
 if ARG[0] == '1':
-    s = V(1)
+    s = V(1); alto = 1.3
     s.t(X0, 146, '¿Qué puedes esperar de Tiago Nunes?', 36, 'bold', TXT)
-    s.t(X0 - 6, 300, 'Un Tigres', 158, 'heavy')
+    s.t(X0 - 4, 262, 'Un Tigres', 112, 'heavy')
     s.t(X0, 850, 'Lo bueno', 44, 'heavy'); s.t(X0, 906, 'y lo que te va', 44, 'heavy'); s.t(X0, 962, 'a hacer sufrir.', 44, 'heavy')
     s.t(X0, 1080, 'Desliza →', 42, 'heavy')
     s.t(X0, 1290, 'Video: @eduardoalvarez127', 18.5, c='#7a756c', family=MONO); s.t(X0, 1317, 'Foto: Club Tigres', 18.5, c='#7a756c', family=MONO)
-    nu = Image.open('parte4/rec/nunes.png').convert('RGBA'); an = 660; al = 1342 - 566
-    s.img(nu.crop((0, 0, 763, int(763 * al / an))), 400, 566, an, al)
-    s.fin(); base = Image.open(f'{OUT}/01.png'); os.remove(f'{OUT}/01.png')
-    px = 226; m = capa(px, 'valiente', X0 - 1, 534)
-    a = Image.new('L', (W_, H_), 0); a.paste(nu.crop((0, 0, 763, int(763 * al / an))).resize((an, al), Image.LANCZOS).split()[3], (400, 566))
-    m = ImageChops.multiply(m, ImageChops.invert(a)); print(m.getbbox())
-    x0, y0, x1, y1 = m.getbbox(); w, h = (x1 - x0 + 3) // 2 * 2, (y1 - y0 + 3) // 2 * 2
-    armar(1, base, m, 'valiente/video/aficion.mp4', 29.3, 9, f'900:{int(900 * h / w)}:40:225', (x0, y0, w, h), 'brightness=0.06:contrast=1.12:saturation=1.35:gamma=1.12')
+    base_y = int(300 + 232 * alto); m = capa('valiente', 34, 1046, base_y, alto)
+    yn = base_y - 34; an = 660; al = 1342 - yn; nu = Image.open('parte4/rec/nunes.png').convert('RGBA').crop((0, 0, 763, int(763 * al / an)))
+    s.img(nu, 400, yn, an, al)
+    s.fin(); base = Image.open(f'{OUT}/01.png').convert('RGB'); os.remove(f'{OUT}/01.png')
+    q = Image.new('L', (W_, H_), 0); q.paste(nu.resize((an, al), Image.LANCZOS).split()[3], (400, yn)); q = ImageChops.invert(q)
+    from PIL import ImageFilter
+    base.paste((17, 17, 22), (0, 0), ImageChops.multiply(m.filter(ImageFilter.MaxFilter(7)), q)); m = ImageChops.multiply(m, q)   # filo negro para que la palabra no se pierda con las banderas blancas
+    x0, y0, x1, y1 = m.getbbox(); w, h = (x1 - x0 + 3) // 2 * 2, (y1 - y0 + 3) // 2 * 2; print((x0, y0, x1, y1))
+    armar(1, base, m, 'valiente/video/aficion.mp4', 29.3, 9, f'900:{int(900 * h / w)}:40:205', (x0, y0, w, h), 'brightness=0.06:contrast=1.12:saturation=1.35:gamma=1.12')
 else:
     s = V(9)
     s.tit('Los Tigres', 'siempre volvemos', 190, 104)
