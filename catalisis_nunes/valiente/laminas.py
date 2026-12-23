@@ -43,7 +43,7 @@ def recorte(f, w, h, cy=.5):
     return im.crop((int(x), int(y), int(x + a), int(y + b)))
 
 
-# 1. portada.py y 9. cierre.py
+# 1 y 9: videos.py
 
 # 2. La historia
 s = V(2)
