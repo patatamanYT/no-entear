@@ -1,25 +1,21 @@
-"""Agrega el cierre con la firma de catálisis. Uso: python3 cierre.py entrada.mp4 salida.mp4  |  python3 cierre.py muestra salida.png"""
+"""Agrega el cierre con la logo de catálisis. Uso: python3 cierre.py entrada.mp4 salida.mp4  |  python3 cierre.py muestra salida.png"""
 import sys, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, INI, FIN = 1080, 1920, 30, 62.3, 65.6       # el cierre entra cuando la voz ya terminó (61.7 s)
-R = '/usr/share/fonts/opentype/inter/'; BG, INK, SUB = (244,241,236), (22,21,26), (106,101,93)
-COL = ((31,157,85), (47,111,208), (224,96,60))          # verde, azul y naranja de las láminas
+R = '/usr/share/fonts/opentype/inter/'; BG, CREMA = (0,30,24), (248,243,232)      # colores del logo
 sale = lambda u: 1-(1-min(1, max(0, u)))**4
 def texto(s, f, fz, c):
     f = ImageFont.truetype(R+f, fz); b = f.getbbox(s, anchor='ls'); im = Image.new('RGBA', (b[2]-b[0]+8, int(fz*1.35))); ImageDraw.Draw(im).text((4-b[0], fz), s, font=f, fill=c, anchor='ls'); return im
-LOGO, LEMA = texto('catálisis', 'Inter-ExtraBold.otf', 196, INK), texto('futbol explicado con datos', 'Inter-Medium.otf', 50, SUB)
+LOGO, LEMA = Image.open('rec/logo_catalisis.png').resize((720, 720), Image.LANCZOS), texto('futbol explicado con datos', 'Inter-SemiBold.otf', 54, CREMA)
 def cierre(g, t):
-    """El panel sube y tapa la cancha; la firma entra desde una máscara."""
+    """El panel sube y tapa la cancha; el logo crece suave y el lema sale de una máscara."""
     y = round(H*(1-sale((t-INI)/.7))); L = Image.fromarray(g).convert('RGB'); P = Image.new('RGB', (W, H), BG)
-    def entra(im, cy, t0):
-        u = sale((t-t0)/.6)
-        if t <= t0: return
-        v = Image.new('RGBA', im.size); v.paste(im, (0, round(im.height*(1-u)))); P.paste(v, ((W-im.width)//2, cy-im.height//2), v)
-    entra(LOGO, 860, INI+.35); entra(LEMA, 1010, INI+.6)
-    d = ImageDraw.Draw(P)
-    for k, c in enumerate(COL):
-        w = 150*sale((t-INI-.7-.08*k)/.5)
-        if w > 2: d.rounded_rectangle((W/2-245+170*k, 1105, W/2-245+170*k+w, 1117), 6, fill=c)
+    u = sale((t-INI-.3)/.7)
+    if u > 0:
+        n = round(720*(.86+.14*u)); im = LOGO if n == 720 else LOGO.resize((n, n), Image.LANCZOS); im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v*min(1, u*1.3)))); P.paste(im, ((W-n)//2, 850-n//2), im)
+    u = sale((t-INI-.75)/.6)
+    if u > 0:
+        v = Image.new('RGBA', LEMA.size); v.paste(LEMA, (0, round(LEMA.height*(1-u)))); P.paste(v, ((W-LEMA.width)//2, 1300), v)
     L.paste(P, (0, y)); return np.array(L)
 if __name__ == '__main__':
     if sys.argv[1] == 'muestra':

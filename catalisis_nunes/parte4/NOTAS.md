@@ -40,6 +40,9 @@ Mismas escenas y textos que la v3; el tiempo de cada escena se acomodó a la voz
 ## Versión 5 (`Nunes_pizarra_v5_voz.mp4`)
 Misma imagen que la v4. Usa la versión de la voz sin ruido que mandó Jaime (`voz/voz_mejorada.flac`): es la misma toma, con los mismos tiempos.
 
-## Versión 6 (`Nunes_pizarra_v6.mp4`, 65.6 s): la que se publica
+## Versión 6 (`Nunes_pizarra_v6.mp4`, 65.6 s)
 Subtítulos (tabla `SUB` en `con_voz.py`) y cierre con la firma de catálisis (`cierre.py`). La cancha va al 90 % para que quepan. Pasos: `con_voz.py audio`, `con_voz.py parte 0..3`, unir con ffmpeg y `cierre.py entrada salida`.
-No hay un logo en imagen en el proyecto: la firma es la palabra en Inter, como en las láminas.
+El cierre de esta versión usaba la palabra catálisis; lo reemplaza la v7.
+
+## Versión 7 (`Nunes_pizarra_v7.mp4`, 65.6 s): la que se publica
+Igual que la v6, con el logo de catálisis en el cierre (`rec/logo_catalisis.png`, recortado de la captura que mandó Jaime; sirve para otras piezas).
