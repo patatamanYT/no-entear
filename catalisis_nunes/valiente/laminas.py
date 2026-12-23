@@ -109,7 +109,7 @@ s = V(5)
 s.tit('Les va a exigir', 'a los de afuera', 172, 80)
 s.sub('En sus equipos, extremos y laterales pesan mucho en ataque.', 'En Tigres es donde más falta. Apertura 2026.')
 s.caja_px(X0, 402, W, 318); s.t(X0 + 28, 448, 'Los extremos casi no metieron gol', 31, 'heavy')
-for i, (k, nom, g) in enumerate((('lainez', 'Lainez', 0), ('sanchez', 'Sánchez', 1), ('ozziel', 'Ozziel', 1), ('emi', 'Emi Gómez', 0), ('monreal', 'Monreal', 0))):
+for i, (k, nom, g) in enumerate((('lainez', 'D. Lainez', 0), ('sanchez', 'Sánchez', 1), ('ozziel', 'Ozziel', 1), ('emi', 'Emi Gómez', 0), ('monreal', 'Monreal', 0))):
     x = X0 + 95 + i * 190.5
     s.cara(k, x - 52, 472, 104); s.t(x, 612, nom, 24, 'bold', ha='center'); s.t(x, 690, str(g), 68, 'heavy', VERDE if g else NARANJA, 'center')
 s.caja_px(X0, 740, W, 330); s.t(X0 + 28, 786, 'Los laterales generan la mitad de lo normal', 31, 'heavy')
@@ -117,7 +117,7 @@ s.t(X0 + 28, 822, 'Pases para tiro por cada 90 minutos', 24, c=TXT)
 for i, (nom, v, col) in enumerate((('Laterales de Tigres', .49, NARANJA), ('Promedio de la Liga MX', 1.01, GRIS), ('Laterales de su LDU', 1.44, AZUL))):
     y = 872 + 68 * i
     s.t(X0 + 28, y + 9, nom, 26, 'medium'); s.barra(410, y, 470, v / 1.55, col, 34); s.t(988, y + 12, f'{v:.2f}', 34, 'heavy', TXT if col == GRIS else col, 'right')
-s.cierre('Si Lainez y Garza no llegan al área, esto no camina.', ['Son los que más jugaron en su puesto en el Apertura.'], 'naranja', 1096)
+s.cierre('Si Diego Lainez y Garza no llegan al área, esto no camina.', ['Son los que más jugaron en su puesto en el Apertura.'], 'naranja', 1096)
 s.notas('Datos: FotMob, solo liga. Emi suma Puebla y Tigres. LDU 2025:', 'temporada completa, con y sin Nunes. Son ligas distintas.')
 s.fin()
 
