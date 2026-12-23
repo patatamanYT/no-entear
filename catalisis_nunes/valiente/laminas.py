@@ -43,19 +43,7 @@ def recorte(f, w, h, cy=.5):
     return im.crop((int(x), int(y), int(x + a), int(y + b)))
 
 
-# 1. Portada (la ventana 64,420,952,560 se cambia por el video de la afición)
-s = V(1)
-s.tit('Un Tigres', 'valiente', 190, 118)
-s.t(X0, 392, 'Eso puedes esperar de Tiago Nunes.', 34, 'bold')
-# Recuadro gráfico con Nunes y ventana (64,430,952,600) para el video: portada_video.py
-s.img(Image.new('RGB', (316, 322), '#f2b21b'), 700, 88, 316, 322, 22)
-nu = Image.open('parte4/rec/nunes.png').convert('RGBA').crop((60, 0, 703, 655))
-s.img(nu, 700, 88, 316, 322)
-s.img(Image.new('RGB', (9, 9), '#0d1b33'), X0, 430, 952, 600, 22)
-s.t(X0, 1096, 'Y también lo que te va a hacer sufrir.', 34, 'medium', TXT)
-s.t(X0, 1184, 'Desliza →', 42, 'heavy')
-s.notas('Video: @eduardoalvarez127 en TikTok', 'Fotos: Club Tigres')
-s.fin()
+# 1. portada.py y 9. cierre.py
 
 # 2. La historia
 s = V(2)
@@ -184,14 +172,3 @@ s.cierre('¿Cuántos torneos le das a Nunes?', ['Guárdalo y el 10 de enero vemo
 s.notas('Son expectativas nuestras, no promesas.', 'Amistoso: Récord.')
 s.fin()
 
-# 9. Cierre de la afición (ventana 64,400,952,600 para el video)
-s = V(9)
-s.tit('Los Tigres', 'siempre volvemos', 190, 98)
-s.t(X0, 366, 'En las buenas y en las malas, ahí se está.', 34, 'bold')
-s.img(Image.new('RGB', (9, 9), '#0d1b33'), X0, 410, 952, 600, 22)
-s.t(X0, 1080, 'Después de 23 Liguillas seguidas, tocó quedarse fuera.', 32, 'medium', TXT)
-s.t(X0, 1126, 'El 9 de enero se empieza de nuevo.', 32, 'medium', TXT)
-s.t(X0, 1206, '¿Tú ahí vas a estar? 🐯'.replace(' 🐯', ''), 46, 'heavy')
-s.esc('UANL', 956, 1170, 74)
-s.notas('Video: @eduardoalvarez127 en TikTok', 'Dato: TUDN')
-s.fin()
