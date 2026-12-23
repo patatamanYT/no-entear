@@ -1,9 +1,9 @@
 """Cierre animado con el logo de catálisis: el balón llena la pantalla y el logo se dibuja solo, sobre fondo liso.
 Uso: python3 cierre.py muestra salida.png | python3 cierre.py entrada.mp4 voz.wav salida.mp4"""
-import sys, subprocess, cv2, numpy as np
+import os, sys, subprocess, cv2, numpy as np
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS, INI, FIN = 1080, 1920, 30, 62.2, 67.2       # el cierre entra cuando la voz ya terminó (61.7 s)
+W, H, FPS, INI, FIN = 1080, 1920, 30, 62.2, 67.2+1.2*bool(os.environ.get('TIKTOK'))       # el cierre entra cuando la voz ya terminó (61.7 s)
 BG, CREMA, VERDE = np.float32((0,30,24)), np.float32((248,243,232)), np.float32((92,206,110))
 CX, CY, S = 540, 850, 740                              # centro del logo y tamaño
 lim = lambda u: min(1, max(0, u)); sale = lambda u: 1-(1-lim(u))**4; entra = lambda u: lim(u)**3; suave = lambda u: lim(u)**2*(3-2*lim(u))
@@ -71,6 +71,8 @@ def balon(C, t):
 def renglon(x, f, fz):
     f = ImageFont.truetype('/usr/share/fonts/opentype/inter/'+f, fz); im = Image.new('L', (int(f.getlength(x))+8, int(fz*1.42))); ImageDraw.Draw(im).text((4, int(fz*1.04)), x, font=f, fill=255, anchor='ls'); return np.array(im)/255.
 RENGLONES = ((renglon('futbol explicado con datos', 'Inter-SemiBold.otf', 54), 1300, CREMA, 2.35), (renglon('@catalisisft', 'Inter-Medium.otf', 46), 1398, VERDE, 2.6))
+if os.environ.get('TIKTOK'):                           # en TikTok el cierre invita a ver el especial en Instagram
+    RENGLONES = ((renglon('Más del nuevo técnico de Tigres', 'Inter-SemiBold.otf', 52), 1290, CREMA, 2.25), (renglon('en mi Instagram: @catalisisft', 'Inter-SemiBold.otf', 48), 1376, VERDE, 2.45))
 def cierre(g, t):
     t -= INI
     if t < VUELO:
