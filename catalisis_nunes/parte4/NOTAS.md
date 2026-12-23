@@ -25,3 +25,10 @@ Datos: FotMob, 43 partidos de liga de LDU y 36 de U. Católica con Nunes (`salid
 - La pared del 1-0 se dibuja con Ramírez por su posición; el número no se lee en el video. Los tres centrales van sin nombre por la misma razón.
 - El contención que baja entre centrales es idea nuestra; en Botafogo usó un volante como tercero (botafogohoje.com.br, leído en resumen).
 - Sin capítulo de presión: el resumen no muestra cómo se acomoda LDU para presionar.
+
+## Versión 3, modelo de juego por fases (`pizarra3.py`, `Nunes_pizarra_v3.mp4`, 69 s, 23-dic-2026)
+Jaime pidió la explicación igual que la del Como y sin jugadas de LDU. Fases: base, construcción, salida de 3, ataque, sin balón, si la pierde, Tigres.
+- Con datos: 4-2-3-1 (67 de 210), portero de LDU en corto (761 de 1,144 pases), 2 de cada 3 goles de extremos y delanteros (sus etapas largas, parte 1), LDU 2.º de su liga en recuperar arriba (temporada con más de un técnico).
+- Descrito por prensa, leído en resúmenes del buscador: presión alta y tras pérdida, laterales al ataque (365Scores, Telemundo, Tabasco Hoy), volante como tercero en Botafogo (botafogohoje.com.br).
+- Supuesto nuestro, sin fuente: los movimientos exactos, las marcas de la presión contra la banda, los extremos por dentro, el pase al mediapunta y la jugada por banda. Por eso dice "Movimientos ilustrativos" todo el video.
+- La voz del video del Como no se pudo transcribir; se siguieron sus escenas y rótulos.
