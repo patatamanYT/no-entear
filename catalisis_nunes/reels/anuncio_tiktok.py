@@ -1,37 +1,37 @@
-"""Historia de Instagram: ya estamos en TikTok. Uso: python3 anuncio_tiktok.py muestra x.png | salida.mp4 imagen.png"""
-from motor import *
-import motor
-BG, CREMA, VERDE, APAGADO = (0,30,24), (248,243,232), (92,206,110), (158,178,168)
-FIN = 9.0; VID = RAIZ+'/parte4/Nunes_TIKTOK.mp4'; TRAMOS = ((1.0,2.6), (19.5,2.6), (27.5,99))      # segundos del video ya publicado
-_c = {}
-def pantalla(t):
-    for a, d in TRAMOS:
-        if t < d: break
-        t -= d
-    c = _c.setdefault('c', cv2.VideoCapture(VID)); k = int((a+max(0, t))*30)
-    if _c.get('k') != k:
-        if k != _c.get('k', -9)+1: c.set(cv2.CAP_PROP_POS_FRAMES, k)
-        _c['q'] = c.read()[1][..., ::-1].astype(np.float32); _c['k'] = k
-    return _c['q']
+"""Historia: ya estamos en TikTok. El gato del logo se asoma. Uso: python3 anuncio_tiktok.py muestra x.png | salida.mp4 imagen.png"""
+import os, sys, subprocess, numpy as np, cv2
+R = os.path.dirname(os.path.abspath(__file__)); SAL = [os.path.abspath(x) for x in sys.argv[1:]]; os.chdir(R+'/../parte4'); sys.path.insert(0, '.')
+import cierre as K
+from PIL import Image, ImageDraw, ImageFont
+W, H, FIN = 1080, 1920, 6.0
+CREMA, TINTA, VERDE = np.float32((244,239,228)), np.float32((0,34,27)), np.float32((28,140,76))
+sale = lambda u: 1-(1-min(1, max(0, u)))**4
+Z, YB = 1.68, 581                                      # tamaño del gato; el corte del cuello queda fuera del cuadro
+def nitido(m): m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2.2); return m
+OREJA = nitido(K.OREJA)
+def gato(t):
+    y = 1920+760*(1-sale((t-.15)/.9)); h = 1.
+    for q in (2.0, 4.3): h = min(h, max(.12, abs(t-q)/.09))
+    c = nitido(K.parpado(h) if h < .99 else K.CABEZA); g = 0
+    for q in (2.75, 2.98): g += 7*np.exp(-((t-q)/.055)**2)          # la oreja se mueve dos veces
+    M = np.float32([[Z,0,1050-1140*Z],[0,Z,y-YB*Z]]); o = cv2.warpAffine(c, M, (W, H), flags=cv2.INTER_CUBIC)
+    B = np.vstack([cv2.getRotationMatrix2D((985, 420), g, 1), [0,0,1]]); o2 = cv2.warpAffine(OREJA, (np.vstack([M, [0,0,1]])@B)[:2].astype(np.float32), (W, H), flags=cv2.INTER_CUBIC)
+    return np.clip((np.maximum(o, o2)-.5)*4+.5, 0, 1)
+def letras(s, w=None, px=None, f='Barlow-800-italic.ttf'):
+    f = 'rec/'+f; px = px or int(100*w/ImageFont.truetype(f, 100).getlength(s)); q = ImageFont.truetype(f, px); im = Image.new('L', (int(q.getlength(s))+30, int(px*1.3))); ImageDraw.Draw(im).text((8, px), s, font=q, fill=255, anchor='ls'); return np.array(im)/255., px
+T = [(*letras('YA ESTAMOS', 900), 470, TINTA, 0), (*letras('EN TIKTOK', 900), 730, VERDE, .08), (*letras('@catalisis.fc', px=92, f='Barlow-700-normal.ttf'), 860, TINTA, .2)]
 def cuadro(t):
-    c = np.empty((H, W, 3), np.float32); c[:] = BG
-    pega(c, 'logo_catalisis', 540, 300, 170, (t+.35)/.45)
-    txt(c, 'Ya estamos', 540, 500, 118, col=CREMA, al='c', u=(t-.05)/.55); txt(c, 'en TikTok', 540, 625, 136, 'Black', VERDE, 'c', (t-.2)/.55)
-    u = sale((t-.45)/.8)
-    if u > 0:                                          # celular con el video corriendo
-        w, h = 416, 740; x, y = 540-w/2, 690+260*(1-u); caja(c, x-14, y-14, w+28, h+28, 58, (70,98,88), lim(u*3)); caja(c, x-10, y-10, w+20, h+20, 54, (8,12,11), lim(u*3)); foto(c, pantalla(t-.45), x, y, w, h, 44, 1, a=lim(u*3))
-    u = (t-1.5)/.5
-    if u > 0:
-        w = 640*(rebote(u) if u < 1 else 1+.02*max(0, np.sin((t-4)*3.1))*(t > 4)); hh = 118*w/640; caja(c, 540-w/2, 1548-hh/2, w, hh, hh/2, VERDE, lim(u*4)); txt(c, '@catalisis.fc', 540, 1572, 72, 'ExtraBold', BG, 'c', u-.2)
-    txt(c, 'Futbol explicado con datos, ahora en video', 540, 1672, 36, 'Medium', APAGADO, 'c', (t-2.0)/.5)
-    return np.clip(c, 0, 255).astype(np.uint8)
+    c = np.tile(CREMA, (H, W, 1))
+    for m, px, y, col, d in T:
+        u = sale((t+.25-d)/.5); h, w = m.shape; k = int(h*(1-u)); q = np.zeros_like(m); q[k:] = m[:h-k]; q = q[..., None].astype(np.float32); s = c[y-px:y-px+h, 82:82+w]; q = q[:, :s.shape[1]]; s += (col-s)*q
+    a = gato(t)[..., None]; return np.clip(c+(TINTA-c)*a, 0, 255).astype(np.uint8)
 if __name__ == '__main__':
-    cv2.setNumThreads(1); a = sys.argv[1:]
-    if a[0] == 'muestra':
-        T = (.2,.5,.8,1.7,2.6,4.2,6.5,8.9); g = Image.new('RGB', (8*300, 533))
-        for i, t in enumerate(T): g.paste(Image.fromarray(cuadro(t)).resize((300, 533), Image.LANCZOS), (i*300, 0))
-        g.save(a[1]); sys.exit()
-    b = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-c:v','libx264','-preset','fast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-t',str(FIN),'-movflags','+faststart',a[0]], stdin=subprocess.PIPE)
-    with Pool(4) as p:
-        for q in p.imap(cuadro, [k/30 for k in range(int(FIN*30))], 30): b.stdin.write(q.tobytes())
-    b.stdin.close(); b.wait(); TRAMOS = ((-.9,99),); Image.fromarray(cuadro(3.0)).save(a[1])
+    cv2.setNumThreads(1)
+    if sys.argv[1] == 'muestra':
+        g = Image.new('RGB', (6*400, 711))
+        for i, t in enumerate((0, .35, .6, 1.5, 2.0, 2.75)): g.paste(Image.fromarray(cuadro(t)).resize((400, 711), Image.LANCZOS), (i*400, 0))
+        g.save(SAL[1]); sys.exit()
+    b = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-t',str(FIN),'-movflags','+faststart',SAL[0]], stdin=subprocess.PIPE)
+    with K.Pool(4) as p:
+        for q in p.imap(cuadro, [k/30 for k in range(int(FIN*30))], 15): b.stdin.write(q.tobytes())
+    b.stdin.close(); b.wait(); Image.fromarray(cuadro(1.6)).save(SAL[1])
