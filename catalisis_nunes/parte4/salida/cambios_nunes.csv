@@ -1,0 +1,725 @@
+club,fecha,id,rival,quien,min,dif,marcador,entra,le,sale,ls,lesion
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,Nunes,69,0,1-1,Alejandro Cabeza,3,Michael Estrada,3,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,Nunes,69,0,1-1,Melvin Díaz,3,Fernando Cornejo,2,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,Nunes,79,0,1-1,Gabriel Villamíl,2,Lisandro Alzugaray,3,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,Nunes,79,0,1-1,Daniel de la Cruz,1,José Quintero,2,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,rival,83,-1,1-2,José Lugo,3,Rafael Monti,3,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,rival,83,-1,1-2,Nicolás Molina,3,Danny Luna,3,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,rival,89,-1,1-2,Madison Julio,2,Christian Larotonda,2,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,rival,89,-1,1-2,Francisco Mera,2,Kevin Ushiña,2,False
+lduquito,2025-06-14,4726766,Vinotinto del Ecuador,Nunes,89,1,1-2,Carlos Gruezo,2,Bryan Ramírez,2,False
+lduquito,2025-06-18,4726670,Barcelona SC,Nunes,60,1,2-1,Melvin Díaz,3,Lisandro Alzugaray,3,False
+lduquito,2025-06-18,4726670,Barcelona SC,Nunes,60,1,2-1,Carlos Gruezo,2,Kevin Minda,2,False
+lduquito,2025-06-18,4726670,Barcelona SC,rival,66,-1,2-1,Gabriel Cortéz,2,Braian Oyola,3,False
+lduquito,2025-06-18,4726670,Barcelona SC,rival,72,-1,2-1,Jesús Trindade,2,Jhonny Quiñónez,2,False
+lduquito,2025-06-18,4726670,Barcelona SC,rival,72,-1,2-1,Joaquín Valiente,2,Byron Castillo,2,False
+lduquito,2025-06-18,4726670,Barcelona SC,Nunes,74,1,2-1,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2025-06-18,4726670,Barcelona SC,rival,84,-1,2-1,Aníbal Chalá,1,Mario Pineida,1,False
+lduquito,2025-06-18,4726670,Barcelona SC,Nunes,84,1,2-1,Alejandro Cabeza,3,Michael Estrada,3,True
+lduquito,2025-06-18,4726670,Barcelona SC,Nunes,84,1,2-1,Lautaro Pastrán,3,Alexander Alvarado,2,False
+lduquito,2025-06-22,4726770,Independiente del Valle,rival,57,0,0-0,Richard Schunke,1,Renato Ibarra,3,False
+lduquito,2025-06-22,4726770,Independiente del Valle,rival,57,0,0-0,Jeison Medina,3,Ronald Briones,3,False
+lduquito,2025-06-22,4726770,Independiente del Valle,rival,57,0,0-0,Júnior Sornoza,2,Patrik Mercado,2,False
+lduquito,2025-06-22,4726770,Independiente del Valle,Nunes,67,0,0-0,Álex Arce,3,Alejandro Cabeza,3,False
+lduquito,2025-06-22,4726770,Independiente del Valle,Nunes,67,0,0-0,Lisandro Alzugaray,3,Alexander Alvarado,2,False
+lduquito,2025-06-22,4726770,Independiente del Valle,rival,70,1,0-1,Cristian Zabala,2,Jhegson Méndez,2,False
+lduquito,2025-06-22,4726770,Independiente del Valle,rival,79,1,0-1,Eduardo Bores,0,Guido Villar,0,True
+lduquito,2025-06-22,4726770,Independiente del Valle,Nunes,81,-1,0-1,Fernando Cornejo,2,Carlos Gruezo,2,False
+lduquito,2025-06-22,4726770,Independiente del Valle,Nunes,81,-1,0-1,Lautaro Pastrán,3,Richard Mina,1,False
+lduquito,2025-06-22,4726770,Independiente del Valle,Nunes,89,-1,0-1,Michael Estrada,3,Melvin Díaz,3,False
+lduquito,2025-06-28,4726779,Orense,Nunes,46,-1,1-0,Alexander Alvarado,2,Melvin Díaz,3,False
+lduquito,2025-06-28,4726779,Orense,Nunes,46,-1,1-0,Michael Estrada,3,Alejandro Cabeza,3,False
+lduquito,2025-06-28,4726779,Orense,Nunes,66,-1,1-0,Daniel de la Cruz,1,José Quintero,1,False
+lduquito,2025-06-28,4726779,Orense,rival,77,1,2-1,Ramiro Luna,2,Jefferson Valverde,2,False
+lduquito,2025-06-28,4726779,Orense,Nunes,79,-1,2-1,Fernando Cornejo,2,Gabriel Villamíl,2,False
+lduquito,2025-06-28,4726779,Orense,rival,83,1,2-1,Bryan Viñán,1,Bruno Caicedo,3,False
+lduquito,2025-06-28,4726779,Orense,Nunes,87,-1,2-1,Lautaro Pastrán,3,Carlos Gruezo,2,False
+lduquito,2025-06-28,4726779,Orense,rival,88,1,2-1,Octavio Bianchi,3,Agustín Herrera,3,False
+lduquito,2025-07-06,4726784,Delfín,Nunes,46,1,0-1,Alexander Domínguez,0,Gonzalo Valle,0,True
+lduquito,2025-07-06,4726784,Delfín,rival,65,-2,0-2,Osmar Fernández,3,Mateo Levato,3,False
+lduquito,2025-07-06,4726784,Delfín,rival,65,-2,0-2,Jean Estacio,2,Maikel Reyes,2,False
+lduquito,2025-07-06,4726784,Delfín,rival,66,-2,0-2,Hancel Batalla,3,Juan Nazareno,2,False
+lduquito,2025-07-06,4726784,Delfín,Nunes,73,3,0-3,Jeison Medina,3,Michael Estrada,3,False
+lduquito,2025-07-06,4726784,Delfín,Nunes,73,3,0-3,Yeltzin Erique,1,Alexander Alvarado,3,False
+lduquito,2025-07-06,4726784,Delfín,rival,79,-3,0-3,Gianni Cagua,3,Jeremías Tica,3,False
+lduquito,2025-07-06,4726784,Delfín,Nunes,87,3,0-3,Paul Durán,2,Lisandro Alzugaray,3,False
+lduquito,2025-07-06,4726784,Delfín,Nunes,87,3,0-3,Lautaro Pastrán,3,Bryan Ramírez,2,False
+lduquito,2025-07-12,4726794,Emelec,rival,56,-1,1-0,Juan Ruíz,3,Christian Cueva,2,False
+lduquito,2025-07-12,4726794,Emelec,Nunes,63,1,1-0,Jeison Medina,3,Michael Estrada,3,False
+lduquito,2025-07-12,4726794,Emelec,rival,66,-1,1-0,José Angulo,3,Luis Castillo,1,False
+lduquito,2025-07-12,4726794,Emelec,Nunes,79,2,2-0,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2025-07-12,4726794,Emelec,Nunes,79,2,2-0,Lautaro Pastrán,3,Alexander Alvarado,3,False
+lduquito,2025-07-12,4726794,Emelec,rival,83,-2,2-0,Maicon Solís,3,Justin Cuero,3,False
+lduquito,2025-07-12,4726794,Emelec,rival,83,-2,2-0,Elkin Muñoz,2,Marcelo Meli,2,False
+lduquito,2025-07-12,4726794,Emelec,rival,84,-2,2-0,Roberto Garcés,2,José Cevallos,2,False
+lduquito,2025-07-12,4726794,Emelec,Nunes,88,2,2-0,Kevin Minda,2,Lisandro Alzugaray,3,False
+lduquito,2025-07-12,4726794,Emelec,Nunes,88,2,2-0,Yeltzin Erique,1,Carlos Gruezo,2,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,Nunes,46,-1,0-1,Jeison Medina,3,Lisandro Alzugaray,3,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,Nunes,46,-1,0-1,Gabriel Villamíl,2,Michael Estrada,3,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,Nunes,46,-1,0-1,Melvin Díaz,3,Carlos Gruezo,2,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,rival,64,2,0-2,Stalin Morocho,1,Alexis Rodríguez,3,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,Nunes,73,-2,0-2,Alejandro Cabeza,3,Alexander Alvarado,3,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,Nunes,82,-2,0-2,Josué Cuero,1,Daniel de la Cruz,2,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,rival,82,2,0-2,Nicolás Leguizamón,3,Cristian Tobar,2,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,rival,90,1,1-2,Mateo Piedra,1,Luis Estupiñán,2,False
+lduquito,2025-07-20,4726802,Deportivo Cuenca,rival,90,1,1-2,Eddie Guevara,1,Andrés López,2,False
+lduquito,2025-07-24,4726808,Barcelona SC,rival,46,-1,0-1,Octavio Rivero,3,Felipe Caicedo,3,False
+lduquito,2025-07-24,4726808,Barcelona SC,rival,46,-1,0-1,Leonai,2,Jhonny Quiñónez,2,False
+lduquito,2025-07-24,4726808,Barcelona SC,rival,46,-1,0-1,Miguel Parrales,3,Byron Castillo,2,False
+lduquito,2025-07-24,4726808,Barcelona SC,rival,66,-1,0-1,Jandry Gómez,2,Braian Oyola,3,False
+lduquito,2025-07-24,4726808,Barcelona SC,Nunes,69,1,0-1,Lautaro Pastrán,3,Lisandro Alzugaray,3,False
+lduquito,2025-07-24,4726808,Barcelona SC,Nunes,69,1,0-1,Josué Cuero,1,Darío Aimar,1,True
+lduquito,2025-07-24,4726808,Barcelona SC,Nunes,80,1,0-1,Alejandro Cabeza,3,Jeison Medina,3,False
+lduquito,2025-07-24,4726808,Barcelona SC,rival,81,-1,0-1,Joaquín Valiente,2,Dixon Arroyo,2,False
+lduquito,2025-07-24,4726808,Barcelona SC,Nunes,87,1,0-1,Yeltzin Erique,1,Carlos Gruezo,2,True
+lduquito,2025-08-03,4726819,Mushuc Runa,rival,63,-1,1-0,Jefferson Arce,2,Joaquín Vergés,2,False
+lduquito,2025-08-03,4726819,Mushuc Runa,rival,63,-1,1-0,Bagner Delgado,3,Ángel Gracia,3,False
+lduquito,2025-08-03,4726819,Mushuc Runa,Nunes,69,1,1-0,Alejandro Cabeza,3,Lisandro Alzugaray,3,False
+lduquito,2025-08-03,4726819,Mushuc Runa,rival,69,-1,1-0,Luis Arce,2,Robert Burbano,3,False
+lduquito,2025-08-03,4726819,Mushuc Runa,Nunes,70,1,1-0,José Quintero,1,Daniel de la Cruz,2,False
+lduquito,2025-08-03,4726819,Mushuc Runa,Nunes,70,1,1-0,Lautaro Pastrán,3,Michael Estrada,3,False
+lduquito,2025-08-03,4726819,Mushuc Runa,Nunes,70,1,1-0,Darío Aimar,1,Richard Mina,1,False
+lduquito,2025-08-03,4726819,Mushuc Runa,rival,82,-2,2-0,Jairón Charcopa,3,Nicolás Dávila,2,False
+lduquito,2025-08-03,4726819,Mushuc Runa,Nunes,84,2,2-0,Kevin Minda,2,Ricardo Adé,1,False
+lduquito,2025-08-09,4726823,Aucas,Nunes,46,-1,1-0,Alexander Alvarado,2,Fernando Cornejo,2,False
+lduquito,2025-08-09,4726823,Aucas,Nunes,46,-1,1-0,Alejandro Cabeza,3,Jeison Medina,3,False
+lduquito,2025-08-09,4726823,Aucas,rival,46,1,1-0,Agostino Spina,2,Daniel Patiño,2,False
+lduquito,2025-08-09,4726823,Aucas,rival,61,1,1-0,Cristhoper Zambrano,3,Brian Montenegro,3,False
+lduquito,2025-08-09,4726823,Aucas,Nunes,61,-1,1-0,José Quintero,1,Daniel de la Cruz,2,False
+lduquito,2025-08-09,4726823,Aucas,Nunes,61,-1,1-0,Michael Estrada,3,Lautaro Pastrán,3,False
+lduquito,2025-08-09,4726823,Aucas,Nunes,76,-1,1-0,Darío Aimar,1,Kevin Minda,1,False
+lduquito,2025-08-09,4726823,Aucas,rival,84,1,1-0,Bruno Miranda,3,Michael Carcelén,2,False
+lduquito,2025-08-17,4726835,Manta,Nunes,56,0,0-0,Bryan Ramírez,1,Lautaro Pastrán,3,False
+lduquito,2025-08-17,4726835,Manta,Nunes,56,0,0-0,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2025-08-17,4726835,Manta,Nunes,68,0,0-0,Jeison Medina,3,Melvin Díaz,2,False
+lduquito,2025-08-17,4726835,Manta,rival,72,0,0-0,Josué Chalá,2,Jorge Valencia,3,False
+lduquito,2025-08-17,4726835,Manta,Nunes,78,-1,0-1,Lisandro Alzugaray,3,Kevin Minda,2,False
+lduquito,2025-08-17,4726835,Manta,Nunes,78,-1,0-1,Michael Estrada,3,Alejandro Cabeza,3,False
+lduquito,2025-08-17,4726835,Manta,rival,79,1,0-1,Richart Ortiz,3,Justin Alman,3,True
+lduquito,2025-08-17,4726835,Manta,rival,79,1,0-1,Alexander Medina,1,Christian Alemán,3,False
+lduquito,2025-08-17,4726835,Manta,rival,84,1,0-1,Danny Cabezas,2,Braian Ramírez,2,False
+lduquito,2025-08-17,4726835,Manta,rival,84,1,0-1,Dagner Quintero,1,Jeremy Mina,1,True
+lduquito,2025-09-12,4726858,Libertad,rival,46,-1,0-1,José Monaga,1,Carlos Arboleda,2,False
+lduquito,2025-09-12,4726858,Libertad,rival,46,-1,0-1,Jean Humanante,2,Jostin Bravo,2,False
+lduquito,2025-09-12,4726858,Libertad,rival,70,-1,0-1,Diego Ávila,3,Wilter Ayoví,3,False
+lduquito,2025-09-12,4726858,Libertad,rival,70,-1,0-1,Nestor Caicedo,3,Eber Caicedo,3,False
+lduquito,2025-09-12,4726858,Libertad,Nunes,74,1,0-1,Ricardo Adé,1,Richard Mina,1,False
+lduquito,2025-09-12,4726858,Libertad,Nunes,74,1,0-1,Alejandro Cabeza,3,Michael Estrada,3,False
+lduquito,2025-09-12,4726858,Libertad,Nunes,86,1,0-1,Kevin Minda,2,Fernando Cornejo,2,False
+lduquito,2025-09-12,4726858,Libertad,Nunes,86,1,0-1,Alexander Alvarado,2,Lisandro Alzugaray,2,False
+lduquito,2025-09-12,4726858,Libertad,Nunes,90,1,0-1,Josué Cuero,1,Bryan Ramírez,2,True
+lduquito,2025-09-12,4726858,Libertad,rival,90,-1,0-1,Carlos Gruezo,2,Diego Ávila,3,False
+lduquito,2025-09-21,4726867,Universidad Católica,Nunes,61,-1,1-2,Jeison Medina,3,Daniel de la Cruz,2,False
+lduquito,2025-09-21,4726867,Universidad Católica,Nunes,61,-1,1-2,Paul Durán,2,Melvin Díaz,2,False
+lduquito,2025-09-21,4726867,Universidad Católica,Nunes,77,-1,2-3,Bryan Ramírez,1,Yeltzin Erique,2,False
+lduquito,2025-09-21,4726867,Universidad Católica,Nunes,77,-1,2-3,Gabriel Villamíl,2,Ederson Castillo,2,False
+lduquito,2025-09-21,4726867,Universidad Católica,rival,83,1,2-3,Facundo Martínez,2,Mauro Díaz,2,False
+lduquito,2025-09-21,4726867,Universidad Católica,rival,83,1,2-3,Daykol Romero,1,Gregori Anangonó,1,False
+lduquito,2025-09-21,4726867,Universidad Católica,rival,83,1,2-3,Jhon Chancellor,1,Mauricio Alonso,3,False
+lduquito,2025-09-21,4726867,Universidad Católica,rival,90,1,2-3,Byron Palacios,3,José Fajardo,3,False
+lduquito,2025-09-21,4726867,Universidad Católica,rival,90,1,2-3,Eric Valencia,1,Eddy Mejía,1,False
+lduquito,2025-09-28,4726879,Técnico Universitario,Nunes,46,2,0-2,Daniel de la Cruz,1,Josué Cuero,2,False
+lduquito,2025-09-28,4726879,Técnico Universitario,rival,46,-2,0-2,Elian Carabalí,3,Mateo Pérez,1,False
+lduquito,2025-09-28,4726879,Técnico Universitario,Nunes,67,2,1-3,Lautaro Pastrán,3,Lisandro Alzugaray,3,False
+lduquito,2025-09-28,4726879,Técnico Universitario,Nunes,67,2,1-3,Jeison Medina,3,Michael Estrada,3,False
+lduquito,2025-09-28,4726879,Técnico Universitario,Nunes,77,2,1-3,Fernando Cornejo,2,Gabriel Villamíl,2,False
+lduquito,2025-09-28,4726879,Técnico Universitario,Nunes,77,2,1-3,Gian Allala,1,Yeltzin Erique,2,False
+lduquito,2025-09-28,4726879,Técnico Universitario,rival,88,-2,1-3,Bryan Corozo,2,Emanuel Torres,2,False
+lduquito,2025-09-28,4726879,Técnico Universitario,rival,88,-2,1-3,José Andrade,3,Miguel Perea,3,False
+lduquito,2025-09-28,4726879,Técnico Universitario,rival,90,-2,1-3,Marlon Noroña,3,Tomson Minda,3,False
+lduquito,2025-10-04,1000004587,Universidad Católica,rival,65,-1,0-1,Luis Moreno,1,Daniel Clavijo,2,False
+lduquito,2025-10-04,1000004587,Universidad Católica,Nunes,67,1,0-1,Lautaro Pastrán,3,Lisandro Alzugaray,3,True
+lduquito,2025-10-04,1000004587,Universidad Católica,rival,75,-1,0-1,Daykol Romero,1,Mauricio Alonso,3,False
+lduquito,2025-10-04,1000004587,Universidad Católica,rival,75,-1,0-1,Byron Palacios,3,José Fajardo,3,False
+lduquito,2025-10-04,1000004587,Universidad Católica,rival,75,-1,0-1,Jhon Chancellor,1,Gregori Anangonó,1,False
+lduquito,2025-10-04,1000004587,Universidad Católica,rival,77,-1,0-1,Álex Rodríguez,2,Facundo Martínez,2,False
+lduquito,2025-10-04,1000004587,Universidad Católica,Nunes,79,1,0-1,Jeison Medina,3,Michael Estrada,3,True
+lduquito,2025-10-17,1000004590,Barcelona SC,rival,66,-2,2-0,Byron Castillo,1,Johan García,2,False
+lduquito,2025-10-17,1000004590,Barcelona SC,Nunes,67,2,2-0,Jeison Medina,3,Michael Estrada,3,True
+lduquito,2025-10-17,1000004590,Barcelona SC,Nunes,67,2,2-0,Lautaro Pastrán,3,Gian Allala,1,False
+lduquito,2025-10-17,1000004590,Barcelona SC,rival,72,-3,3-0,Joao Rojas,2,Miguel Parrales,3,False
+lduquito,2025-10-17,1000004590,Barcelona SC,rival,72,-3,3-0,Dixon Arroyo,2,Jean Montaño,2,False
+lduquito,2025-10-17,1000004590,Barcelona SC,Nunes,77,3,3-0,Alexander Alvarado,2,Gabriel Villamíl,2,False
+lduquito,2025-10-17,1000004590,Barcelona SC,rival,79,-3,3-0,Leonai,2,Jhonny Quiñónez,2,False
+lduquito,2025-10-17,1000004590,Barcelona SC,Nunes,84,3,3-0,Kevin Minda,2,Carlos Gruezo,2,False
+lduquito,2025-10-17,1000004590,Barcelona SC,Nunes,85,3,3-0,Josué Cuero,1,José Quintero,2,False
+lduquito,2025-11-04,1000004597,Orense,Nunes,60,2,2-0,Alexander Alvarado,2,Gabriel Villamíl,3,False
+lduquito,2025-11-04,1000004597,Orense,Nunes,60,2,2-0,Josué Cuero,1,José Quintero,1,False
+lduquito,2025-11-04,1000004597,Orense,rival,61,-2,2-0,Christian Ortíz,2,Diego Armas,2,False
+lduquito,2025-11-04,1000004597,Orense,rival,61,-2,2-0,Nixon Molina,2,Ramiro Luna,2,False
+lduquito,2025-11-04,1000004597,Orense,rival,61,-2,2-0,Marcos Mejía,3,Michael Bermúdez,3,False
+lduquito,2025-11-04,1000004597,Orense,Nunes,75,3,3-0,Jeison Medina,3,Michael Estrada,3,False
+lduquito,2025-11-04,1000004597,Orense,Nunes,75,3,3-0,Kevin Minda,2,Carlos Gruezo,2,False
+lduquito,2025-11-04,1000004597,Orense,rival,86,-3,3-0,Octavio Bianchi,3,Bruno Caicedo,3,False
+lduquito,2025-11-04,1000004597,Orense,Nunes,86,3,3-0,Darío Mina,3,Lautaro Pastrán,2,False
+lduquito,2025-11-08,1000004600,Libertad,Nunes,45,0,0-0,Alexander Alvarado,2,Fernando Cornejo,2,True
+lduquito,2025-11-08,1000004600,Libertad,rival,46,-1,1-0,Nestor Caicedo,3,Wilter Ayoví,3,False
+lduquito,2025-11-08,1000004600,Libertad,rival,46,-1,1-0,José Monaga,1,Carlos Arboleda,2,False
+lduquito,2025-11-08,1000004600,Libertad,rival,63,-3,3-0,Denilson Bolaños,2,Ángel Quiñónez,2,False
+lduquito,2025-11-08,1000004600,Libertad,Nunes,63,3,3-0,Jeison Medina,3,Michael Estrada,3,False
+lduquito,2025-11-08,1000004600,Libertad,Nunes,63,3,3-0,Darío Mina,3,Lautaro Pastrán,3,False
+lduquito,2025-11-08,1000004600,Libertad,rival,78,-3,3-0,Diego Ávila,3,Eber Caicedo,3,False
+lduquito,2025-11-08,1000004600,Libertad,Nunes,89,2,3-1,Josué Cuero,1,Bryan Ramírez,3,False
+lduquito,2025-11-08,1000004600,Libertad,Nunes,89,2,3-1,Kevin Minda,2,Carlos Gruezo,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,Nunes,42,1,0-1,Josué Cuero,1,José Quintero,2,True
+lduquito,2025-11-23,1000004601,Barcelona SC,rival,46,0,1-1,Dixon Arroyo,2,Jean Montaño,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,Nunes,46,0,1-1,Lautaro Pastrán,3,Lisandro Alzugaray,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,Nunes,60,0,1-1,Alexander Alvarado,2,Gabriel Villamíl,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,Nunes,61,0,1-1,Kevin Minda,2,Fernando Cornejo,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,rival,65,0,1-1,Octavio Rivero,3,Miguel Parrales,3,False
+lduquito,2025-11-23,1000004601,Barcelona SC,rival,80,0,2-2,Braian Oyola,3,Joao Rojas,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,rival,80,0,2-2,Johan García,2,Jhonny Quiñónez,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,Nunes,82,0,2-2,Michael Estrada,3,Bryan Ramírez,2,False
+lduquito,2025-11-23,1000004601,Barcelona SC,rival,86,0,2-2,Gabriel Cortéz,2,Joaquín Valiente,3,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,rival,57,0,0-0,Jhegson Méndez,2,Michael Hoyos,3,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,rival,57,0,0-0,Ronald Briones,2,Patrik Mercado,2,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,Nunes,59,0,0-0,Daniel de la Cruz,1,Richard Mina,1,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,Nunes,59,0,0-0,Michael Estrada,3,Carlos Gruezo,2,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,Nunes,70,-1,0-1,Alexander Alvarado,2,Lautaro Pastrán,2,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,Nunes,70,-1,0-1,Lisandro Alzugaray,3,Yeltzin Erique,2,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,rival,84,0,1-1,Jean Arroyo,2,Justin Lerma,2,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,Nunes,84,0,1-1,Kevin Minda,2,Jeison Medina,3,False
+lduquito,2025-11-28,1000004604,Independiente del Valle,rival,90,0,1-1,Óscar Quiñónez,1,Claudio Spinelli,3,False
+lduquito,2025-12-06,1000004607,Orense,rival,42,0,1-1,Valentín Burgoa,2,Nixon Molina,2,True
+lduquito,2025-12-06,1000004607,Orense,Nunes,59,-1,2-1,Michael Estrada,3,Yeltzin Erique,2,False
+lduquito,2025-12-06,1000004607,Orense,rival,64,1,2-1,Beder Caicedo,1,Bryan Quiñonez,1,True
+lduquito,2025-12-06,1000004607,Orense,rival,65,1,2-1,Bruno Caicedo,3,Bryan Viñán,2,False
+lduquito,2025-12-06,1000004607,Orense,Nunes,67,-1,2-1,Lisandro Alzugaray,3,Gabriel Villamíl,3,False
+lduquito,2025-12-06,1000004607,Orense,Nunes,67,-1,2-1,Alexander Alvarado,2,Lautaro Pastrán,3,False
+lduquito,2025-12-06,1000004607,Orense,Nunes,74,-1,2-1,Melvin Díaz,3,Fernando Cornejo,2,False
+lduquito,2025-12-06,1000004607,Orense,Nunes,74,-1,2-1,Ruddy Mina,2,Bryan Ramírez,2,False
+lduquito,2025-12-06,1000004607,Orense,rival,77,1,2-1,Octavio Bianchi,3,Michael Bermúdez,3,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,Nunes,46,0,0-0,Gabriel Villamíl,2,Carlos Gruezo,2,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,rival,61,0,0-0,Cristian Zabala,2,Michael Hoyos,3,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,rival,61,0,0-0,Renato Ibarra,3,Ronald Briones,2,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,Nunes,69,0,0-0,Kevin Minda,2,Fernando Cornejo,2,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,Nunes,69,0,0-0,Michael Estrada,3,Lautaro Pastrán,3,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,Nunes,80,0,0-0,Alexander Alvarado,2,Lisandro Alzugaray,3,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,rival,80,0,0-0,Yandri Vásquez,3,Claudio Spinelli,3,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,Nunes,80,0,0-0,José Quintero,1,Leonel Quiñónez,2,False
+lduquito,2025-12-10,1000004592,Independiente del Valle,rival,88,0,0-0,Jean Arroyo,2,Justin Lerma,2,False
+lduquito,2025-12-14,1000004611,Libertad,Nunes,33,0,1-1,Richard Mina,1,Lisandro Alzugaray,3,False
+lduquito,2025-12-14,1000004611,Libertad,Nunes,46,-1,2-1,Lautaro Pastrán,3,Fernando Cornejo,2,False
+lduquito,2025-12-14,1000004611,Libertad,Nunes,46,-1,2-1,Jeison Medina,3,Michael Estrada,3,False
+lduquito,2025-12-14,1000004611,Libertad,rival,46,1,2-1,Nestor Caicedo,3,Ronny Biojó,1,False
+lduquito,2025-12-14,1000004611,Libertad,Nunes,70,-1,2-1,Ruddy Mina,2,Gian Allala,1,False
+lduquito,2025-12-14,1000004611,Libertad,rival,73,1,2-1,Diego Ávila,3,Eber Caicedo,3,False
+lduquito,2025-12-14,1000004611,Libertad,rival,73,1,2-1,Denilson Bolaños,2,Wilter Ayoví,3,False
+lduquito,2025-12-14,1000004611,Libertad,Nunes,85,-1,2-1,Kevin Minda,2,Carlos Gruezo,2,False
+lduquito,2025-12-14,1000004611,Libertad,rival,88,1,2-1,Sander Bueno,2,Carlos Arboleda,2,False
+lduquito,2025-12-14,1000004611,Libertad,rival,90,1,2-1,José Monaga,1,Orlín Quiñónez,1,False
+lduquito,2025-12-21,1000004614,Universidad Católica,rival,23,0,0-0,Facundo Martínez,2,Jerónimo Cacciabue,2,True
+lduquito,2025-12-21,1000004614,Universidad Católica,rival,46,-1,1-0,Elías Valencia,0,Johan Lara,0,False
+lduquito,2025-12-21,1000004614,Universidad Católica,rival,46,-1,1-0,Jhon Chancellor,1,Gregori Anangonó,1,False
+lduquito,2025-12-21,1000004614,Universidad Católica,rival,46,-1,1-0,Isaac Sánchez,3,Mauricio Alonso,2,False
+lduquito,2025-12-21,1000004614,Universidad Católica,Nunes,54,2,2-0,Lautaro Pastrán,3,Michael Estrada,3,True
+lduquito,2025-12-21,1000004614,Universidad Católica,Nunes,67,2,2-0,Alexander Alvarado,2,Lisandro Alzugaray,2,False
+lduquito,2025-12-21,1000004614,Universidad Católica,rival,69,-2,2-0,Rooney Troya,2,Daniel Clavijo,2,False
+lduquito,2025-12-21,1000004614,Universidad Católica,Nunes,79,2,2-0,Patrick Ortíz,2,Richard Mina,1,False
+lduquito,2025-12-21,1000004614,Universidad Católica,Nunes,79,2,2-0,Carlos Gruezo,2,Gabriel Villamíl,2,False
+lduquito,2025-12-21,1000004614,Universidad Católica,Nunes,80,2,2-0,Ruddy Mina,2,Jeison Medina,3,False
+lduquito,2026-02-20,1000008875,Orense,rival,46,-1,1-2,Nixon Molina,2,Gonzalo Rostagno,2,False
+lduquito,2026-02-20,1000008875,Orense,Nunes,62,1,1-2,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2026-02-20,1000008875,Orense,Nunes,63,1,1-2,Deyverson,3,Michael Estrada,3,False
+lduquito,2026-02-20,1000008875,Orense,rival,63,-1,1-2,Óscar Quiñónez,1,Sixto Mina,1,False
+lduquito,2026-02-20,1000008875,Orense,rival,63,-1,1-2,Michael Bermúdez,3,Diego Armas,3,False
+lduquito,2026-02-20,1000008875,Orense,Nunes,71,1,1-2,Yerlin Quiñónez,3,Cristian Tobar,2,False
+lduquito,2026-02-20,1000008875,Orense,Nunes,71,1,1-2,Richard Mina,1,Josué Caicedo,3,True
+lduquito,2026-02-20,1000008875,Orense,Nunes,75,1,1-2,Kevin Minda,2,Jesús Pretell,2,True
+lduquito,2026-02-20,1000008875,Orense,rival,82,-1,1-2,Eber Caicedo,3,Renny Jaramillo,2,False
+lduquito,2026-02-20,1000008875,Orense,rival,85,-1,1-2,Valentín Burgoa,2,Paul Charpentier,3,False
+lduquito,2026-03-01,1000008885,CSD Macará,rival,35,1,0-1,Juan Espinoza,1,Denilson Bolaños,1,True
+lduquito,2026-03-01,1000008885,CSD Macará,Nunes,46,-1,0-1,Kevin Minda,2,Cristian Tobar,2,False
+lduquito,2026-03-01,1000008885,CSD Macará,Nunes,46,-1,0-1,Leonel Quiñónez,1,Luis Segovia,1,False
+lduquito,2026-03-01,1000008885,CSD Macará,rival,64,1,0-1,Matías Miranda,2,Martín Tello,2,False
+lduquito,2026-03-01,1000008885,CSD Macará,rival,64,1,0-1,Jordán Mohor,2,Mateo Viera,3,False
+lduquito,2026-03-01,1000008885,CSD Macará,Nunes,64,-1,0-1,Deyverson,3,Michael Estrada,3,False
+lduquito,2026-03-01,1000008885,CSD Macará,rival,68,1,0-1,Carlos Caicedo,2,Gastón Blanc,2,False
+lduquito,2026-03-01,1000008885,CSD Macará,rival,68,1,0-1,Jeison Chalá,3,Federico Paz,3,True
+lduquito,2026-03-01,1000008885,CSD Macará,Nunes,75,-1,0-1,Jeison Medina,3,Jesús Pretell,2,False
+lduquito,2026-03-01,1000008885,CSD Macará,Nunes,75,-1,0-1,Yerlin Quiñónez,3,José Quintero,1,False
+lduquito,2026-03-07,1000008891,Libertad,rival,46,-1,0-1,Vilington Branda,3,Sander Bueno,3,False
+lduquito,2026-03-07,1000008891,Libertad,rival,46,-1,0-1,Gabriel Cortéz,2,Jostin Bravo,2,False
+lduquito,2026-03-07,1000008891,Libertad,Nunes,69,0,1-1,Richard Mina,1,Gian Allala,1,False
+lduquito,2026-03-07,1000008891,Libertad,Nunes,69,0,1-1,Rodney Redes,3,Yerlin Quiñónez,3,False
+lduquito,2026-03-07,1000008891,Libertad,Nunes,69,0,1-1,Alexander Alvarado,2,Cristian Tobar,2,False
+lduquito,2026-03-07,1000008891,Libertad,rival,79,0,1-1,Carlos Gruezo,2,Alan García,1,True
+lduquito,2026-03-07,1000008891,Libertad,Nunes,79,0,1-1,Kevin Minda,2,Gabriel Villamíl,2,False
+lduquito,2026-03-07,1000008891,Libertad,Nunes,82,-1,2-1,Jeison Medina,3,Jesús Pretell,2,False
+lduquito,2026-03-07,1000008891,Libertad,rival,83,1,2-1,Cristhian Valencia,2,Bryan Corozo,2,True
+lduquito,2026-03-07,1000008891,Libertad,rival,88,1,2-1,Manuel Lucas,1,Jawer Guisamano,3,False
+lduquito,2026-03-14,1000008898,Universidad Católica,Nunes,62,-1,0-1,Yerlin Quiñónez,3,Janner Corozo,2,False
+lduquito,2026-03-14,1000008898,Universidad Católica,Nunes,63,-1,0-1,Rodney Redes,3,Richard Mina,1,False
+lduquito,2026-03-14,1000008898,Universidad Católica,rival,69,1,0-1,Álex Rodríguez,2,Mauro Díaz,2,False
+lduquito,2026-03-14,1000008898,Universidad Católica,rival,69,1,0-1,Darwin Nazareno,1,Mauricio Alonso,3,False
+lduquito,2026-03-14,1000008898,Universidad Católica,Nunes,72,-1,0-1,Alexander Alvarado,2,Cristian Tobar,2,False
+lduquito,2026-03-14,1000008898,Universidad Católica,Nunes,72,-1,0-1,Kevin Minda,2,Jesús Pretell,2,False
+lduquito,2026-03-14,1000008898,Universidad Católica,Nunes,80,-1,0-1,Jeison Medina,3,Gabriel Villamíl,2,False
+lduquito,2026-03-14,1000008898,Universidad Católica,rival,82,1,0-1,Byron Palacios,3,José Fajardo,3,False
+lduquito,2026-03-14,1000008898,Universidad Católica,rival,83,1,0-1,Luis Moreno,1,Gregori Anangonó,1,False
+lduquito,2026-03-14,1000008898,Universidad Católica,rival,87,1,0-1,Diego Palacios,1,Eddy Mejía,3,False
+lduquito,2026-03-17,1000008907,Leones del Norte,rival,58,-1,0-1,Nestor Caicedo,3,Ariel Aguas,2,False
+lduquito,2026-03-17,1000008907,Leones del Norte,rival,69,-1,0-1,Jairo Mairongo,2,Emiliano Griffa,2,False
+lduquito,2026-03-17,1000008907,Leones del Norte,Nunes,69,1,0-1,Janner Corozo,3,Rodney Redes,2,False
+lduquito,2026-03-17,1000008907,Leones del Norte,Nunes,77,1,0-1,Gabriel Villamíl,2,Alexander Alvarado,2,False
+lduquito,2026-03-17,1000008907,Leones del Norte,Nunes,77,1,0-1,Jeison Medina,3,Deyverson,3,False
+lduquito,2026-03-17,1000008907,Leones del Norte,rival,81,-1,0-1,Ronny Borja,2,Cristhian Solano,3,False
+lduquito,2026-03-17,1000008907,Leones del Norte,rival,81,-1,0-1,Martín Caramuto,2,Jordan Morán,1,False
+lduquito,2026-03-17,1000008907,Leones del Norte,Nunes,83,1,0-1,José Quintero,1,Daniel de la Cruz,1,True
+lduquito,2026-03-17,1000008907,Leones del Norte,Nunes,83,1,0-1,Cristian Tobar,2,Jesús Pretell,2,False
+lduquito,2026-03-21,1000008917,Manta,rival,46,-1,1-0,Danny Cabezas,2,Juan Nazareno,2,False
+lduquito,2026-03-21,1000008917,Manta,rival,58,-1,1-0,Josué Chalá,2,Glendys Mina,1,False
+lduquito,2026-03-21,1000008917,Manta,Nunes,67,1,1-0,José Quintero,1,Daniel de la Cruz,1,False
+lduquito,2026-03-21,1000008917,Manta,Nunes,67,1,1-0,Janner Corozo,3,Rodney Redes,2,False
+lduquito,2026-03-21,1000008917,Manta,Nunes,67,1,1-0,Cristian Tobar,2,Alexander Alvarado,3,False
+lduquito,2026-03-21,1000008917,Manta,Nunes,77,1,1-0,Jesús Pretell,2,Gabriel Villamíl,2,False
+lduquito,2026-03-21,1000008917,Manta,rival,77,-1,1-0,José Angulo,3,Juan Jiménez,2,False
+lduquito,2026-03-21,1000008917,Manta,Nunes,85,1,1-0,Jeison Medina,3,Deyverson,3,False
+lduquito,2026-03-21,1000008917,Manta,rival,88,-1,1-0,Exequiel Beltramone,3,Maikel Valencia,3,False
+lduquito,2026-04-03,1000008921,Barcelona SC,rival,46,1,0-1,Héctor Villalba,3,Darío Benedetto,3,False
+lduquito,2026-04-03,1000008921,Barcelona SC,Nunes,46,-1,0-1,Yerlin Quiñónez,3,Rodney Redes,3,False
+lduquito,2026-04-03,1000008921,Barcelona SC,Nunes,46,-1,0-1,Luis Segovia,1,Ricardo Adé,1,True
+lduquito,2026-04-03,1000008921,Barcelona SC,rival,65,1,0-1,Jonnathan Mina,1,Jhonny Quiñónez,2,False
+lduquito,2026-04-03,1000008921,Barcelona SC,rival,65,1,0-1,Byron Castillo,1,Luis Cano,3,False
+lduquito,2026-04-03,1000008921,Barcelona SC,Nunes,71,-1,0-1,Cristian Tobar,2,Kevin Minda,2,False
+lduquito,2026-04-03,1000008921,Barcelona SC,Nunes,71,-1,0-1,Jeison Medina,3,Janner Corozo,3,False
+lduquito,2026-04-03,1000008921,Barcelona SC,rival,74,1,0-1,Jefferson Intriago,2,Milton Céliz,2,False
+lduquito,2026-04-03,1000008921,Barcelona SC,Nunes,81,-1,0-1,Gabriel Villamíl,2,Alexander Alvarado,2,False
+lduquito,2026-04-03,1000008921,Barcelona SC,rival,90,2,0-2,Miguel Parrales,3,Héctor Villalba,3,False
+lduquito,2026-04-10,1000008930,Delfín,Nunes,46,-1,1-0,Michael Estrada,3,Deyverson,3,False
+lduquito,2026-04-10,1000008930,Delfín,rival,46,1,1-0,Edilson Cabeza,1,Franco Perinciolo,3,False
+lduquito,2026-04-10,1000008930,Delfín,Nunes,46,-1,1-0,Janner Corozo,3,Jeison Medina,3,False
+lduquito,2026-04-10,1000008930,Delfín,Nunes,46,-1,1-0,Fernando Cornejo,2,Jesús Pretell,2,False
+lduquito,2026-04-10,1000008930,Delfín,Nunes,46,-1,1-0,Alexander Alvarado,2,Cristian Tobar,2,False
+lduquito,2026-04-10,1000008930,Delfín,rival,68,1,1-0,Franco Ratotti,3,Juan Cavallaro,2,False
+lduquito,2026-04-10,1000008930,Delfín,Nunes,82,-1,1-0,Rodney Redes,3,Josué Cuero,1,False
+lduquito,2026-04-10,1000008930,Delfín,rival,82,1,1-0,Jonathan Morocho,2,Erick Mendoza,3,False
+lduquito,2026-04-10,1000008930,Delfín,rival,88,1,1-0,Kevin Ushiña,2,Franco Ayunta,3,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,Nunes,38,1,0-1,Kevin Minda,2,Fernando Cornejo,2,True
+lduquito,2026-04-19,1000008939,Independiente del Valle,Nunes,43,1,0-1,Gian Allala,1,Richard Mina,1,True
+lduquito,2026-04-19,1000008939,Independiente del Valle,Nunes,46,1,0-1,Michael Estrada,3,Deyverson,3,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,Nunes,63,2,0-2,Josué Caicedo,1,Yerlin Quiñónez,2,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,Nunes,63,2,0-2,Cristian Tobar,2,Jesús Pretell,2,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,rival,65,-2,0-2,Emerson Pata,3,Arón Rodríguez,3,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,rival,71,-2,0-2,Juan Riquelme Angulo,3,Ronald Briones,2,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,rival,81,-2,0-2,Darwin Guagua,2,Daykol Romero,1,False
+lduquito,2026-04-19,1000008939,Independiente del Valle,rival,81,-2,0-2,Djorkaeff Reasco,3,Matías Perelló,3,False
+lduquito,2026-04-22,1000008947,Aucas,Nunes,39,0,0-0,Rodney Redes,3,Janner Corozo,2,True
+lduquito,2026-04-22,1000008947,Aucas,Nunes,60,0,0-0,Kevin Minda,2,Gabriel Villamíl,2,False
+lduquito,2026-04-22,1000008947,Aucas,Nunes,60,0,0-0,Yerlin Quiñónez,3,Josué Caicedo,1,False
+lduquito,2026-04-22,1000008947,Aucas,Nunes,60,0,0-0,Jeison Medina,3,Cristian Tobar,2,False
+lduquito,2026-04-22,1000008947,Aucas,rival,71,0,0-0,Steven Tapiero,2,Snayder Porozo,3,False
+lduquito,2026-04-22,1000008947,Aucas,rival,72,0,0-0,Ayrton Preciado,2,Andrés Mena,2,False
+lduquito,2026-04-22,1000008947,Aucas,Nunes,72,0,0-0,Ederson Castillo,2,Jesús Pretell,2,False
+lduquito,2026-04-22,1000008947,Aucas,rival,75,0,0-0,Alexander Bolaños,3,Robiño Quiñónez,1,True
+lduquito,2026-04-22,1000008947,Aucas,rival,90,0,0-0,Diego Espinosa,3,Luis Arroyo,3,False
+lduquito,2026-04-22,1000008947,Aucas,rival,90,0,0-0,Danny Luna,3,Piero Guzmán,2,False
+lduquito,2026-04-25,1000008954,Emelec,Nunes,61,-1,1-0,Leonel Quiñónez,1,Patrick Ortíz,1,True
+lduquito,2026-04-25,1000008954,Emelec,Nunes,61,-1,1-0,Gabriel Villamíl,2,Jesús Pretell,2,False
+lduquito,2026-04-25,1000008954,Emelec,Nunes,62,-1,1-0,Cristian Tobar,2,Edison Gómez,2,False
+lduquito,2026-04-25,1000008954,Emelec,Nunes,66,-1,1-0,Yerlin Quiñónez,3,Josué Caicedo,2,False
+lduquito,2026-04-25,1000008954,Emelec,Nunes,73,-1,1-0,Michael Estrada,3,Alexander Alvarado,3,False
+lduquito,2026-04-25,1000008954,Emelec,rival,73,1,1-0,José Neris,3,Luca Klimowicz,3,False
+lduquito,2026-04-25,1000008954,Emelec,rival,73,1,1-0,Ignacio Guerrico,1,Ariel Mina,1,True
+lduquito,2026-04-25,1000008954,Emelec,rival,73,1,1-0,Francisco Pizzini,3,Luis Fragozo,3,True
+lduquito,2026-04-25,1000008954,Emelec,rival,85,1,1-0,Estalin Segura,1,José Cevallos,2,False
+lduquito,2026-04-25,1000008954,Emelec,rival,90,1,1-0,Gonzalo Nápoli,2,Angelo Mina,2,True
+lduquito,2026-05-02,1000008962,Guayaquil City,Nunes,58,1,1-0,Kevin Minda,2,Jesús Pretell,2,False
+lduquito,2026-05-02,1000008962,Guayaquil City,Nunes,58,1,1-0,Alexander Alvarado,2,Rodney Redes,3,False
+lduquito,2026-05-02,1000008962,Guayaquil City,Nunes,70,1,1-0,Michael Estrada,3,Deyverson,3,False
+lduquito,2026-05-02,1000008962,Guayaquil City,Nunes,70,1,1-0,Ricardo Adé,1,José Quintero,1,False
+lduquito,2026-05-02,1000008962,Guayaquil City,rival,72,-1,1-0,Jonathan Ordóñez,2,Pablo Mancilla,2,False
+lduquito,2026-05-02,1000008962,Guayaquil City,Nunes,77,1,1-0,Josué Caicedo,1,Leonel Quiñónez,2,True
+lduquito,2026-05-02,1000008962,Guayaquil City,rival,90,-1,1-0,Janus Vivar,3,Pablo González,2,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,Nunes,46,0,0-0,Rodney Redes,3,Jeison Medina,3,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,rival,64,-1,0-1,Carlos Orejuela,2,José Flor,1,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,Nunes,66,1,0-1,José Quintero,1,Cristian Tobar,3,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,Nunes,70,1,0-1,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,Nunes,71,1,0-1,Deyverson,3,Michael Estrada,3,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,rival,71,-1,0-1,Ronie Carrillo,3,Lucas Lemos,2,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,rival,79,-2,0-2,Darío Mina,3,Renato Ibarra,3,False
+lduquito,2026-05-11,1000008970,Mushuc Runa,Nunes,84,3,0-3,Ederson Castillo,2,Yerlin Quiñónez,2,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,Nunes,46,-1,0-1,Leonel Quiñónez,1,Luis Segovia,1,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,Nunes,63,0,1-1,Gabriel Villamíl,2,Cristian Tobar,2,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,rival,63,0,1-1,José Caicedo,2,Luis Estupiñán,2,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,rival,63,0,1-1,Cristopher Arteaga,3,Bagner Delgado,3,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,Nunes,71,0,1-1,Rodney Redes,3,Jesús Pretell,2,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,Nunes,71,0,1-1,Jeison Medina,3,Deyverson,3,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,rival,82,0,1-1,Kener Arce,1,Johan Bocanegra,2,True
+lduquito,2026-05-15,1000008980,Técnico Universitario,Nunes,86,0,1-1,Alexander Alvarado,2,José Quintero,2,False
+lduquito,2026-05-15,1000008980,Técnico Universitario,rival,88,0,1-1,Johan Montes,3,Jonathan Majao,2,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,Nunes,29,0,0-0,Michael Estrada,3,Jeison Medina,3,True
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,rival,46,0,0-0,Andrés López,1,Ignacio Mosquera,1,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,Nunes,46,0,0-0,Yerlin Quiñónez,3,Josué Caicedo,2,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,Nunes,55,0,0-0,Leonel Quiñónez,1,Josué Cuero,2,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,Nunes,55,0,0-0,Richard Mina,1,Ricardo Adé,1,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,rival,61,0,0-0,Melvin Díaz,3,Bryan García,2,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,rival,61,0,0-0,Jeremy Chacón,2,David González,2,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,rival,70,1,1-0,Germán Rivero,3,Matías Klimowicz,3,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,Nunes,84,0,1-1,Jesús Pretell,2,Kevin Minda,2,False
+lduquito,2026-05-23,1000008987,Deportivo Cuenca,rival,88,0,1-1,Nicolás Leguizamón,3,Jorge Ordóñez,3,False
+lduquito,2026-07-01,1000008999,Orense,rival,56,-2,2-0,Erick Zambrano,2,Diego Armas,2,False
+lduquito,2026-07-01,1000008999,Orense,rival,56,-2,2-0,Bryan Viñán,1,Óscar Quiñónez,1,False
+lduquito,2026-07-01,1000008999,Orense,Nunes,66,2,2-0,Alexander Alvarado,2,Deyverson,3,False
+lduquito,2026-07-01,1000008999,Orense,Nunes,66,2,2-0,Jeison Medina,3,Cristian Tobar,2,False
+lduquito,2026-07-01,1000008999,Orense,Nunes,66,2,2-0,Janner Corozo,3,Rodney Redes,2,False
+lduquito,2026-07-01,1000008999,Orense,rival,72,-2,2-0,Michael Bermúdez,3,Gonzalo Rostagno,2,False
+lduquito,2026-07-01,1000008999,Orense,rival,72,-2,2-0,Erick Plúas,2,Sergio Vasquez,2,False
+lduquito,2026-07-01,1000008999,Orense,Nunes,79,3,3-0,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2026-07-01,1000008999,Orense,Nunes,85,3,3-0,Ricardo Adé,1,Josué Cuero,2,False
+lduquito,2026-07-01,1000008999,Orense,rival,85,-3,3-0,Renny Jaramillo,2,Ángel Mena,3,False
+lduquito,2026-07-05,1000009003,CSD Macará,Nunes,46,-1,1-0,Gabriel Villamíl,2,Fernando Cornejo,2,False
+lduquito,2026-07-05,1000009003,CSD Macará,Nunes,46,-1,1-0,José Carabalí,2,Cristian Tobar,2,False
+lduquito,2026-07-05,1000009003,CSD Macará,Nunes,46,-1,1-0,Iván Zambrano,2,Josué Cuero,1,False
+lduquito,2026-07-05,1000009003,CSD Macará,Nunes,64,-1,1-0,Deyverson,3,Michael Estrada,3,False
+lduquito,2026-07-05,1000009003,CSD Macará,rival,68,1,1-0,Jean Estacio,2,Martín Tello,2,False
+lduquito,2026-07-05,1000009003,CSD Macará,rival,68,1,1-0,Agustín Campana,2,Mateo Viera,3,False
+lduquito,2026-07-05,1000009003,CSD Macará,Nunes,76,-1,1-0,Janner Corozo,3,Jesús Pretell,2,False
+lduquito,2026-07-05,1000009003,CSD Macará,rival,78,1,1-0,Jairo Jiménez,1,José Klinger,3,False
+lduquito,2026-07-05,1000009003,CSD Macará,rival,90,1,1-0,Jordán Mohor,2,Luis Ayala,1,False
+lduquito,2026-07-05,1000009003,CSD Macará,rival,90,1,1-0,Leonar Espinoza,2,Denilson Bolaños,1,False
+lduquito,2026-07-12,1000009016,Libertad,rival,46,0,0-0,Cristhian Valencia,2,Johan Estacio,2,False
+lduquito,2026-07-12,1000009016,Libertad,Nunes,46,0,0-0,Ricardo Adé,1,Luis Segovia,1,False
+lduquito,2026-07-12,1000009016,Libertad,rival,63,0,0-0,Dany Coronel,3,Antony Chére,3,False
+lduquito,2026-07-12,1000009016,Libertad,rival,68,0,0-0,Carlos Orejuela,2,Vilington Branda,3,False
+lduquito,2026-07-12,1000009016,Libertad,rival,69,0,0-0,Yermán Quiñonez,1,Jawer Guisamano,1,False
+lduquito,2026-07-12,1000009016,Libertad,Nunes,72,0,0-0,Ruddy Mina,2,José Carabalí,2,False
+lduquito,2026-07-12,1000009016,Libertad,Nunes,72,0,0-0,Alexander Alvarado,2,Iván Zambrano,2,False
+lduquito,2026-07-12,1000009016,Libertad,rival,82,0,0-0,Xavier Pineda,2,Jostin Bravo,2,False
+lduquito,2026-07-12,1000009016,Libertad,Nunes,85,0,0-0,Cristian Tobar,2,Rodney Redes,2,False
+lduquito,2026-07-12,1000009016,Libertad,Nunes,85,0,0-0,Edison Gómez,2,Jesús Pretell,2,False
+lduquito,2026-07-15,1000009019,Universidad Católica,Nunes,46,0,0-0,Richard Mina,1,Gian Allala,1,False
+lduquito,2026-07-15,1000009019,Universidad Católica,Nunes,66,-1,1-0,Josué Cuero,1,José Carabalí,2,False
+lduquito,2026-07-15,1000009019,Universidad Católica,Nunes,66,-1,1-0,Michael Estrada,3,Deyverson,3,False
+lduquito,2026-07-15,1000009019,Universidad Católica,Nunes,74,-1,1-0,Iván Zambrano,2,Jesús Pretell,2,False
+lduquito,2026-07-15,1000009019,Universidad Católica,Nunes,81,-1,1-0,Cristian Tobar,2,Rodney Redes,3,False
+lduquito,2026-07-15,1000009019,Universidad Católica,rival,90,1,1-0,Byron Palacios,3,José Fajardo,3,False
+lduquito,2026-07-15,1000009019,Universidad Católica,rival,90,1,1-0,Jeysinio Chalá,2,Mauricio Alonso,3,False
+lduquito,2026-07-15,1000009019,Universidad Católica,rival,90,1,1-0,Jerónimo Cacciabue,2,Facundo Martínez,2,False
+lduquito,2026-07-15,1000009019,Universidad Católica,rival,90,1,1-0,Saenddy Yánez,3,Azarías Londoño,3,False
+ucatolica,2024-03-30,4402577,Huachipato,Nunes,31,0,0-0,Alexander Aravena,3,Clemente Montes,3,False
+ucatolica,2024-03-30,4402577,Huachipato,Nunes,63,0,0-0,Gonzalo Tapia,3,Cristian Cuevas,2,False
+ucatolica,2024-03-30,4402577,Huachipato,Nunes,63,0,0-0,Alfonso Parot,1,Eugenio Mena,1,False
+ucatolica,2024-03-30,4402577,Huachipato,Nunes,77,0,0-0,Lucas Menossi,2,Carlos Agustin Farias,2,False
+ucatolica,2024-03-30,4402577,Huachipato,rival,78,0,0-0,Carlos Villanueva,2,Cris Martinez,3,False
+ucatolica,2024-03-30,4402577,Huachipato,rival,78,0,0-0,Claudio Torres,3,Santiago Silva,2,False
+ucatolica,2024-03-30,4402577,Huachipato,rival,78,0,0-0,Renzo Malanca,1,Imanol Gonzalez,1,False
+ucatolica,2024-03-30,4402577,Huachipato,rival,82,0,0-0,Sebastian Saez,3,Maximiliano Rodriguez,3,False
+ucatolica,2024-03-30,4402577,Huachipato,rival,90,0,0-0,Joaquin Gutierrez,1,Leandro Diaz,1,False
+ucatolica,2024-04-06,4402620,Cobresal,rival,46,-2,2-0,Cristhofer Mesias,2,Jens Buss,1,False
+ucatolica,2024-04-06,4402620,Cobresal,rival,46,-2,2-0,Franco Garcia,3,Oliver Ramis,1,False
+ucatolica,2024-04-06,4402620,Cobresal,rival,46,-2,2-0,Gaston Lezcano,3,Leonardo Valencia,2,False
+ucatolica,2024-04-06,4402620,Cobresal,Nunes,59,2,2-0,Clemente Montes,3,Gonzalo Tapia,3,False
+ucatolica,2024-04-06,4402620,Cobresal,Nunes,59,2,2-0,Cristian Cuevas,2,Alexander Aravena,3,False
+ucatolica,2024-04-06,4402620,Cobresal,rival,70,-2,2-0,Julio Castro,3,Diego Coelho,3,False
+ucatolica,2024-04-06,4402620,Cobresal,Nunes,70,2,2-0,Nicolas Castillo,3,Cesar Pinares,2,False
+ucatolica,2024-04-06,4402620,Cobresal,Nunes,70,2,2-0,Joaquin Torres,2,Fernando Zampedri,3,False
+ucatolica,2024-04-06,4402620,Cobresal,rival,70,-2,2-0,Franco Lobos,3,Cesar Munder,3,False
+ucatolica,2024-04-06,4402620,Cobresal,Nunes,89,2,2-0,Bryan Gonzalez,2,Carlos Agustin Farias,2,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,Nunes,64,0,2-2,Cristian Cuevas,2,Alexander Aravena,3,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,Nunes,73,0,2-2,Clemente Montes,3,Fernando Zampedri,3,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,Nunes,73,0,2-2,Alfred Canales,2,Lucas Menossi,2,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,Nunes,73,0,2-2,Alfonso Parot,1,Gonzalo Tapia,3,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,Nunes,84,0,2-2,Nicolas Castillo,3,Cesar Pinares,2,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,rival,86,0,2-2,Alvaro Delgado,3,Joaquin Moya,2,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,rival,86,0,2-2,Alvaro Ramos,3,César González,3,False
+ucatolica,2024-04-13,4402625,Deportes Iquique,rival,89,0,2-2,Alonso Lopez,1,Hans Salinas,1,False
+ucatolica,2024-04-20,4402634,Colo Colo,rival,39,1,0-1,Emiliano Amor,1,Maximiliano Falcon,1,False
+ucatolica,2024-04-20,4402634,Colo Colo,Nunes,46,-1,0-1,Joaquin Torres,2,Lucas Menossi,2,False
+ucatolica,2024-04-20,4402634,Colo Colo,Nunes,46,-1,0-1,Cristian Cuevas,2,Alfonso Parot,1,False
+ucatolica,2024-04-20,4402634,Colo Colo,rival,52,1,0-1,Carlos Palacios,2,Arturo Vidal,2,False
+ucatolica,2024-04-20,4402634,Colo Colo,rival,53,1,0-1,Cristian Zavala,3,Marcos Bolados,3,False
+ucatolica,2024-04-20,4402634,Colo Colo,Nunes,64,-1,0-1,Clemente Montes,3,Alexander Aravena,3,False
+ucatolica,2024-04-20,4402634,Colo Colo,Nunes,72,-1,0-1,Nicolas Castillo,3,Aaron Astudillo,1,False
+ucatolica,2024-04-20,4402634,Colo Colo,rival,77,1,0-1,Damian Pizarro,3,Guillermo Paiva,3,False
+ucatolica,2024-04-20,4402634,Colo Colo,rival,77,1,0-1,Gonzalo Castellani,2,Leonardo Gil,2,False
+ucatolica,2024-04-20,4402634,Colo Colo,Nunes,82,-1,0-1,Jorge Ortiz,1,Gonzalo Tapia,3,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,Nunes,46,0,0-0,Lucas Menossi,2,Joaquin Torres,2,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,Nunes,58,0,0-0,Alexander Aravena,3,Clemente Montes,3,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,Nunes,58,0,0-0,Fernando Zampedri,3,Nicolas Castillo,3,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,rival,69,0,0-0,Yerko Gonzalez,2,Bryan Soto,2,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,rival,69,0,0-0,Juan Gaete,3,Isaac Diaz,3,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,Nunes,72,0,0-0,Cristian Cuevas,2,Cesar Pinares,2,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,rival,81,-1,0-1,Leonardo Pais,3,Byron Nieto,1,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,rival,81,-1,0-1,Tobias Figueroa,3,Maximiliano Quinteros,3,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,rival,83,-1,0-1,Franco Torres,3,Alvaro Cazula,1,False
+ucatolica,2024-04-27,4402602,Deportes Copiapo,Nunes,85,1,0-1,Alfonso Parot,1,Alfred Canales,2,False
+ucatolica,2024-05-04,4402610,Union Espanola,Nunes,46,0,0-0,Clemente Montes,3,Bryan Gonzalez,2,False
+ucatolica,2024-05-04,4402610,Union Espanola,rival,46,0,0-0,Luis Pavez,1,Bastian Yanez,3,False
+ucatolica,2024-05-04,4402610,Union Espanola,rival,60,-1,0-1,Bruno Jauregui,2,Fernando Ovelar,3,False
+ucatolica,2024-05-04,4402610,Union Espanola,rival,60,-1,0-1,Gabriel Norambuena,1,Luis Pavez,1,False
+ucatolica,2024-05-04,4402610,Union Espanola,rival,73,-2,0-2,Valentin Adamo,3,Franco Frias,3,False
+ucatolica,2024-05-04,4402610,Union Espanola,Nunes,73,2,0-2,Jorge Ortiz,1,Gonzalo Tapia,3,False
+ucatolica,2024-05-04,4402610,Union Espanola,rival,86,-2,0-2,Bryan Carvallo,2,Ignacio Nunez,2,False
+ucatolica,2024-05-04,4402610,Union Espanola,Nunes,87,2,0-2,Alfred Canales,2,Cesar Pinares,2,False
+ucatolica,2024-05-04,4402610,Union Espanola,Nunes,90,1,1-2,Cristian Cuevas,2,Alexander Aravena,3,False
+ucatolica,2024-05-04,4402610,Union Espanola,Nunes,90,1,1-2,Alfonso Parot,1,Eugenio Mena,1,False
+ucatolica,2024-05-11,4402677,O'Higgins,Nunes,46,2,3-1,Alfred Canales,2,Bryan Gonzalez,2,False
+ucatolica,2024-05-11,4402677,O'Higgins,rival,55,-2,3-1,Felipe Ogaz,2,Pedro Navarro,1,False
+ucatolica,2024-05-11,4402677,O'Higgins,rival,55,-2,3-1,Arnaldo Castillo,3,Yerko Leiva Lazo,2,False
+ucatolica,2024-05-11,4402677,O'Higgins,Nunes,65,2,3-1,Cristian Cuevas,2,Eugenio Mena,1,False
+ucatolica,2024-05-11,4402677,O'Higgins,Nunes,65,2,3-1,Joaquin Torres,3,Lucas Menossi,2,False
+ucatolica,2024-05-11,4402677,O'Higgins,rival,65,-2,3-1,Diego Buonanotte,2,Simon Contreras,1,False
+ucatolica,2024-05-11,4402677,O'Higgins,rival,76,-2,3-1,Octavio Bianchi,3,Esteban Calderon,3,False
+ucatolica,2024-05-11,4402677,O'Higgins,Nunes,79,2,3-1,Clemente Montes,3,Gonzalo Tapia,3,False
+ucatolica,2024-05-11,4402677,O'Higgins,Nunes,90,1,3-2,Alfonso Parot,1,Alexander Aravena,3,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,rival,64,-1,1-2,Luciano Pons,3,David Bascur,1,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,Nunes,69,1,1-2,Lucas Menossi,2,Carlos Agustin Farias,2,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,rival,76,-1,1-2,Matias Sepulveda,2,Israel Poblete,2,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,Nunes,80,1,1-2,Clemente Montes,3,Gonzalo Tapia,3,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,rival,84,-1,1-2,Federico Mateos,2,Maximiliano Guerrero,3,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,Nunes,90,1,1-2,Guillermo Soto,1,Cristian Cuevas,2,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,Nunes,90,1,1-2,Nicolas Castillo,3,Fernando Zampedri,3,False
+ucatolica,2024-05-18,4402668,Universidad de Chile,Nunes,90,1,1-2,Joaquin Torres,2,Alexander Aravena,3,False
+ucatolica,2024-05-25,4402666,Cobreloa,rival,46,0,1-1,Bairon Monroy,3,Lucas Cornejo,2,False
+ucatolica,2024-05-25,4402666,Cobreloa,rival,68,-3,4-1,Nicolas Orrego,3,Juan Leiva,2,False
+ucatolica,2024-05-25,4402666,Cobreloa,rival,68,-3,4-1,Bastian Valdes,3,Cristian Insaurralde,3,False
+ucatolica,2024-05-25,4402666,Cobreloa,Nunes,71,3,4-1,Jorge Ortiz,1,Cristian Cuevas,2,False
+ucatolica,2024-05-25,4402666,Cobreloa,Nunes,71,3,4-1,Clemente Montes,3,Fernando Zampedri,3,False
+ucatolica,2024-05-25,4402666,Cobreloa,Nunes,78,3,4-1,Juan Rossel,3,Gonzalo Tapia,3,False
+ucatolica,2024-05-25,4402666,Cobreloa,rival,80,-3,4-1,Diego González,1,Rodolfo Gonzalez,1,False
+ucatolica,2024-05-25,4402666,Cobreloa,Nunes,85,3,4-1,Joaquin Torres,3,Cesar Pinares,2,False
+ucatolica,2024-05-25,4402666,Cobreloa,Nunes,85,3,4-1,Lucas Menossi,2,Carlos Agustin Farias,2,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,rival,46,2,2-0,Alejandro Maximiliano Camargo,2,Sebastian Galani,2,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,Nunes,46,-2,2-0,Alfred Canales,2,Bryan Gonzalez,2,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,Nunes,46,-2,2-0,Joaquin Torres,3,Lucas Menossi,2,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,rival,70,2,2-0,Juan Cornejo,1,Benjamin Chandia,3,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,Nunes,71,-2,2-0,Bastian Gomez,3,Jorge Ortiz,1,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,rival,75,2,2-0,Alejandro Azocar,3,Cristopher Barrera,3,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,rival,75,2,2-0,Andres Chavez,3,Nicolas Johansen,3,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,Nunes,86,-2,2-0,Aaron Astudillo,1,Guillermo Soto,1,False
+ucatolica,2024-06-02,4402685,Coquimbo Unido,Nunes,86,-2,2-0,Juan Rossel,3,Clemente Montes,3,False
+ucatolica,2024-07-20,4402648,Union La Calera,rival,46,-1,1-0,Mauricio Morales,1,Matias Munoz,2,False
+ucatolica,2024-07-20,4402648,Union La Calera,rival,46,-1,1-0,Pablo Parra,2,Renato Huerta,3,False
+ucatolica,2024-07-20,4402648,Union La Calera,Nunes,46,1,1-0,Fernando Zuqui,2,Alfred Canales,2,False
+ucatolica,2024-07-20,4402648,Union La Calera,rival,69,-1,1-0,Nahuel Brunet,1,Walter Ponce,2,False
+ucatolica,2024-07-20,4402648,Union La Calera,rival,69,-1,1-0,Emmanuel Gigliotti,3,Axel Encinas,2,False
+ucatolica,2024-07-20,4402648,Union La Calera,Nunes,70,1,1-0,Leenhan Romero,2,Joaquin Torres,2,False
+ucatolica,2024-07-20,4402648,Union La Calera,Nunes,82,2,2-0,Juan Rossel,3,Cristian Cuevas,2,False
+ucatolica,2024-07-20,4402648,Union La Calera,rival,85,-2,2-0,Diego Ulloa,1,Enzo Ferrario,1,False
+ucatolica,2024-07-20,4402648,Union La Calera,rival,85,-2,2-0,Matias Cavalleri,3,Michael Maturana,1,False
+ucatolica,2024-07-20,4402648,Union La Calera,Nunes,90,2,2-0,Aaron Astudillo,1,Fernando Zampedri,3,False
+ucatolica,2024-07-28,4402662,Ñublense,rival,46,-1,0-1,Manuel Rivera,2,Flavio Moya,2,False
+ucatolica,2024-07-28,4402662,Ñublense,rival,57,-1,0-1,Patricio Rubio,3,Gabriel Graciani,2,False
+ucatolica,2024-07-28,4402662,Ñublense,Nunes,71,0,1-1,Alfred Canales,2,Carlos Agustin Farias,2,False
+ucatolica,2024-07-28,4402662,Ñublense,Nunes,71,0,1-1,Joaquin Torres,2,Eugenio Mena,1,False
+ucatolica,2024-07-28,4402662,Ñublense,Nunes,81,0,1-1,Francisco Arancibia,1,Cesar Pinares,2,False
+ucatolica,2024-07-28,4402662,Ñublense,rival,81,0,1-1,Matias Plaza,2,Pedro Sanchez,3,False
+ucatolica,2024-07-28,4402662,Ñublense,rival,86,0,1-1,Carlos Labrin,1,Victor Ismael Sosa,3,False
+ucatolica,2024-07-28,4402662,Ñublense,Nunes,88,0,1-1,Aaron Astudillo,1,Guillermo Soto,1,False
+ucatolica,2024-07-28,4402662,Ñublense,Nunes,88,0,1-1,Juan Rossel,3,Gonzalo Tapia,3,False
+ucatolica,2024-08-03,4402664,Palestino,Nunes,46,0,0-0,Joaquin Torres,2,Cristian Cuevas,2,False
+ucatolica,2024-08-03,4402664,Palestino,Nunes,46,0,0-0,Juan Rossel,3,Gonzalo Tapia,3,False
+ucatolica,2024-08-03,4402664,Palestino,rival,74,0,0-0,Felipe Chamorro,2,Joe Abrigo,2,False
+ucatolica,2024-08-03,4402664,Palestino,Nunes,82,-1,0-1,Francisco Arancibia,2,Carlos Agustin Farias,2,False
+ucatolica,2024-08-03,4402664,Palestino,rival,87,0,1-1,Bryan Vejar,1,Bryan Carrasco,3,False
+ucatolica,2024-08-03,4402664,Palestino,Nunes,90,0,1-1,Alfred Canales,2,Cesar Pinares,2,False
+ucatolica,2024-08-03,4402664,Palestino,rival,90,0,1-1,Pablo Palacio,3,Jonathan Benitez,3,False
+ucatolica,2024-08-11,4402720,Everton CD,rival,13,0,0-0,Alex Ibacache,1,Nicolas Baeza,1,False
+ucatolica,2024-08-11,4402720,Everton CD,rival,46,0,0-0,Joan Cruz,2,Omar Andres Fernandez,3,False
+ucatolica,2024-08-11,4402720,Everton CD,Nunes,71,0,0-0,Francisco Arancibia,2,Guillermo Soto,1,False
+ucatolica,2024-08-11,4402720,Everton CD,Nunes,71,0,0-0,Alfred Canales,2,Carlos Agustin Farias,2,False
+ucatolica,2024-08-11,4402720,Everton CD,rival,74,0,0-0,Sebastian Pereira,1,Alex Ibacache,1,False
+ucatolica,2024-08-11,4402720,Everton CD,Nunes,80,0,0-0,Clemente Montes,3,Cesar Pinares,2,False
+ucatolica,2024-08-11,4402720,Everton CD,Nunes,80,0,0-0,Juan Rossel,3,Gonzalo Tapia,3,False
+ucatolica,2024-08-11,4402720,Everton CD,rival,85,0,0-0,Jonathan dos Santos,3,Federico Martinez,3,False
+ucatolica,2024-08-11,4402720,Everton CD,Nunes,90,0,0-0,Alfonso Parot,1,Cristian Cuevas,2,False
+ucatolica,2024-08-18,4402728,Audax Italiano,Nunes,34,0,0-0,Jader Barbosa,3,Cesar Pinares,2,False
+ucatolica,2024-08-18,4402728,Audax Italiano,Nunes,70,-2,2-0,Francisco Arancibia,2,Cristian Cuevas,2,False
+ucatolica,2024-08-18,4402728,Audax Italiano,rival,76,1,2-1,Alessandro Riep,3,Lautaro Palacios,3,False
+ucatolica,2024-08-18,4402728,Audax Italiano,Nunes,80,-1,2-1,Juan Rossel,3,Alfred Canales,2,False
+ucatolica,2024-08-18,4402728,Audax Italiano,Nunes,80,-1,2-1,Nicolas Castillo,3,Gonzalo Tapia,3,False
+ucatolica,2024-08-18,4402728,Audax Italiano,rival,82,1,2-1,Paolo Guajardo,3,Gonzalo Alvarez,3,False
+ucatolica,2024-08-18,4402728,Audax Italiano,rival,82,1,2-1,Santiago Dittborn,2,Marco Collao,2,False
+ucatolica,2024-08-18,4402728,Audax Italiano,rival,82,1,2-1,Esteban Matus,1,Nicolas Orellana,2,False
+ucatolica,2024-08-18,4402728,Audax Italiano,rival,90,1,2-1,Thomas Rodriguez,3,Ignacio Jeraldino,3,False
+ucatolica,2024-08-25,4402700,Huachipato,rival,46,-2,2-0,Maximiliano Gutierrez,3,Gonzalo Montes,2,False
+ucatolica,2024-08-25,4402700,Huachipato,rival,46,-2,2-0,Claudio Sepulveda,2,Santiago Silva,2,False
+ucatolica,2024-08-25,4402700,Huachipato,Nunes,67,2,2-0,Eugenio Mena,1,Francisco Arancibia,2,False
+ucatolica,2024-08-25,4402700,Huachipato,Nunes,67,2,2-0,Clemente Montes,3,Jader Barbosa,3,False
+ucatolica,2024-08-25,4402700,Huachipato,rival,67,-2,2-0,Mario Briceno,3,Cris Martinez,3,False
+ucatolica,2024-08-25,4402700,Huachipato,rival,67,-2,2-0,Maximiliano Rodriguez,3,Thiago Vecino,3,False
+ucatolica,2024-08-25,4402700,Huachipato,Nunes,83,4,4-0,Nicolas Castillo,3,Fernando Zampedri,3,False
+ucatolica,2024-08-25,4402700,Huachipato,rival,84,-4,4-0,Maicol Leon,1,Joaquin Gutierrez,1,False
+ucatolica,2024-08-25,4402700,Huachipato,Nunes,84,4,4-0,Juan Rossel,3,Cristian Cuevas,2,False
+ucatolica,2024-08-25,4402700,Huachipato,Nunes,89,4,4-0,Guillermo Soto,1,Daniel Gonzalez,1,False
+ucatolica,2024-08-28,4402698,Cobresal,rival,33,1,1-0,Andres Vilches,3,Sergio Carrasco,3,False
+ucatolica,2024-08-28,4402698,Cobresal,rival,46,0,1-1,Franco Bechtholdt,1,Emanuel Hernandez,1,False
+ucatolica,2024-08-28,4402698,Cobresal,Nunes,63,-1,2-1,Francisco Arancibia,2,Clemente Montes,3,False
+ucatolica,2024-08-28,4402698,Cobresal,Nunes,63,-1,2-1,Jader Barbosa,3,Cristian Cuevas,2,False
+ucatolica,2024-08-28,4402698,Cobresal,Nunes,71,-1,2-1,Juan Rossel,3,Carlos Agustin Farias,2,False
+ucatolica,2024-08-28,4402698,Cobresal,Nunes,71,-1,2-1,Bryan Gonzalez,2,Fernando Zampedri,3,False
+ucatolica,2024-08-28,4402698,Cobresal,rival,73,1,2-1,Gaston Lezcano,3,Leonardo Valencia,2,False
+ucatolica,2024-08-28,4402698,Cobresal,Nunes,82,-1,2-1,Nicolas Castillo,3,Guillermo Soto,1,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,Nunes,46,-2,0-2,Bryan Gonzalez,2,Francisco Arancibia,2,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,Nunes,46,-2,0-2,Clemente Montes,3,Cesar Pinares,2,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,Nunes,46,-2,0-2,Eugenio Mena,1,Jader Barbosa,3,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,Nunes,78,0,2-2,Juan Rossel,3,Cristian Cuevas,2,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,rival,79,0,2-2,Joaquin Moya,2,Bryan Carvallo,2,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,rival,80,0,2-2,Rubén Farfán,3,César González,3,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,rival,80,0,2-2,Diego Fernandez,2,Enzo Hoyos,2,False
+ucatolica,2024-08-31,4402703,Deportes Iquique,rival,80,0,2-2,Diego Orellana,2,Dilan Rojas,1,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,Nunes,29,-1,0-1,Alfred Canales,2,Carlos Agustin Farias,2,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,rival,35,1,0-1,Felipe Reynero,3,Juan Gaete,3,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,rival,45,1,0-1,Diego Carrasco,1,Jorge Luis Luna,2,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,Nunes,46,0,1-1,Cristian Cuevas,2,Alfonso Parot,1,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,Nunes,46,0,1-1,Juan Rossel,3,Eugenio Mena,1,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,rival,66,-1,2-1,Martin Araya,3,Franco Torres,3,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,rival,66,-1,2-1,Isaac Diaz,3,Maximiliano Quinteros,3,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,Nunes,71,1,2-1,Francisco Arancibia,2,Leenhan Romero,2,False
+ucatolica,2024-09-25,4402744,Deportes Copiapo,Nunes,77,1,2-1,Gary Kagelmacher,1,Daniel Gonzalez,1,False
+ucatolica,2024-09-29,4402736,Union Espanola,Nunes,55,0,0-0,Jader Barbosa,3,Alfred Canales,2,False
+ucatolica,2024-09-29,4402736,Union Espanola,rival,59,0,0-0,Franco Frias,3,Leandro Benegas,3,False
+ucatolica,2024-09-29,4402736,Union Espanola,Nunes,74,-1,0-1,Bryan Gonzalez,2,Fernando Zampedri,3,False
+ucatolica,2024-09-29,4402736,Union Espanola,Nunes,74,-1,0-1,Guillermo Soto,1,Clemente Montes,3,False
+ucatolica,2024-09-29,4402736,Union Espanola,Nunes,84,-2,0-2,Gary Kagelmacher,1,Daniel Gonzalez,1,False
+ucatolica,2024-09-29,4402736,Union Espanola,Nunes,84,-2,0-2,Juan Rossel,3,Gonzalo Tapia,3,False
+ucatolica,2024-09-29,4402736,Union Espanola,rival,85,2,0-2,Bastian Yanez,3,Pablo Aranguiz,3,False
+ucatolica,2024-09-29,4402736,Union Espanola,rival,85,2,0-2,Ignacio Nunez,2,Diego González,2,False
+ucatolica,2024-09-29,4402736,Union Espanola,rival,85,2,0-2,Nicolas Penailillo,1,Luis Pavez,1,False
+ucatolica,2024-09-29,4402736,Union Espanola,rival,85,2,0-2,Fernando Ovelar,3,Emiliano Vecchio,2,False
+ucatolica,2024-10-03,4402752,Colo Colo,Nunes,59,0,0-0,Clemente Montes,3,Cesar Pinares,2,False
+ucatolica,2024-10-03,4402752,Colo Colo,rival,72,0,0-0,Marcos Bolados,3,Guillermo Paiva,3,False
+ucatolica,2024-10-03,4402752,Colo Colo,Nunes,77,0,0-0,Francisco Arancibia,2,Gonzalo Tapia,3,False
+ucatolica,2024-10-03,4402752,Colo Colo,Nunes,77,0,0-0,Guillermo Soto,1,Bryan Gonzalez,2,False
+ucatolica,2024-10-03,4402752,Colo Colo,Nunes,88,-1,1-0,Jader Barbosa,2,Eugenio Mena,1,False
+ucatolica,2024-10-03,4402752,Colo Colo,Nunes,90,-1,1-0,Juan Rossel,3,Branco Ampuero,1,False
+ucatolica,2024-10-03,4402752,Colo Colo,rival,90,1,1-0,Emiliano Amor,1,Javier Correa,3,False
+ucatolica,2024-10-03,4402752,Colo Colo,rival,90,1,1-0,Cristian Riquelme,1,Erick Wiemberg,1,False
+ucatolica,2024-10-03,4402752,Colo Colo,rival,90,1,1-0,Gonzalo Castellani,2,Arturo Vidal,2,False
+ucatolica,2024-10-03,4402752,Colo Colo,rival,90,1,1-0,Oscar Opazo,1,Carlos Palacios,2,False
+ucatolica,2024-10-06,4402767,O'Higgins,Nunes,32,1,0-1,Alfred Canales,2,Carlos Agustin Farias,2,False
+ucatolica,2024-10-06,4402767,O'Higgins,rival,46,-1,0-1,Bryan Rabello,2,Esteban Calderon,3,False
+ucatolica,2024-10-06,4402767,O'Higgins,rival,58,-2,0-2,Joaquin Montecinos,3,Joaquin Tapia,3,False
+ucatolica,2024-10-06,4402767,O'Higgins,rival,58,-2,0-2,Felipe Faundez,1,Juan Fuentes,2,False
+ucatolica,2024-10-06,4402767,O'Higgins,rival,59,-2,0-2,Carlos Auzqui,2,Diego Buonanotte,2,False
+ucatolica,2024-10-06,4402767,O'Higgins,Nunes,65,2,0-2,Cesar Pinares,2,Clemente Montes,3,False
+ucatolica,2024-10-06,4402767,O'Higgins,Nunes,65,2,0-2,Francisco Arancibia,2,Jader Barbosa,3,False
+ucatolica,2024-10-06,4402767,O'Higgins,rival,72,-2,0-2,Esteban Moreira,3,Camilo Moya,2,False
+ucatolica,2024-10-06,4402767,O'Higgins,Nunes,78,2,0-2,Alfonso Parot,1,Branco Ampuero,1,False
+ucatolica,2024-10-06,4402767,O'Higgins,Nunes,78,2,0-2,Juan Rossel,3,Gonzalo Tapia,3,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,rival,46,-1,1-0,Lucas Assadi,2,Fabricio Formiliano,1,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,rival,59,-1,1-0,Matias Sepulveda,2,Marcelo Morales,1,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,Nunes,71,0,1-1,Clemente Montes,3,Jader Barbosa,2,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,Nunes,71,0,1-1,Cesar Pinares,2,Cristian Cuevas,2,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,rival,84,1,1-2,Israel Poblete,2,Cristian Palacios,3,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,Nunes,84,-1,1-2,Francisco Arancibia,2,Carlos Agustin Farias,2,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,rival,90,1,1-2,Luciano Pons,3,Leandro Fernández,3,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,Nunes,90,-1,1-2,Nicolas Castillo,3,Branco Ampuero,1,False
+ucatolica,2024-10-19,4402753,Universidad de Chile,Nunes,90,-1,1-2,Alfred Canales,2,Fernando Zuqui,2,False
+ucatolica,2024-11-02,4402757,Cobreloa,Nunes,64,0,2-2,Guillermo Soto,1,Cristian Cuevas,2,False
+ucatolica,2024-11-02,4402757,Cobreloa,Nunes,64,0,2-2,Alfred Canales,2,Cesar Pinares,2,False
+ucatolica,2024-11-02,4402757,Cobreloa,Nunes,72,0,2-2,Clemente Montes,3,Juan Rossel,3,False
+ucatolica,2024-11-02,4402757,Cobreloa,rival,87,0,2-2,Lucas Di Maio,3,Javier Parraguez,3,False
+ucatolica,2024-11-02,4402757,Cobreloa,rival,87,0,2-2,Luis Garcia,2,Mauro Brasil,1,False
+ucatolica,2024-11-02,4402757,Cobreloa,Nunes,87,0,2-2,Francisco Arancibia,2,Fernando Zuqui,2,False
+ucatolica,2024-11-02,4402757,Cobreloa,rival,90,0,2-2,Marco Borgnino,2,Tomas Roco,3,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,Nunes,46,-1,0-1,Clemente Montes,3,Daniel Gonzalez,1,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,rival,59,1,0-1,Benjamin Chandia,3,Martin Mundaca,3,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,rival,59,1,0-1,Sebastian Cabrera,1,Jorge Henriquez,2,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,Nunes,60,-1,0-1,Juan Rossel,3,Eugenio Mena,1,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,Nunes,60,-1,0-1,Alfonso Parot,1,Gary Kagelmacher,1,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,rival,67,1,0-1,Alejandro Maximiliano Camargo,2,Alejandro Azocar,3,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,Nunes,75,-2,0-2,Francisco Arancibia,2,Cesar Pinares,2,False
+ucatolica,2024-11-09,4402782,Coquimbo Unido,rival,90,1,1-2,Bruno Cabrera,1,Sebastian Galani,2,False
+ucatolica,2025-02-17,4718876,Audax Italiano,Nunes,46,1,2-1,Diego Valencia,3,Clemente Montes,3,False
+ucatolica,2025-02-17,4718876,Audax Italiano,Nunes,52,1,2-1,Branco Ampuero,1,Gary Medel,1,False
+ucatolica,2025-02-17,4718876,Audax Italiano,Nunes,71,1,2-1,Francisco Arancibia,3,Eduard Bello,3,False
+ucatolica,2025-02-17,4718876,Audax Italiano,Nunes,71,1,2-1,Diego Corral,3,Jader Barbosa,3,False
+ucatolica,2025-02-17,4718876,Audax Italiano,rival,74,-1,2-1,Paolo Guajardo,3,German Guiffrey,1,False
+ucatolica,2025-02-17,4718876,Audax Italiano,rival,74,-1,2-1,Franco Troyansky,3,Lautaro Palacios,3,False
+ucatolica,2025-02-17,4718876,Audax Italiano,rival,74,-1,2-1,Mario Sandoval,2,Gaston Gil Romero,2,False
+ucatolica,2025-02-17,4718876,Audax Italiano,rival,83,-2,3-1,Alessandro Riep,2,Michael Fuentes,3,False
+ucatolica,2025-02-17,4718876,Audax Italiano,rival,83,-2,3-1,Nicolas Orellana,2,Marco Collao,2,False
+ucatolica,2025-02-17,4718876,Audax Italiano,Nunes,90,2,3-1,Dylan Escobar,1,Jhojan Valencia,2,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,rival,46,0,0-0,Cecilio Waterman,3,Matias Zepeda,2,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,Nunes,46,0,0-0,Guillermo Soto,1,Jader Barbosa,3,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,rival,60,0,0-0,Salvador Cordero,2,Benjamin Chandia,3,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,rival,66,1,1-0,Jason Flores,2,Nicolas Johansen,3,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,Nunes,67,-1,1-0,Eduard Bello,3,Carlos Agustin Farias,2,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,Nunes,80,-1,1-0,Diego Valencia,3,Jhojan Valencia,2,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,rival,82,1,1-0,Elvis Hernandez,1,Matias Palavecino,2,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,Nunes,88,-1,1-0,Carlos Arancibia,1,Clemente Montes,3,False
+ucatolica,2025-02-22,4718880,Coquimbo Unido,Nunes,88,-1,1-0,Juan Rossel,3,Cristian Cuevas,2,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,rival,46,-1,1-0,César Fuentes,2,Rubén Farfán,2,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,rival,46,-1,1-0,Steffan Pino,3,Alvaro Ramos,3,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,rival,46,-1,1-0,Edson Puch,3,César González,3,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,rival,46,-1,1-0,Carlos Rodriguez,1,Luis Casanova,1,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,Nunes,46,1,1-0,Carlos Arancibia,1,Cristian Cuevas,2,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,Nunes,46,1,1-0,Alfred Canales,2,Fernando Zuqui,2,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,Nunes,46,1,1-0,Tomas Astaburuaga,1,Branco Ampuero,1,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,Nunes,61,1,1-0,Clemente Montes,3,Juan Rossel,3,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,Nunes,61,1,1-0,Diego Corral,3,Eduard Bello,3,False
+ucatolica,2025-03-01,4718890,Deportes Iquique,rival,77,-1,1-0,Hans Salinas,1,Marcelo Jorquera,1,False
+ucatolica,2025-03-08,4718897,Ñublense,rival,62,-1,0-1,Gonzalo Sosa,3,Pedro Sanchez,3,False
+ucatolica,2025-03-08,4718897,Ñublense,Nunes,71,1,0-1,Juan Rossel,3,Clemente Montes,3,False
+ucatolica,2025-03-08,4718897,Ñublense,Nunes,71,1,0-1,Diego Corral,3,Jader Barbosa,3,False
+ucatolica,2025-03-08,4718897,Ñublense,rival,76,-1,0-1,Federico Mateos,2,Matias Plaza,2,False
+ucatolica,2025-03-08,4718897,Ñublense,rival,76,-1,0-1,Gabriel Graciani,3,Bayron Oyarzo,3,False
+ucatolica,2025-03-08,4718897,Ñublense,rival,83,-1,0-1,Lucas Molina,3,Martin Rodriguez,3,False
+ucatolica,2025-03-08,4718897,Ñublense,Nunes,85,1,0-1,Carlos Agustin Farias,2,Fernando Zuqui,2,False
+ucatolica,2025-03-28,4718913,Union Espanola,rival,46,-1,0-1,Matias Marin,2,Fernando Ovelar,3,False
+ucatolica,2025-03-28,4718913,Union Espanola,rival,46,-1,0-1,Pablo Aranguiz,3,Rodrigo Vásquez,3,False
+ucatolica,2025-03-28,4718913,Union Espanola,Nunes,46,1,0-1,Eduard Bello,3,Jader Barbosa,3,False
+ucatolica,2025-03-28,4718913,Union Espanola,Nunes,68,2,0-2,Daniel Gonzalez,1,Gary Medel,1,False
+ucatolica,2025-03-28,4718913,Union Espanola,Nunes,69,2,0-2,Clemente Montes,3,Jhojan Valencia,2,False
+ucatolica,2025-03-28,4718913,Union Espanola,rival,70,-2,0-2,Gabriel Norambuena,1,Felipe Espinoza,1,False
+ucatolica,2025-03-28,4718913,Union Espanola,rival,70,-2,0-2,Bryan Carvallo,2,Ignacio Nunez,2,False
+ucatolica,2025-03-28,4718913,Union Espanola,Nunes,85,1,1-2,Eugenio Mena,1,Cristian Cuevas,2,False
+ucatolica,2025-03-28,4718913,Union Espanola,Nunes,90,1,1-2,Carlos Agustin Farias,2,Alfred Canales,2,False
+ucatolica,2025-04-12,4718921,Cobresal,rival,46,0,1-1,Aaron Astudillo,1,Cristopher Barrera,1,False
+ucatolica,2025-04-12,4718921,Cobresal,Nunes,48,0,1-1,Jader Barbosa,3,Juan Rossel,3,False
+ucatolica,2025-04-12,4718921,Cobresal,Nunes,49,0,1-1,Jhojan Valencia,2,Carlos Agustin Farias,2,False
+ucatolica,2025-04-12,4718921,Cobresal,rival,73,0,1-1,Juan Gaete,3,Jorge Henriquez,2,False
+ucatolica,2025-04-12,4718921,Cobresal,rival,73,0,1-1,Alejandro Marquez,1,Cristhofer Mesias,2,False
+ucatolica,2025-04-12,4718921,Cobresal,rival,73,0,1-1,Andres Vilches,3,Diego Coelho,3,False
+ucatolica,2025-04-12,4718921,Cobresal,Nunes,75,0,1-1,Clemente Montes,3,Eugenio Mena,1,False
+ucatolica,2025-04-12,4718921,Cobresal,Nunes,75,0,1-1,Diego Valencia,3,Fernando Zampedri,3,False
+ucatolica,2025-04-19,4718933,Deportes Limache,Nunes,30,-1,0-1,Sebastian Arancibia,1,Branco Ampuero,1,False
+ucatolica,2025-04-19,4718933,Deportes Limache,Nunes,46,-1,0-1,Carlos Agustin Farias,2,Jhojan Valencia,2,False
+ucatolica,2025-04-19,4718933,Deportes Limache,Nunes,46,-1,0-1,Alfred Canales,2,Fernando Zuqui,2,False
+ucatolica,2025-04-19,4718933,Deportes Limache,Nunes,46,-1,0-1,Clemente Montes,3,Eugenio Mena,1,False
+ucatolica,2025-04-19,4718933,Deportes Limache,rival,69,1,0-1,Bastian Silva,2,Cesar Pinares,2,False
+ucatolica,2025-04-19,4718933,Deportes Limache,rival,69,1,0-1,Danilo Catalan,2,Misael Llanten,2,False
+ucatolica,2025-04-19,4718933,Deportes Limache,Nunes,72,-1,0-1,Diego Valencia,3,Eduard Bello,3,False
+ucatolica,2025-04-19,4718933,Deportes Limache,rival,76,1,0-1,Paul Charpentier,3,Nelson Da Silva,3,False
+ucatolica,2025-04-19,4718933,Deportes Limache,rival,90,0,1-1,Carlos Morales,1,Daniel Castro,3,False
+ucatolica,2025-04-25,4718939,Everton CD,rival,46,-3,3-0,Juan Delgado,2,Emiliano Ramos,3,False
+ucatolica,2025-04-25,4718939,Everton CD,rival,58,-4,4-0,Joan Cruz,2,Enrique Serje,2,False
+ucatolica,2025-04-25,4718939,Everton CD,rival,58,-4,4-0,Cristian Palacios,3,Ignacio Ramirez,3,False
+ucatolica,2025-04-25,4718939,Everton CD,rival,58,-4,4-0,Matias Campos,3,Raimundo Rebolledo,1,False
+ucatolica,2025-04-25,4718939,Everton CD,Nunes,69,4,4-0,Sebastian Arancibia,1,Daniel Gonzalez,1,False
+ucatolica,2025-04-25,4718939,Everton CD,Nunes,69,4,4-0,Alfred Canales,2,Fernando Zuqui,2,False
+ucatolica,2025-04-25,4718939,Everton CD,Nunes,76,4,4-0,Tomas Astaburuaga,1,Gary Medel,1,False
+ucatolica,2025-04-25,4718939,Everton CD,Nunes,76,4,4-0,Diego Valencia,3,Fernando Zampedri,3,False
+ucatolica,2025-04-25,4718939,Everton CD,rival,78,-4,4-0,Lucas Soto,1,Benjamin Berrios,2,False
+ucatolica,2025-04-25,4718939,Everton CD,Nunes,79,4,4-0,Diego Corral,3,Cristian Cuevas,2,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,Nunes,46,0,0-0,Tomas Astaburuaga,1,Gary Medel,1,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,rival,56,0,0-0,Leandro Fernández,3,Nicolas Guerra,3,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,Nunes,70,0,0-0,Diego Valencia,3,Eugenio Mena,1,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,rival,77,0,0-0,Antonio Diaz,2,Matias Sepulveda,2,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,rival,77,0,0-0,Rodrigo Contreras,3,Lucas Di Yorio,3,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,Nunes,84,0,0-0,Sebastian Arancibia,1,Branco Ampuero,1,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,Nunes,84,0,0-0,Carlos Agustin Farias,2,Fernando Zuqui,2,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,rival,89,0,0-0,Gonzalo Montes,2,Fabian Hormazabal,1,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,rival,90,0,0-0,Maximiliano Guerrero,2,Charles Aránguiz,2,False
+ucatolica,2025-05-03,4718945,Universidad de Chile,Nunes,90,0,0-0,Juan Rossel,3,Clemente Montes,3,False
+ucatolica,2025-05-17,4718954,O'Higgins,Nunes,63,-2,2-0,Alfred Canales,2,Jhojan Valencia,2,False
+ucatolica,2025-05-17,4718954,O'Higgins,Nunes,63,-2,2-0,Diego Corral,3,Cristian Cuevas,2,False
+ucatolica,2025-05-17,4718954,O'Higgins,rival,70,2,2-0,Joaquin Montecinos,3,Rodrigo Godoy,3,False
+ucatolica,2025-05-17,4718954,O'Higgins,Nunes,70,-2,2-0,Juan Rossel,3,Jader Barbosa,3,False
+ucatolica,2025-05-17,4718954,O'Higgins,rival,77,2,2-0,Cristian Morales,1,Felipe Faundez,1,False
+ucatolica,2025-05-17,4718954,O'Higgins,Nunes,79,-2,2-0,Eduard Bello,3,Clemente Montes,3,False
+ucatolica,2025-05-17,4718954,O'Higgins,Nunes,79,-2,2-0,Guillermo Soto,1,Branco Ampuero,1,False
+ucatolica,2025-05-17,4718954,O'Higgins,rival,85,2,2-0,Gabriel Pinto,3,Bryan Rabello,2,False
+ucatolica,2025-05-17,4718954,O'Higgins,rival,85,2,2-0,Arnaldo Castillo,3,Esteban Calderon,3,False
+ucatolica,2025-05-25,4718963,La Serena,Nunes,30,-1,0-1,Alfred Canales,2,Jhojan Valencia,2,False
+ucatolica,2025-05-25,4718963,La Serena,rival,38,1,0-1,Esteban Moreira,3,Angelo Henriquez,3,False
+ucatolica,2025-05-25,4718963,La Serena,Nunes,46,-1,0-1,Eduard Bello,3,Clemente Montes,3,False
+ucatolica,2025-05-25,4718963,La Serena,Nunes,46,-1,0-1,Sebastian Arancibia,1,Daniel Gonzalez,1,False
+ucatolica,2025-05-25,4718963,La Serena,Nunes,47,-1,0-1,Cristian Cuevas,2,Eugenio Mena,1,False
+ucatolica,2025-05-25,4718963,La Serena,Nunes,60,-2,0-2,Jader Barbosa,3,Diego Corral,3,False
+ucatolica,2025-05-25,4718963,La Serena,rival,69,2,0-2,Manuel Rivera,2,Gonzalo Jara,3,False
+ucatolica,2025-05-25,4718963,La Serena,rival,86,3,0-3,Nicolas Ferreyra,1,Lucas Alarcon,1,False
+ucatolica,2025-05-25,4718963,La Serena,rival,87,3,0-3,Cristián Gutiérrez,1,Jeisson Vargas,3,False
+ucatolica,2025-05-25,4718963,La Serena,rival,87,3,0-3,Martin Villarroel,1,Juan Fuentes,2,False

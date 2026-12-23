@@ -58,3 +58,10 @@ Misma v8 con la cancha al 81 %, subtítulos más arriba y el título del inicio 
 ## Finales para publicar
 - `Nunes_INSTAGRAM.mp4` (67.2 s) con `Caption.txt`: la v8 más @catalisisft en el cierre.
 - `Nunes_TIKTOK.mp4` (68.4 s) con `Caption_TikTok.txt`: el cierre invita a ver el especial en Instagram.
+
+## ¿Arriesga cuando va ganando? (23-dic-2026)
+Script y datos: `salida/cambios_ganando.py`, `salida/cambios_nunes.csv`. 79 partidos de liga (43 LDU, 36 U. Católica), FotMob; sin copas. Línea según el puesto habitual del jugador, que no siempre es donde jugó.
+- Ganando por 1, del 70' en adelante: 47 cambios en 20 partidos: 34 en la misma línea, 11 más defensivos, 2 más ofensivos. Rivales de esos partidos: 60 cambios en 24 partidos: 37 / 19 / 4.
+- Metió un defensa por un medio o atacante en 9 de 20 partidos; los rivales, en 12 de 24. No hay costumbre de cerrar metiendo un 9.
+- Ejemplo suelto: LDU-Barcelona SC, 17-oct-2025, 2-0 al 67': Pastrán (atacante) por Allala (defensa).
+- La anécdota de Jaime (un 9 en vez de un defensa para cerrar) sigue sin partido identificado: no publicarla como hecho.
