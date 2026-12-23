@@ -158,6 +158,7 @@ def trazo(L, hacer):                                   # líneas con antialias 2
 X2 = lambda p: (p[0]*2, p[1]*2)
 
 PASTO = LISO = NUN = None
+YAVISO, YDATOS = 0, 0                                # con subtítulos: altura fija del aviso y mínima de la fuente
 def cuadro(t):
     global PASTO, LISO, NUN
     if PASTO is None:
@@ -165,13 +166,16 @@ def cuadro(t):
     s, ax, oy = camara(t); A = np.array([[s/SS, 0, ax-s*540], [0, s/SS, Y1-s*Y1-oy]])
     vista = lambda p: cv2.warpAffine(p, A, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT)
     g = vista(PASTO)
+    if s < 1:                                         # al alejar, la orilla se llena con pasto sin líneas
+        m = np.zeros(PASTO.shape[:2], np.uint8); m[3:-3, 3:-3] = 1
+        m = cv2.warpAffine(m, A, (W, H), flags=cv2.INTER_NEAREST)[..., None]; g = np.where(m, g, vista(LISO))
     if oy > 1:                                        # limpia las líneas detrás del texto
         k = np.clip((445-np.arange(H))/45, 0, 1)*min(1, oy/60); g = (g*(1-k[:, None, None])+vista(LISO)*k[:, None, None]).astype(np.uint8)
     L = Image.fromarray(g).convert('RGBA')
     v = sale((t-3.5)/.4)
     if v > .01:
         for x, y in (('Movimientos ilustrativos', 0), ('Datos: FotMob' if t < 60.8 else 'Once: Milenio y Telediario', 1)):
-            im = titulo(x, '700-normal', 27, (222,242,216), 0); pega(L, im, (17+im.width/2, 1063-im.width/2)[y], min(1862, Y1+s*(Y0-Y1)-oy+34), v)
+            im = titulo(x, '700-normal', 27, (222,242,216), 0); pega(L, im, (17+im.width/2, 1063-im.width/2)[y], (YAVISO or min(1862, Y1+s*(Y0-Y1)-oy+34)) if y == 0 else max(YDATOS, min(1862, Y1+s*(Y0-Y1)-oy+34)), v)
     esc = lambda y: (.93+.12*(105-y)/105)*(1+.55*(s-1))
     def lineas(d):
         for a, b, (x0, y0, x1, y1) in ZONA:
