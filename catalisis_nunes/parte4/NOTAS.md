@@ -32,3 +32,4 @@ Jaime pidió la explicación igual que la del Como y sin jugadas de LDU. Fases: 
 - Descrito por prensa, leído en resúmenes del buscador: presión alta y tras pérdida, laterales al ataque (365Scores, Telemundo, Tabasco Hoy), volante como tercero en Botafogo (botafogohoje.com.br).
 - Supuesto nuestro, sin fuente: los movimientos exactos, las marcas de la presión contra la banda, los extremos por dentro, el pase al mediapunta y la jugada por banda. Por eso dice "Movimientos ilustrativos" todo el video.
 - La voz del video del Como no se pudo transcribir; se siguieron sus escenas y rótulos.
+- Corrección: la voz del video del Como sí se transcribió después (faster-whisper small.en). `GUION_v3.md` sigue su lógica: qué hace el equipo, qué provoca en el rival y qué espacio se abre.
