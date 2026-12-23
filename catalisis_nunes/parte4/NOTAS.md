@@ -65,3 +65,5 @@ Script y datos: `salida/cambios_ganando.py`, `salida/cambios_nunes.csv`. 79 part
 - Metió un defensa por un medio o atacante en 9 de 20 partidos; los rivales, en 12 de 24. No hay costumbre de cerrar metiendo un 9.
 - Ejemplo suelto: LDU-Barcelona SC, 17-oct-2025, 2-0 al 67': Pastrán (atacante) por Allala (defensa).
 - La anécdota de Jaime (un 9 en vez de un defensa para cerrar) sigue sin partido identificado: no publicarla como hecho.
+- Copa de Brasil 2019, final de vuelta, Inter 1-2 Athletico (global 1-3): con 1-1 y global a favor 2-1, al 67' Cirino por Marco Ruben (delantero por delantero); al 60' Madson por Khellven (lateral por lateral); al 83' Lucho por Cittadini (medio por medio). No metió un defensa de más. Cirino dio el pase del gol de Rony al 90+6. Fuente: Wikipedia, "2019 Copa do Brasil finals"; jugada: SI. SÍ se puede usar.
+- Libertadores 2023, Cristal 5-1 Nacional (PAR), ida 0-2: al descanso, 0-0, Ávila por Sosa y Távara por Pretell; Ávila metió dos. Al 90', ya 4-1 (global 4-3), Lutiger (defensa) por Brenner (delantero): ahí SÍ cerró con un defensa. Fuentes: Ovación y ESPN, leídas en resúmenes del buscador.
