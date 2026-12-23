@@ -51,3 +51,6 @@ Para rehacerlo: `con_voz.py audio voz.wav` y `cierre.py Nunes_pizarra_v6.mp4 voz
 
 ## Versión 8 (`Nunes_pizarra_v8.mp4`, 66.8 s): la que se publica
 Cierre minimalista: el balón llena la pantalla, el logo se dibuja solo sobre fondo liso y el gato parpadea una vez. Sin luces, chispas, destellos, sacudida ni golpe. Solo queda un soplido suave del balón. Preferencia de Jaime para los cierres: menos es más.
+
+## Versión para TikTok (`Nunes_pizarra_v8_tiktok.mp4`, `Caption_TikTok.txt`)
+Misma v8 con la cancha al 81 %, subtítulos más arriba y el título del inicio arriba, para librar la descripción y los botones de TikTok. Se genera con `TIKTOK=1 python3 con_voz.py ...`. Las zonas que tapa TikTok son aproximadas: hay que verlas en la vista previa.

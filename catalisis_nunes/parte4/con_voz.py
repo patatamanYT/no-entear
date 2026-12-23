@@ -1,6 +1,6 @@
 """Une la voz de Jaime con pizarra3: el video se acomoda al ritmo de la voz. Escenas y textos son los de la versión 3.
 Uso: python3 con_voz.py audio salida.wav | parte 0..3 salida.mp4 | cuadro t1 t2 ... salida.png (tiempos del video final)"""
-import sys, subprocess, numpy as np
+import os, sys, subprocess, numpy as np
 from scipy.interpolate import PchipInterpolator
 INI = .35                                             # recorte del silencio inicial de la grabación
 PAUSA = [(9.57,.4), (22.85,1.0), (29.85,.5), (45.8,.5)]   # (segundo de la grabación, silencio que se agrega)
@@ -21,7 +21,8 @@ SUB = [(.5,2.18,'Así juegan los equipos de'), (2.0,3.5,'Tiago Nunes, en un minu
   (30.3,31.1,'El extremo atrae,'), (31.54,32.7,'el lateral pasa por fuera'), (33.0,34.7,'y al área llega el otro extremo.'), (35.2,36.85,'Por eso anotan tanto los de arriba.'), (37.6,40.1,'Sin balón, presiona desde la salida rival.'),
   (40.62,42.5,'La idea es llevarlo a la banda,'), (42.86,43.8,'dejarlo sin opciones'), (44.2,45.1,'y robar arriba.'), (45.95,48.4,'Si la pierde, los más cercanos van por ella.'), (48.9,49.65,'¿Y el riesgo?'), (49.9,52.35,'Si lo superan, queda mucho campo atrás.'),
   (53.25,55.5,'Con Tigres ya empezó con el 4-2-3-1.'), (56.15,57.9,'El 9 de enero, contra Santos,'), (58.3,59.6,'veremos cuánto se parece.')]
-YSUB = 1572
+TT = bool(os.environ.get('TIKTOK'))                    # TIKTOK=1: cancha más chica y subtítulos más arriba
+YSUB, ZC, YDAT = (1462, .81, 1535) if TT else (1572, .9, 1645)
 _s = {}
 def placa(P, x):
     if x not in _s:
@@ -34,7 +35,7 @@ def cuadro(P, t):
     for k, (a, b, x) in enumerate(SUB):
         i, f = sal(a)-.06, min(sal(b)+.3, sal(SUB[k+1][0])-.06 if k+1 < len(SUB) else 99)
         if i <= t < f:
-            L = P.Image.fromarray(g).convert('RGBA'); P.pega(L, placa(P, x), 540, 300 if k < 2 else YSUB, min(1, (t-i)/.1+.2, (f-t)/.08+.2)); g = np.array(L.convert('RGB'))
+            L = P.Image.fromarray(g).convert('RGBA'); P.pega(L, placa(P, x), 540, 300 if k < 2 and not TT else YSUB, min(1, (t-i)/.1+.2, (f-t)/.08+.2)); g = np.array(L.convert('RGB'))
     return g
 def audio(out):
     sr = 48000
@@ -54,6 +55,6 @@ if __name__ == '__main__':
     if sys.argv[1] == 'mapa':
         t = np.arange(0, FIN, .1); v = np.gradient(mapa(t), t); print('fin', round(FIN,2), 'velocidad', v.min().round(2), v.max().round(2)); print([(round(float(x),1), round(float(y),1)) for x, y in zip(t, v) if y > 1.75]); sys.exit()
     import pizarra3 as P
-    P.YAVISO, P.YDATOS = 446, 1645
-    _cam = P.camara; P.camara = lambda t: (lambda s, ax, oy: (s*.9, ax, oy*.9))(*_cam(t))   # cancha al 90 % para dejar lugar a los subtítulos
+    P.ARRIBA = TT; P.YAVISO, P.YDATOS = 446, YDAT
+    _cam = P.camara; P.camara = lambda t: (lambda s, ax, oy: (s*ZC, ax, oy*ZC))(*_cam(t))   # cancha al 90 % para dejar lugar a los subtítulos
     P.principal(sys.argv, lambda t: cuadro(P, t), FIN)

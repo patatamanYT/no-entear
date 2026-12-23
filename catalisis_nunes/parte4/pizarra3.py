@@ -158,6 +158,7 @@ def trazo(L, hacer):                                   # líneas con antialias 2
 X2 = lambda p: (p[0]*2, p[1]*2)
 
 PASTO = LISO = NUN = None
+ARRIBA = False                                       # TikTok: título del inicio arriba y al centro
 YAVISO, YDATOS = 0, 0                                # con subtítulos: altura fija del aviso y mínima de la fuente
 def cuadro(t):
     global PASTO, LISO, NUN
@@ -232,7 +233,7 @@ def cuadro(t):
     if e > .001 or t < 3.7:
         pega(L, NUN, NUN.width/2-95-620*(1-e), 800+NUN.height/2+18*(1-min(1, t/3.2)), min(1, max(0, e*3)))
         for k, (x, c, fz, y) in enumerate((('LA PIZARRA DE', ORO, 92, 1560), ('TIAGO NUNES', BLANCO, 124, 1660))):
-            q = sale((t-.6-.14*k)/.5)-suave((t-3.0-.06*k)/.4); im = titulo(x, '800-italic', fz, c, 0); pega(L, im, 1062-im.width/2+30+90*(1-q), y, max(0, q))
+            q = sale((t-.6-.14*k)/.5)-suave((t-3.0-.06*k)/.4); im = titulo(x, '800-italic', fz, c, 0); pega(L, im, (540 if ARRIBA else 1062-im.width/2+30)+90*(1-q), (250, 358)[k] if ARRIBA else y, max(0, q))
     return np.array(L.convert('RGB'))
 
 def principal(argv, cuadro=cuadro, FIN=FIN):

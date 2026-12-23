@@ -3,7 +3,7 @@ Uso: python3 cierre.py muestra salida.png | python3 cierre.py entrada.mp4 voz.wa
 import sys, subprocess, cv2, numpy as np
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS, INI, FIN = 1080, 1920, 30, 62.2, 66.8       # el cierre entra cuando la voz ya terminó (61.7 s)
+W, H, FPS, INI, FIN = 1080, 1920, 30, 62.2, 67.2       # el cierre entra cuando la voz ya terminó (61.7 s)
 BG, CREMA, VERDE = np.float32((0,30,24)), np.float32((248,243,232)), np.float32((92,206,110))
 CX, CY, S = 540, 850, 740                              # centro del logo y tamaño
 lim = lambda u: min(1, max(0, u)); sale = lambda u: 1-(1-lim(u))**4; entra = lambda u: lim(u)**3; suave = lambda u: lim(u)**2*(3-2*lim(u))
@@ -68,9 +68,9 @@ def balon(C, t):
     col = (CREMA*(1-osc))*luz+BG*osc; a = np.clip((1-np.sqrt(d))*R/k+.5, 0, 1)[..., None]
     if u >= 1: C[:] = BG; return
     so = np.clip(1-np.hypot(X, Y-.12)/1.25, 0, 1)[..., None]*.55; q = np.concatenate([col*a, a, so], -1).astype(np.float32); q = cv2.resize(q, (W, H)); C *= (1-q[..., 4:]*(1-q[..., 3:4])); C *= 1-q[..., 3:4]; C += q[..., :3]
-def lema():
-    f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', 54); w = int(f.getlength('futbol explicado con datos'))+8; im = Image.new('L', (w, 76)); ImageDraw.Draw(im).text((4, 56), 'futbol explicado con datos', font=f, fill=255, anchor='ls'); return np.array(im)/255.
-LEMA = lema()
+def renglon(x, f, fz):
+    f = ImageFont.truetype('/usr/share/fonts/opentype/inter/'+f, fz); im = Image.new('L', (int(f.getlength(x))+8, int(fz*1.42))); ImageDraw.Draw(im).text((4, int(fz*1.04)), x, font=f, fill=255, anchor='ls'); return np.array(im)/255.
+RENGLONES = ((renglon('futbol explicado con datos', 'Inter-SemiBold.otf', 54), 1300, CREMA, 2.35), (renglon('@catalisisft', 'Inter-Medium.otf', 46), 1398, VERDE, 2.6))
 def cierre(g, t):
     t -= INI
     if t < VUELO:
@@ -79,9 +79,10 @@ def cierre(g, t):
         return np.clip(C, 0, 255).astype(np.uint8)
     A, G = trazos(t); C = np.tile(BG, (H, W, 1))
     C = C*(1-A[..., None])+CREMA*A[..., None]; C = C*(1-G[..., None])+VERDE*G[..., None]
-    u = sale((t-2.35)/.6)
-    if u > 0:
-        h, w = LEMA.shape; d = int(h*(1-u)); m = np.zeros_like(LEMA); m[d:] = LEMA[:h-d]; y, x = 1310, (W-w)//2; C[y:y+h, x:x+w] = C[y:y+h, x:x+w]*(1-m[..., None])+CREMA*m[..., None]
+    for m0, y, c, t0 in RENGLONES:
+        u = sale((t-t0)/.6)
+        if u > 0:
+            h, w = m0.shape; d = int(h*(1-u)); m = np.zeros_like(m0); m[d:] = m0[:h-d]; x = (W-w)//2; C[y:y+h, x:x+w] = C[y:y+h, x:x+w]*(1-m[..., None])+c*m[..., None]
     return np.clip(C, 0, 255).astype(np.uint8)
 def sonido(voz):
     """Agrega al final un soplido suave, el del balón. La voz no se toca."""
