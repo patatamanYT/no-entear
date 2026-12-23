@@ -4,28 +4,43 @@ ARG = sys.argv[1:]; sys.argv = [sys.argv[0], '0']      # carga las piezas de lam
 exec(open('valiente/laminas.py').read().split('# 2. La historia')[0])
 import numpy as np
 from matplotlib import font_manager as fm
-from PIL import ImageFont
+from PIL import ImageFont, ImageFilter
 SOLO = []
 W_, H_ = 1080, 1350
 
 
-def capa(txt, x0, x1, y, alto=1.0, junta=0.05):
-    """Máscara del texto de x0 a x1 (base en y): letra gruesa y junta; alto la estira un poco hacia arriba."""
-    ruta = fm.findfont(fm.FontProperties(family=plt.rcParams['font.family'], weight='black'))
-    f = ImageFont.truetype(ruta, 1000); av = [f.getlength(c) - junta * 1000 for c in txt]
-    g = Image.new('L', (int(sum(av)) + 300, 1500), 0); x = 100
-    for c, a in zip(txt, av):
-        t = Image.new('L', g.size, 0); ImageDraw.Draw(t).text((x, 1100), c, font=f, fill=255, anchor='ls'); g = ImageChops.lighter(g, t); x += a
-    b = g.getbbox(); e = (x1 - x0) / (b[2] - b[0]); g = g.crop((b[0], b[1], b[2], b[3])).resize((x1 - x0, round((b[3] - b[1]) * e * alto)), Image.LANCZOS)
+def capa(txt, x0, x1, y, junta=0.045):
+    """Máscara del texto de x0 a x1 (base en y), sin deformar la letra."""
+    f = ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', 1000); g = Image.new('L', (6000, 1500), 0); x = 100
+    for c in txt:
+        t = Image.new('L', g.size, 0); ImageDraw.Draw(t).text((x, 1100), c, font=f, fill=255, anchor='ls'); g = ImageChops.lighter(g, t); x += int(f.getlength(c) - junta * 1000)
+    g = g.crop(g.getbbox()); g = g.resize((x1 - x0, round(g.height * (x1 - x0) / g.width)), Image.LANCZOS)
     m = Image.new('L', (W_, H_), 0); m.paste(g, (x0, y - g.height)); return m
 
 
-def armar(n, base, masc, clip, ini, dur, crop, caja, eq):
+def dorado(f):
+    """Azul marino en las sombras y oro de Tigres en las luces, con un poco del color real."""
+    v = f.astype(np.float32); l = (v @ np.array([.35, .5, .15], np.float32) / 255)[..., None]
+    k = np.clip((l - .2) / .5, 0, 1); k = k * k * (3 - 2 * k)
+    return (np.array([10, 24, 66], np.float32) * (1 - k) + np.array([250, 170, 10], np.float32) * k) * .86 + np.minimum(v, 225) * .14
+
+
+def recorte(an, al):
+    """Nunes sin la orilla azul del fondo original, con contraste natural."""
+    im = Image.open('parte4/rec/nunes.png').convert('RGBA').crop((0, 0, 763, int(763 * al / an))).resize((an, al), Image.LANCZOS)
+    a = np.asarray(im, np.float32); al_ = im.split()[3].filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.1)); c = a[..., :3]
+    orilla = 1 - np.asarray(im.split()[3].filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(9)), np.float32)[..., None] / 255
+    pelo = (np.arange(al) < 330)[:, None, None]; g = c.mean(-1, keepdims=True); azul = np.clip((c[..., 2:] - c[..., :1]) / 40, 0, 1)
+    c = np.where(pelo, c * (1 - azul) + g * azul, c); c = c * (1 - .12) + c.mean(-1, keepdims=True) * .12
+    return Image.merge('RGBA', (*Image.fromarray(np.clip(c * .97 + 6, 0, 255).astype(np.uint8)).split(), al_))
+
+
+def armar(n, base, masc, clip, ini, dur, crop, caja, eq, tono=None):
     """Pone el video dentro de la máscara. caja = x, y, ancho, alto."""
     x, y, w, h = caja; B = np.asarray(base, np.float32); M = np.asarray(masc, np.float32)[y:y + h, x:x + w, None] / 255
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(ini), '-t', str(dur), '-i', clip, '-vf', f'crop={crop},scale={w}:{h}:flags=lanczos,eq={eq},fps=30', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     def uno(r):
-        o = B.copy(); o[y:y + h, x:x + w] = B[y:y + h, x:x + w] * (1 - M) + np.frombuffer(r, np.uint8).reshape(h, w, 3) * M
+        o = B.copy(); o[y:y + h, x:x + w] = B[y:y + h, x:x + w] * (1 - M) + (tono or (lambda f: f))(np.frombuffer(r, np.uint8).reshape(h, w, 3)) * M
         return o.round().astype(np.uint8)
     nb = w * h * 3
     if len(ARG) > 1:
@@ -37,21 +52,21 @@ def armar(n, base, masc, clip, ini, dur, crop, caja, eq):
 
 
 if ARG[0] == '1':
-    s = V(1); alto = 1.3
-    s.t(X0, 146, '¿Qué puedes esperar de Tiago Nunes?', 36, 'bold', TXT)
-    s.t(X0 - 4, 262, 'Un Tigres', 112, 'heavy')
-    s.t(X0, 850, 'Lo bueno', 44, 'heavy'); s.t(X0, 906, 'y lo que te va', 44, 'heavy'); s.t(X0, 962, 'a hacer sufrir.', 44, 'heavy')
-    s.t(X0, 1080, 'Desliza →', 42, 'heavy')
-    s.t(X0, 1290, 'Video: @eduardoalvarez127', 18.5, c='#7a756c', family=MONO); s.t(X0, 1317, 'Foto: Club Tigres', 18.5, c='#7a756c', family=MONO)
-    base_y = int(300 + 232 * alto); m = capa('valiente', 34, 1046, base_y, alto)
-    yn = base_y - 34; an = 660; al = 1342 - yn; nu = Image.open('parte4/rec/nunes.png').convert('RGBA').crop((0, 0, 763, int(763 * al / an)))
-    s.img(nu, 400, yn, an, al)
+    s = V(1)
+    s.t(X0, 150, '¿Qué puedes esperar de Tiago Nunes?', 34, 'semibold', TXT)
+    s.t(X0 - 4, 268, 'Un Tigres', 116, 'heavy')
+    s.t(X0, 700, 'Lo bueno y lo que', 34, 'bold'); s.t(X0, 746, 'te va a hacer sufrir.', 34, 'bold')
+    s.t(X0, 826, 'Desliza →', 30, 'semibold', TXT)
+    s.t(X0, 1290, 'Video:', 17, c='#7a756c', family=MONO); s.t(X0, 1290 + 25, '@eduardoalvarez127', 17, c='#7a756c', family=MONO); s.t(X0, 1262, 'Foto: Club Tigres', 17, c='#7a756c', family=MONO)
     s.fin(); base = Image.open(f'{OUT}/01.png').convert('RGB'); os.remove(f'{OUT}/01.png')
-    q = Image.new('L', (W_, H_), 0); q.paste(nu.resize((an, al), Image.LANCZOS).split()[3], (400, yn)); q = ImageChops.invert(q)
-    from PIL import ImageFilter
-    base.paste((17, 17, 22), (0, 0), ImageChops.multiply(m.filter(ImageFilter.MaxFilter(7)), q)); m = ImageChops.multiply(m, q)   # filo negro para que la palabra no se pierda con las banderas blancas
-    x0, y0, x1, y1 = m.getbbox(); w, h = (x1 - x0 + 3) // 2 * 2, (y1 - y0 + 3) // 2 * 2; print((x0, y0, x1, y1))
-    armar(1, base, m, 'valiente/video/aficion.mp4', 29.3, 9, f'900:{int(900 * h / w)}:40:205', (x0, y0, w, h), 'brightness=0.06:contrast=1.12:saturation=1.35:gamma=1.12')
+    m = capa('valiente', 58, 1024, 508); an, xn, yn = 790, 318, 480; al = 1342 - yn; nu = recorte(an, al)
+    marco = mascara(1064, 1334, 18); f = Image.new('L', (W_, H_), 0); f.paste(marco, (8, 8))
+    A = Image.new('L', (W_, H_), 0); A.paste(nu.split()[3], (xn, yn)); A = ImageChops.multiply(A, f)
+    capa_n = Image.new('RGB', (W_, H_)); capa_n.paste(nu.convert('RGB'), (xn, yn)); base.paste(capa_n, (0, 0), A)
+    sombra = np.asarray(A.filter(ImageFilter.GaussianBlur(16)), np.float32)[..., None] / 255 * .55
+    m = ImageChops.multiply(m, ImageChops.invert(A)); x0, y0, x1, y1 = m.getbbox(); w, h = (x1 - x0 + 3) // 2 * 2, (y1 - y0 + 3) // 2 * 2; print((x0, y0, x1, y1))
+    so = sombra[y0:y0 + h, x0:x0 + w]
+    armar(1, base, m, 'valiente/video/aficion.mp4', 29.3, 9, f'800:{int(800 * h / w)}:90:225', (x0, y0, w, h), 'contrast=1.05', lambda f: dorado(f) * (1 - so))
 else:
     s = V(9)
     s.tit('Los Tigres', 'siempre volvemos', 190, 104)
