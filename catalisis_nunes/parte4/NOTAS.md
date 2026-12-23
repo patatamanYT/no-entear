@@ -33,3 +33,6 @@ Jaime pidió la explicación igual que la del Como y sin jugadas de LDU. Fases: 
 - Supuesto nuestro, sin fuente: los movimientos exactos, las marcas de la presión contra la banda, los extremos por dentro, el pase al mediapunta y la jugada por banda. Por eso dice "Movimientos ilustrativos" todo el video.
 - La voz del video del Como no se pudo transcribir; se siguieron sus escenas y rótulos.
 - Corrección: la voz del video del Como sí se transcribió después (faster-whisper small.en). `GUION_v3.md` sigue su lógica: qué hace el equipo, qué provoca en el rival y qué espacio se abre.
+
+## Versión 4, con la voz de Jaime (`con_voz.py`, `Nunes_pizarra_v4_voz.mp4`, 64 s, 23-dic-2026)
+Mismas escenas y textos que la v3; el tiempo de cada escena se acomodó a la voz (tabla `ANCLA`). Se agregaron cuatro pausas cortas (tabla `PAUSA`) y se limpió y niveló el audio. `voz/voz_original.m4a` va sin metadatos.

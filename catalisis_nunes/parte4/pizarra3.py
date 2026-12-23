@@ -231,13 +231,14 @@ def cuadro(t):
             q = sale((t-.6-.14*k)/.5)-suave((t-3.0-.06*k)/.4); im = titulo(x, '800-italic', fz, c, 0); pega(L, im, 1062-im.width/2+30+90*(1-q), y, max(0, q))
     return np.array(L.convert('RGB'))
 
-if __name__ == '__main__':
-    if sys.argv[1] == 'cuadro':
-        ts = [float(x) for x in sys.argv[2:-1]]; c = min(6, len(ts)); g = Image.new('RGB', (c*540, 960*((len(ts)-1)//c+1)))
+def principal(argv, cuadro=cuadro, FIN=FIN):
+    if argv[1] == 'cuadro':
+        ts = [float(x) for x in argv[2:-1]]; c = min(6, len(ts)); g = Image.new('RGB', (c*540, 960*((len(ts)-1)//c+1)))
         for i, t in enumerate(ts): g.paste(Image.fromarray(cuadro(t)).resize((540, 960), Image.LANCZOS), (i%c*540, i//c*960))
-        g.save(sys.argv[-1])
-    elif sys.argv[1] == 'parte':
-        i, sal = int(sys.argv[2]), sys.argv[3]; cv2.setNumThreads(1); N = int(FIN*FPS); a, b = N*i//4, N*(i+1)//4
+        g.save(argv[-1])
+    elif argv[1] == 'parte':
+        i, sal = int(argv[2]), argv[3]; cv2.setNumThreads(1); N = int(FIN*FPS); a, b = N*i//4, N*(i+1)//4
         p = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-threads','1','-preset','fast','-crf','17','-pix_fmt','yuv420p',sal], stdin=subprocess.PIPE)
         for k in range(a, b): p.stdin.write(cuadro(k/FPS).tobytes())
         p.stdin.close(); p.wait()
+if __name__ == '__main__': principal(sys.argv)
