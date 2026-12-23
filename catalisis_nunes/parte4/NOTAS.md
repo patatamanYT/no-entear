@@ -44,5 +44,7 @@ Misma imagen que la v4. Usa la versión de la voz sin ruido que mandó Jaime (`v
 Subtítulos (tabla `SUB` en `con_voz.py`) y cierre con la firma de catálisis (`cierre.py`). La cancha va al 90 % para que quepan. Pasos: `con_voz.py audio`, `con_voz.py parte 0..3`, unir con ffmpeg y `cierre.py entrada salida`.
 El cierre de esta versión usaba la palabra catálisis; lo reemplaza la v7.
 
-## Versión 7 (`Nunes_pizarra_v7.mp4`, 65.6 s): la que se publica
-Igual que la v6, con el logo de catálisis en el cierre (`rec/logo_catalisis.png`, recortado de la captura que mandó Jaime; sirve para otras piezas).
+## Versión 7 (`Nunes_pizarra_v7.mp4`, 67.2 s): la que se publica
+Igual que la v6 hasta el 1:02. Cierre animado con el logo (`cierre.py`, `rec/logo_catalisis.png` recortado de la captura que mandó Jaime): el balón llena la pantalla, el gato cae de golpe, se arma el logo y le brilla el ojo.
+Los dos efectos de sonido del cierre están hechos con código (función `sonido`), sin audio de terceros. La voz no cambia.
+Para rehacerlo: `con_voz.py audio voz.wav` y `cierre.py Nunes_pizarra_v6.mp4 voz.wav salida.mp4`.
