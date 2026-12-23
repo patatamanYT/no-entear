@@ -95,7 +95,7 @@ class Video:
             for q in par:
                 k, s, v = (*q, q[1])[:3]; d = len(v)/15.2+.16; a, b = real.get(k, (t, t+d)); self.T[k] = a; self.sub.append((a, b, s)); t = b+.04
             t += .5
-        self.voz = t-.5; self.fin = t+(1.7 if real else 1.1); self.corte = [0]+[min(self.T[par[0][0]] for par in guion[i:i+1])-.42 for i in range(1, len(guion))]+[1e9]
+        self.voz = t-.5; self.fin = t+({2: 2.3}.get(n, 1.7) if real else 1.1); self.corte = [0]+[min(self.T[par[0][0]] for par in guion[i:i+1])-.42 for i in range(1, len(guion))]+[1e9]
     def cuadro(self, t):
         i = max(k for k in range(len(self.escenas)) if t >= self.corte[k]); D = .5; L = []
         def hoja(j): c = np.empty((H, W, 3), np.float32); c[:] = FONDO; self.escenas[j](c, t, self.T.__getitem__); return c

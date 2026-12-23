@@ -52,11 +52,11 @@ def e5(c, t, T):
             v = (t-T('cinco')-.5-.15*i)/.4; txt(c, str(g), x+80, 830, 100, 'Black', tuple(a+(b-a)*(1-f) for a, b in zip(VERDE if g else GRIS, FONDO)), 'c', v)
     s = T('emi')
     for j, (k, l, dat, q) in enumerate((('emi','Regates exitosos por 90 minutos',(1.73,1.24,2.21),AZUL), ('rem','Tiros por 90 minutos',(1.52,2.92,2.42),NARANJA))):
-        u = (t-T(k)+.1)/.5
+        T1 = T(k)-(.45 if j else 0); u = (t-T1+.1)/.5
         if u <= 0: continue
         y = tarjeta(c, X0, 870+j*254, 880, 240, u); txt(c, l, X0+30, y+48, 36, 'Bold', u=u-.1)
         for i, (n, v) in enumerate(zip(('Emi Gómez','Athletico','Liga de Quito'), dat)):
-            w = (t-T(k)-.15-.1*i)/.6; yy = y+72+i*52; txt(c, n, X0+30, yy+31, 32, 'Bold' if i == 0 else 'Medium', TINTA if i == 0 else SUB, u=w*1.4); barra(c, X0+265, yy+6, 450, 30, v/3, q if i == 0 else GRIS, w); txt(c, f'{v:.2f}', X1-30, yy+33, 40, 'ExtraBold', q if i == 0 else SUB, 'r', w)
+            w = (t-T1-.15-.1*i)/.6; yy = y+72+i*52; txt(c, n, X0+30, yy+31, 32, 'Bold' if i == 0 else 'Medium', TINTA if i == 0 else SUB, u=w*1.4); barra(c, X0+265, yy+6, 450, 30, v/3, q if i == 0 else GRIS, w); txt(c, f'{v:.2f}', X1-30, yy+33, 40, 'ExtraBold', q if i == 0 else SUB, 'r', w)
 def e6(c, t, T):
     s = T('lat'); tit(c, t, s, 'La duda más grande:', 'los laterales', NARANJA, 84); u = (t-s-.2)/.4; txt(c, 'Pases para tiro por 90 minutos', X0, 520, 40, 'SemiBold', SUB, u=u)
     for i, (e, n, v, k) in enumerate((('UANL','Laterales de Tigres',.49,s+.35), ('Athletico','Laterales de Athletico, 2019',1.32,T('que')-.1), ('LDU Quito','Laterales de Liga de Quito, 2025',1.44,T('que')+.45))):
