@@ -49,8 +49,12 @@ Igual que la v6 hasta el 1:02. Cierre animado con el logo (`cierre.py`, `rec/log
 Los dos efectos de sonido del cierre están hechos con código (función `sonido`), sin audio de terceros. La voz no cambia.
 Para rehacerlo: `con_voz.py audio voz.wav` y `cierre.py Nunes_pizarra_v6.mp4 voz.wav salida.mp4`.
 
-## Versión 8 (`Nunes_pizarra_v8.mp4`, 66.8 s): la que se publica
+## Versión 8 (`Nunes_pizarra_v8.mp4`, 66.8 s): reemplazada por los finales de abajo
 Cierre minimalista: el balón llena la pantalla, el logo se dibuja solo sobre fondo liso y el gato parpadea una vez. Sin luces, chispas, destellos, sacudida ni golpe. Solo queda un soplido suave del balón. Preferencia de Jaime para los cierres: menos es más.
 
-## Versión para TikTok (`Nunes_pizarra_v8_tiktok.mp4`, `Caption_TikTok.txt`)
+## Versión para TikTok (`Nunes_TIKTOK.mp4`, 68.4 s, `Caption_TikTok.txt`)
 Misma v8 con la cancha al 81 %, subtítulos más arriba y el título del inicio arriba, para librar la descripción y los botones de TikTok. Se genera con `TIKTOK=1 python3 con_voz.py ...`. Las zonas que tapa TikTok son aproximadas: hay que verlas en la vista previa.
+
+## Finales para publicar
+- `Nunes_INSTAGRAM.mp4` (67.2 s) con `Caption.txt`: la v8 más @catalisisft en el cierre.
+- `Nunes_TIKTOK.mp4` (68.4 s) con `Caption_TikTok.txt`: el cierre invita a ver el especial en Instagram.
