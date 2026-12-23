@@ -6,7 +6,7 @@ G = [[('quien','¿Quién es Tiago Nunes,'), ('nuevo','el nuevo técnico de Tigre
  [('tiempo','Cuando tiene tiempo, le va bien.'), ('largas','En sus etapas largas sacó','En sus etapas largas sacó'), ('ppp','1.7 puntos por partido.','uno punto siete puntos por partido.'), ('cortas','En las cortas, 1.0.','En las cortas, uno.')],
  [('tres','En tres de sus equipos, dos de cada tres goles'), ('arriba','fueron de extremos y delanteros.'), ('tig','En Tigres, 7 de 18,','En Tigres, siete de dieciocho,'), ('ext','y solo dos de los extremos.')],
  [('bueno','Lo bueno: Tigres ya recupera el balón arriba,'), ('como','como lo hacía su Liga de Quito.')],
- [('prob','¿El problema? Un año son unos 34 partidos,','¿El problema? Un año son unos treinta y cuatro partidos,'), ('justo','justo donde empiezan sus buenas etapas.'), ('alcanza','¿Le alcanzará?')]]
+ [('prob','¿El problema?'), ('ano','Un año son unos 34 partidos,','Un año son unos treinta y cuatro partidos,'), ('justo','justo donde empiezan sus buenas etapas.'), ('alcanza','¿Le alcanzará?')]]
 CL = [('Botafogo',5,.80),('Grêmio',7,.29),('Corinthians',8,1.12),('Ceará',20,1.30),('Sporting Cristal',35,1.94),('U. Católica',36,1.61),('LDU Quito',43,1.70),('Athletico',56,1.68)]
 def e1(c, t, T):
     txt(c, '¿Quién es', X0, 340, 112, u=(t+.4)/.5); txt(c, 'Tiago Nunes?', X0, 482, 128, u=(t+.3)/.5, col=AZUL)
@@ -69,8 +69,9 @@ def e6(c, t, T):
     fila(c, 540, 'UANL', 'Tigres, Apertura 2026', 2, 18, VERDE, (t-s-.5)/.6); fila(c, 910, 'LDU Quito', 'Liga de Quito 2025', 2, 16, AZUL, (t-T('como')+.1)/.6)
     txt(c, 'Lugar en su liga. A la derecha, los que más recuperan.', 540, 1306, 30, 'Medium', TENUE, 'c', (t-s-.9)/.4)
 def e7(c, t, T):
-    s = T('prob'); k = T('alcanza'); f = suave((t-k+.1)/.4)
-    txt(c, 'Un año son unos', X0, 332, 92, u=(t-s+.3)/.5); txt(c, '34 partidos', X0, 448, 104, col=NARANJA, u=(t-s-.3)/.5)
+    k = T('alcanza'); f = suave((t-k+.1)/.4); s = T('ano')-.35; v = suave((t-s+.25)/.25)
+    if v < 1: txt(c, '¿El problema?', X0, 332, 92, col=tuple(a+(b-a)*v for a, b in zip(TINTA, FONDO)), u=(t-T('prob')+.3)/.5)
+    txt(c, 'Un año son unos', X0, 332, 92, u=(t-s)/.5); txt(c, '34 partidos', X0, 448, 104, col=NARANJA, u=(t-s-.3)/.5)
     esc = 610/56; x0 = X0+110
     for i, (n, pj, v) in enumerate(reversed(CL)):
         y = 560+i*84; g = pj >= 35; u = (t-s+.05-.06*i)/.7; pega(c, n, X0+42, y+29, 66, u*2)

@@ -95,7 +95,7 @@ class Video:
             for q in par:
                 k, s, v = (*q, q[1])[:3]; d = len(v)/15.2+.16; a, b = real.get(k, (t, t+d)); self.T[k] = a; self.sub.append((a, b, s)); t = b+.04
             t += .5
-        self.voz = t-.5; self.fin = t+1.1; self.corte = [0]+[min(self.T[par[0][0]] for par in guion[i:i+1])-.42 for i in range(1, len(guion))]+[1e9]
+        self.voz = t-.5; self.fin = t+(1.7 if real else 1.1); self.corte = [0]+[min(self.T[par[0][0]] for par in guion[i:i+1])-.42 for i in range(1, len(guion))]+[1e9]
     def cuadro(self, t):
         i = max(k for k in range(len(self.escenas)) if t >= self.corte[k]); D = .5; L = []
         def hoja(j): c = np.empty((H, W, 3), np.float32); c[:] = FONDO; self.escenas[j](c, t, self.T.__getitem__); return c
@@ -121,9 +121,9 @@ def correr(v):
         for i, x in enumerate(q): g.paste(Image.fromarray(x).resize((w, h), Image.LANCZOS), (i%n*w, i//n*h))
         g.save(out); print('dura', round(v.fin, 1), 'cortes', [round(x, 1) for x in v.corte[:-1]]); return
     out = os.path.abspath(a[0]); os.chdir(RAIZ+'/parte4'); sys.path.insert(0, '.'); import cierre as K
-    K.FIN = v.fin+(K.FIN-K.INI); K.INI = v.fin; import wave; mudo, aud = out+'.0.wav', out+'.1.wav'
+    K.FIN = v.fin+(K.FIN-K.INI); K.INI = v.fin; import wave; mudo, aud = out+'.0.wav', out+'.1.wav'; voz = f'{AQUI}/rec/voz_{v.n}.flac'
     for f, d in ((mudo, np.zeros(4800, np.int16)), (aud, None)):
-        w = wave.open(f, 'wb'); w.setparams((1, 2, 48000, 0, 'NONE', '')); w.writeframes((d if d is not None else (K.sonido(mudo)*32767).astype(np.int16)).tobytes()); w.close()
+        w = wave.open(f, 'wb'); w.setparams((1, 2, 48000, 0, 'NONE', '')); w.writeframes((d if d is not None else (K.sonido(voz if os.path.isfile(voz) else mudo)*32767).astype(np.int16)).tobytes()); w.close()
     b = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',aud,'-map','0:v','-map','1:a','-c:v','libx264','-preset','fast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(K.FIN),'-movflags','+faststart',out], stdin=subprocess.PIPE)
     n = round(v.fin*FPS)
     with Pool(4) as p:
