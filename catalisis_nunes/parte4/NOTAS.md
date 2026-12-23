@@ -36,3 +36,6 @@ Jaime pidió la explicación igual que la del Como y sin jugadas de LDU. Fases: 
 
 ## Versión 4, con la voz de Jaime (`con_voz.py`, `Nunes_pizarra_v4_voz.mp4`, 64 s, 23-dic-2026)
 Mismas escenas y textos que la v3; el tiempo de cada escena se acomodó a la voz (tabla `ANCLA`). Se agregaron cuatro pausas cortas (tabla `PAUSA`) y se limpió y niveló el audio. `voz/voz_original.m4a` va sin metadatos.
+
+## Versión 5 (`Nunes_pizarra_v5_voz.mp4`): la que se publica
+Misma imagen que la v4. Usa la versión de la voz sin ruido que mandó Jaime (`voz/voz_mejorada.flac`): es la misma toma, con los mismos tiempos.

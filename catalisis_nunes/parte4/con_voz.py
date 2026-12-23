@@ -16,7 +16,7 @@ _x = [0]+[sal(a) for a, _, _ in ANCLA]+[FIN]; _y = [0]+[b for _, b, _ in ANCLA]+
 mapa = PchipInterpolator(_x, _y)
 def audio(out):
     sr = 48000
-    r = subprocess.run(['ffmpeg','-v','error','-i','voz/voz_original.m4a','-ac','1','-ar',str(sr),'-f','f32le','-'], capture_output=True, check=True).stdout
+    r = subprocess.run(['ffmpeg','-v','error','-i','voz/voz_mejorada.flac','-ac','1','-ar',str(sr),'-f','f32le','-'], capture_output=True, check=True).stdout
     a = np.frombuffer(r, np.float32); c = int(.02*sr); w = np.linspace(0, 1, c)
     cuarto = a[int(29.42*sr):int(30.2*sr)]; cuarto = np.concatenate([cuarto, cuarto[::-1]]*3)   # ruido del mismo cuarto para las pausas
     def une(x, y): return np.concatenate([x[:-c], x[-c:]*(1-w)+y[:c]*w, y[c:]])
@@ -24,7 +24,7 @@ def audio(out):
     for k, (t, p) in enumerate(PAUSA):
         o = une(une(o, cuarto[:int(p*sr)+2*c]), a[int(t*sr):int((PAUSA[k+1][0] if k+1 < len(PAUSA) else 60.65)*sr)])
     o = une(o, cuarto[:int(1.55*sr)+c]); o = o[:int(FIN*sr)].copy(); f = int(.03*sr); o[:f] *= np.linspace(0,1,f); f = int(.6*sr); o[-f:] *= np.linspace(1,0,f)
-    lim = 'highpass=f=75,afftdn=nr=10:nf=-45,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140,loudnorm=I=-14:TP=-1.5:LRA=7'
+    lim = 'highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=140,loudnorm=I=-14:TP=-1.5:LRA=7'
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af',lim,'-ar',str(sr),out], input=o.astype(np.float32).tobytes(), check=True)
     print(round(len(o)/sr,2), 's')
 if __name__ == '__main__':
