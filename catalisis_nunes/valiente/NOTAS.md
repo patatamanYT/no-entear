@@ -5,5 +5,5 @@
 - Antes de publicar (6 o 7 de enero): revisar altas, bajas y si Aguirre ya está listo.
 - Se publican: 01.mp4, 02 a 08.png y 09.mp4.
 - Portada `01.mp4` y cierre `09.mp4`: `python valiente/videos.py 1|9`. Jaime pidió conservar el estilo original de catálisis (fondo crema, títulos negros, marco fino); la versión azul quedó descartada.
-- Portada: video de @eduardoalvarez127. Cierre: mosaico "Tigres nunca juega solo", autor por identificar. Falta pedir permiso a los dos.
-- Cierre (22 s): finales 2011, 2015 y 2016 del video de Navidad del club (vía @patux._), sin las escenas del niño, y luego el mosaico. El sonido es el del mosaico, no el del comercial. Jaime pidió usar ese material; son imágenes de transmisión, con riesgo de derechos.
+- Portada: video de @eduardoalvarez127. Cierre: mosaico "Tigres nunca juega solo", de TV Azteca según Jaime.
+- Cierre (30 s): finales 2011, 2015, 2016, 2017, 2019 y 2023 (del 2-0 al 3-2), de los videos de @patux._, y luego el mosaico. No salen las escenas del niño. Sonido: el del mosaico. Son imágenes de transmisión: riesgo de derechos.
