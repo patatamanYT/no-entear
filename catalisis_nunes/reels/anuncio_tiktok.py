@@ -26,13 +26,9 @@ def cuadro(t):
         u = sale((t+.25-d)/.5); h, w = m.shape; k = int(h*(1-u)); q = np.zeros_like(m); q[k:] = m[:h-k]; q = q[..., None].astype(np.float32); s = c[y-px:y-px+h, 82:82+w]; q = q[:, :s.shape[1]]; s += (col-s)*q
     a = gato(t)[..., None]; return np.clip(c+(TINTA-c)*a, 0, 255).astype(np.uint8)
 def sonido(f):
-    """Dos toques cortos, uno por cada movimiento de la oreja; el segundo, más agudo y suave."""
-    import wave
-    sr = 48000; o = np.zeros(int(FIN*sr)); rs = np.random.RandomState(4)
-    for q, f0, v in ((2.75, 760, .42), (2.98, 1010, .34)):
-        t = np.arange(int(.16*sr))/sr; fr = f0*(1+.55*np.exp(-t/.012)); x = np.sin(2*np.pi*np.cumsum(fr)/sr)*np.exp(-t/.028)+.25*np.sin(2*np.pi*np.cumsum(fr*2.76)/sr)*np.exp(-t/.010)
-        n = np.convolve(rs.randn(len(t)), np.ones(5)/5, 'same')*np.exp(-t/.006)*.35; x = (x+n)*np.minimum(1, t/.0015); i = int((q-.03)*sr); o[i:i+len(t)] += v*x/abs(x).max()
-    w = wave.open(f, 'wb'); w.setparams((1, 2, sr, 0, 'NONE', '')); w.writeframes((o*32767).astype(np.int16).tobytes()); w.close()
+    """Ronroneo real (grabación de Mysid, dominio público, Wikimedia Commons): entra con el gato y se apaga al final."""
+    fx = f"highpass=f=60,acompressor=threshold=-26dB:ratio=3.5:attack=3:release=120,loudnorm=I=-19:TP=-3:LRA=9,afade=t=in:d=0.5,afade=t=out:st={FIN-1.25}:d=0.9,adelay=300,apad"
+    subprocess.run(['ffmpeg','-v','error','-y','-ss','0.45','-i',R+'/rec/ronroneo.oga','-af',fx,'-ac','1','-ar','48000','-t',str(FIN),f], check=True)
 if __name__ == '__main__':
     cv2.setNumThreads(1)
     if sys.argv[1] == 'muestra':

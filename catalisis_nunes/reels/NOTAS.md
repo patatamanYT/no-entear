@@ -4,3 +4,4 @@
 - Van sin voz. Los tiempos están estimados. Al tener la grabación, medir cada frase y guardar `tiempos_N.json` como {clave: [inicio, fin]}: las animaciones se amarran a esas claves y se reacomodan solas. Falta mezclar la voz al generar.
 - Cifras revisadas contra los csv y las láminas publicadas. "Etapa larga" = 35 partidos o más. Los clubes de Nunes se miden con temporadas completas, con y sin él; se avisa al pie.
 - Clips de @weare.cap y @libertadoresbr sin audio: el crédito no equivale a permiso.
+- `Historia_ya_en_TikTok.mp4`: anuncio de la cuenta. Sonido: ronroneo real de Mysid, dominio público, Wikimedia Commons (File:Purring cat.oga). Nada de tonos sintéticos: a Jaime le sonaron raros.
