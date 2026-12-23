@@ -16,3 +16,12 @@ Datos: FotMob, 43 partidos de liga de LDU y 36 de U. Católica con Nunes (`salid
 - Botafogo (botafogohoje.com.br, también en resumen): dos centrales y un volante como tercero para facilitar la salida.
 - Los datos dicen quién pasa y si es largo o corto; no dicen cómo se acomodan ni el movimiento de cada saque.
 - Dibujo: 167 de 210 partidos con cuatro atrás; LDU 32 de 43 con tres o cinco. No está confirmado cuál usará en Tigres.
+
+## Versión 2, por capítulos (`pizarra2.py`, `Nunes_pizarra_v2.mp4`, 60 s, 23-dic-2026)
+1. Cómo se para: 4-2-3-1 es su dibujo más usado (67 de 210); 167 de 210 con cuatro atrás; LDU 32 de 43 con tres o cinco.
+2. Cómo sale: el 1-0 a Palmeiras visto en el resumen de CONMEBOL que mandó Jaime (min. 1:55 a 2:18): central, portero, central izquierdo, banda, pared, pase al área. Dato del portero: 383 de 1,144 pases largos, liga de Ecuador.
+3. Cómo ataca: el 1-0 y el 3-0 (resumen, 5:26 a 5:40). En el 3-0 Palmeiras aprieta y Domínguez, con el balón en los pies, la manda larga; no es saque de meta.
+4. Tigres: once del 3-2 a Juárez (amistoso, 22-dic-2026) según Milenio y Telediario; no es alineación oficial. En duda: Garza o Loroña, Araújo o Vigón. El lado de Franco y Joaquim es supuesto nuestro.
+- La pared del 1-0 se dibuja con Ramírez por su posición; el número no se lee en el video. Los tres centrales van sin nombre por la misma razón.
+- El contención que baja entre centrales es idea nuestra; en Botafogo usó un volante como tercero (botafogohoje.com.br, leído en resumen).
+- Sin capítulo de presión: el resumen no muestra cómo se acomoda LDU para presionar.
