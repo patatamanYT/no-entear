@@ -6,6 +6,7 @@ import numpy as np
 from matplotlib import font_manager as fm
 from PIL import ImageFont, ImageFilter
 SOLO = []
+import tempfile; TMP = tempfile.mkdtemp()
 W_, H_ = 1080, 1350
 
 
@@ -72,7 +73,23 @@ else:
     s.tit('Los Tigres', 'siempre volvemos', 190, 104)
     s.t(X0, 376, 'En las buenas y en las malas, ahí se está.', 34, 'bold')
     s.cierre('Después de 23 Liguillas seguidas, tocó quedarse fuera.', ['El 9 de enero se empieza de nuevo. ¿Tú ahí vas a estar?'], 'azul', 1090)
-    s.notas('Frase: video de Navidad de Tigres.', 'Racha: TUDN.')
+    s.notas('Finales y frase: video de Navidad de Tigres, vía @patux._', 'Racha: TUDN.')
     s.fin(); base = Image.open(f'{OUT}/09.png'); os.remove(f'{OUT}/09.png')
     m = Image.new('L', (W_, H_), 0); m.paste(mascara(952, 640, 22), (X0, 416))
-    armar(9, base, m, 'valiente/video/mosaico.mp4', 21.0, 7.2, '1000:672:40:440', (X0, 416, 952, 640), 'brightness=0.05:saturation=1.15:gamma=1.12')
+    # la época dorada (comercial, sin el niño) y después el mosaico: inicio, duración, rótulo
+    T = [(63.67, 1.1, 'Final 2011'), (67.4, 1.6, 'Final 2015'), (72.33, 1.3, 'Final 2015'), (79.73, 0.9, 'Final 2015'),
+         (122.43, 1.3, 'Final 2016'), (126.75, 2.4, 'Final 2016'), (162.9, 4.6, 'Final 2016'), (110.97, 1.5, 'Final 2016')]
+    V_, X_, Y_, L_ = 'valiente/video/', X0, 416, 7.2
+    sub = Image.new('RGBA', (952, 640), (0, 0, 0, 0)); fo = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', 26)
+    for t in {r for *_, r in T}:
+        q = sub.copy(); d = ImageDraw.Draw(q); an = d.textlength(t, font=fo); d.rounded_rectangle((24, 570, 24 + an + 40, 618), 24, fill=(244, 241, 236, 240)); d.text((44, 594), t, font=fo, fill=(17, 17, 22), anchor='lm'); q.save(f'{TMP}/r{t[-4:]}.png')
+    m.save(f'{TMP}/m.png'); base.save(f'{TMP}/b.png'); mascara(952, 640, 22).save(f'{TMP}/mm.png')
+    dg = sum(round(x[1] * 30) for x in T) / 30; tot = dg + L_
+    ent = ['-loop', '1', '-framerate', '30', '-i', f'{TMP}/b.png', '-loop', '1', '-framerate', '30', '-i', f'{TMP}/mm.png']; f = ''; k = 2
+    for i, (t0, du, r) in enumerate(T):
+        n = round(du * 30); ent += ['-ss', str(t0), '-t', str(du + .2), '-i', V_ + 'comercial.mov', '-i', f'{TMP}/r{r[-4:]}.png']
+        f += f"[{k}:v]fps=30,trim=end_frame={n},setpts=PTS-STARTPTS,crop=676:454:0:12,scale=952:640:flags=lanczos,eq=saturation=.88:contrast=1.04,unsharp=5:5:.5,setsar=1[a{i}];[a{i}][{k + 1}:v]overlay=0:0,format=yuv420p[v{i}];".replace('=.', '=0.').replace(':.5', ':0.5'); k += 2
+    ent += ['-ss', '21', '-t', str(L_), '-i', V_ + 'mosaico.mp4', '-ss', str(21 - dg), '-t', str(tot), '-i', V_ + 'mosaico.mp4']; N = len(T)
+    f += f'[{k}:v]crop=1000:672:40:440,scale=952:640:flags=lanczos,eq=brightness=0.05:saturation=1.15:gamma=1.12,fps=30,setsar=1,format=yuv420p[v{N}];' + ''.join(f'[v{i}]' for i in range(N + 1)) + f'concat=n={N + 1}:v=1[c];[1:v]format=gray[g];[c]format=yuva420p[cc];[cc][g]alphamerge[w];[0:v][w]overlay={X_}:{Y_}:shortest=1,format=yuv420p[o];'
+    f += f'[{k + 1}:a]loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.4,afade=t=out:st={tot - 1.2}:d=1.2[s]'; print(dg, tot)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ent, '-filter_complex', f, '-map', '[o]', '-map', '[s]', '-t', f'{tot:.3f}', '-c:v', 'libx264', '-crf', '18', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-movflags', '+faststart', f'{OUT}/09.mp4'], check=True)
