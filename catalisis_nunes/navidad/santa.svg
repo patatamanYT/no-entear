@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
 <rect width="400" height="400" fill="#12305c"/>
-<path d="M40 400 Q50 318 130 306 L270 306 Q350 318 360 400Z" fill="#f5a800"/>
-<path d="M40 400 Q46 350 78 326 L92 400Z M360 400 Q354 350 322 326 L308 400Z" fill="#1b3f8b"/>
+<path d="M40 400 Q50 318 130 306 L270 306 Q350 318 360 400Z" fill="#c8202f"/>
+<path d="M40 400 Q46 350 78 326 L92 400Z M360 400 Q354 350 322 326 L308 400Z" fill="#fbfaf6"/>
 <circle cx="104" cy="214" r="18" fill="#eeb893"/><circle cx="296" cy="214" r="18" fill="#eeb893"/>
 <ellipse cx="200" cy="204" rx="96" ry="98" fill="#f6c9a6"/>
 <path d="M102 208 Q92 300 140 342 Q200 388 260 342 Q308 300 298 208 Q288 246 254 244 Q226 226 200 240 Q174 226 146 244 Q112 246 102 208Z" fill="#fbfaf6"/>

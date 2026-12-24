@@ -5,8 +5,8 @@ exec(open('valiente/laminas.py').read().split('# 1 y 9: videos.py')[0])
 import numpy as np
 SOLO, OUT, N, ENC = [], 'navidad', 1, 'SCOUTING · EDICIÓN NAVIDAD'
 s = V(1); [t.set_text('') for t in s.fig.findobj(plt.Text) if t.get_text() == '1/1']
-s.tit('Santa Claus,', '¿refuerzo para Tigres?', 172, 80)
-s.sub('Nuestro informe de scouting más serio del año.', 'Comparado con todos los repartidores de regalos del mundo.')
+s.tit('Santa Claus,', 'el refuerzo ideal', 172, 88)
+s.sub('Le sirve a cualquier equipo de futbol.', 'Nuestro informe de scouting más serio del año.')
 s.img(Image.open('navidad/santa.png').convert('RGB'), X0, 394, 190, 190, 20)
 for i, (a, b) in enumerate((('Club', 'Polo Norte'), ('Posición', 'Llega por arriba'), ('Partidos', 'Uno al año'), ('Contrato', 'Vence hoy'))):
     x, y = 290 + (i % 2) * 250, 430 + (i // 2) * 96; s.t(x, y, a, 23, 'medium', TXT); s.t(x, y + 38, b, 30, 'heavy')
