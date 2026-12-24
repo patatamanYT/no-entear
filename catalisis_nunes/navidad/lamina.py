@@ -3,11 +3,31 @@ import sys
 sys.argv = [sys.argv[0], '0']
 exec(open('valiente/laminas.py').read().split('# 1 y 9: videos.py')[0])
 import numpy as np
-SOLO, OUT, N, ENC = [], 'navidad', 1, 'SCOUTING · EDICIÓN NAVIDAD'
-s = V(1); [t.set_text('') for t in s.fig.findobj(plt.Text) if t.get_text() == '1/1']
-s.tit('Santa Claus,', 'el refuerzo ideal', 172, 88)
-s.sub('Le sirve a cualquier equipo de futbol.', 'Nuestro informe de scouting más serio del año.')
-s.img(Image.open('navidad/santa.png').convert('RGB'), X0, 394, 190, 190, 20)
+SOLO, OUT, N, ENC = [], 'navidad', 2, 'SCOUTING · EDICIÓN NAVIDAD'
+nast = Image.open('navidad/nast.jpg').convert('RGB')
+
+# 1. Portada: la ilustración se funde con el papel crema (multiplicar), sin recorte
+s = V(1)
+s.tit('Santa Claus,', 'el refuerzo ideal', 186, 104)
+s.t(X0, 384, 'para cualquier equipo de futbol', 36, 'bold', TXT)
+s.t(X0, 552, 'Encaje', 34, 'bold'); s.t(X0 - 8, 738, '10', 190, 'heavy', AZUL)
+s.t(X0, 810, 'Llega por arriba', 29, 'bold'); s.t(X0, 848, 'y nadie lo ve', 29, 'bold'); s.t(X0, 886, 'desmarcarse.', 29, 'bold')
+s.t(X0, 976, 'Desliza →', 30, 'medium', TXT)
+s.t(X0, 1290, 'Ilustración:', 18, c='#7a756c', family=MONO); s.t(X0, 1316, 'Thomas Nast', 18, c='#7a756c', family=MONO)
+s.fin()
+b = Image.open('navidad/01.png').convert('RGB'); B = np.asarray(b, np.float32)
+w = 830; im = nast.resize((w, round(1600 * w / 1283)), Image.LANCZOS); A = np.asarray(im, np.float32)
+papel = np.array([247, 243, 232], np.float32); A = np.clip(A / papel, 0, 1); A = np.where(A.min(-1, keepdims=True) > .93, 1, A)
+x, y = 262, 352; h = min(A.shape[0], 1341 - y); w = min(w, 1072 - x); A = A[:h, :w]
+v = np.ones((h, w), np.float32); v[:, :60] *= np.linspace(0, 1, 60); v[:50] *= np.linspace(0, 1, 50)[:, None]      # orillas de la hoja
+B = B.copy(); B[y:y + h, x:x + w] *= 1 - (1 - A) * v[..., None]
+Image.fromarray(B.astype(np.uint8)).save('navidad/01.png')
+
+# 2. El informe
+s = V(2)
+s.tit('El informe', 'del Polo Norte', 172, 88)
+s.sub('Santa Claus, delantero. Le sirve a cualquier equipo.', 'Nuestro informe de scouting más serio del año.')
+s.img(nast.crop((612, 232, 1032, 652)), X0, 394, 190, 190, 20)
 for i, (a, b) in enumerate((('Club', 'Polo Norte'), ('Posición', 'Llega por arriba'), ('Partidos', 'Uno al año'), ('Contrato', 'Vence hoy'))):
     x, y = 290 + (i % 2) * 250, 430 + (i // 2) * 96; s.t(x, y, a, 23, 'medium', TXT); s.t(x, y + 38, b, 30, 'heavy')
 s.caja_px(808, 394, 208, 190, borde=AZUL, relleno='#e3ecfb', lw=2.6); s.t(912, 446, 'Encaje', 26, 'bold', ha='center'); s.t(912, 546, '10', 100, 'heavy', AZUL, 'center')
