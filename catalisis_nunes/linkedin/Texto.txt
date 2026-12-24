@@ -1,0 +1,29 @@
+"¿Y ese quién es?"
+
+Me lo preguntó mi papá cuando Tigres anunció a Tiago Nunes como nuevo técnico. Casi nadie lo conocía.
+
+En noviembre empecé catálisis para juntar dos cosas que me apasionan: los deportes y los datos. Un mes después, la pregunta de mi papá fue el pretexto perfecto.
+
+La respuesta terminó en un especial de 4 partes:
+
+1. Quién es
+2. Qué jugadores encajan con él
+3. Qué lateral debería fichar Tigres
+4. Cómo juegan sus equipos
+
+La parte 3 fue mi primer intento de scouting. Comparé a los laterales de Tigres con los de toda la liga, busqué opciones dentro y fuera de México y califiqué a cinco del 1 al 10, según lo que suele pedir Nunes.
+
+Aprendí que encontrar buenos números es lo fácil. Lo difícil es preguntarte si ese jugador de verdad podría llegar, y aceptar lo que los datos no te dicen.
+
+Detrás hay 210 partidos de liga en 8 clubes. Pero el objetivo de catálisis es otro: que cualquiera entienda los datos del futbol, sin tecnicismos.
+
+Pude escribir "0.49 pases clave por 90 minutos, último lugar entre 18 equipos".
+Preferí decir: "Los laterales de Tigres casi no generan peligro".
+
+Es el mismo dato. Solo que el segundo lo puedes platicar en la comida del domingo.
+
+Usé inteligencia artificial para procesar, diseñar y animar. Las preguntas y las decisiones fueron mías.
+
+Papá, ya te puedo contestar quién es. 🐯
+
+#AnálisisDeDatos #Scouting #SportsAnalytics #VisualizaciónDeDatos
