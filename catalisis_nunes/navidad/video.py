@@ -3,7 +3,7 @@ import sys, subprocess, math
 from functools import lru_cache
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageChops
-W, H, FPS, FIN = 1080, 1920, 30, 21.6
+W, H, FPS, FIN = 1080, 1920, 30, 34.2
 Q = 1.  # sobremuestreo del lienzo activo
 BG, INK, SUB, AZUL, NAR = (244, 241, 236), (20, 20, 26), (74, 70, 63), (46, 111, 208), (224, 96, 60)
 F = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
@@ -65,7 +65,7 @@ def cabeza(im):
 MONO = subprocess.run(['fc-match', '-f', '%{file}', 'JetBrains Mono'], capture_output=True, text=True).stdout
 
 
-POS = (.7015, 215, 650); CARD = (.5, 64 - 306, 534 - 116); VIAJE = 6.9, 1.05                 # portada, ficha, salto entre las dos
+POS = (.7015, 215, 650); CARD = (.5, 64 - 306, 534 - 116); VIAJE = 8.4, 1.05                 # portada, ficha, salto entre las dos
 
 
 def mezcla(a, b, k, fx=822, fy=442):
@@ -75,27 +75,28 @@ def mezcla(a, b, k, fx=822, fy=442):
 
 def uno(t, fondo=None):
     im = Image.new('RGB', (W, H), BG) if fondo is None else fondo; ida = io((t - VIAJE[0]) / VIAJE[1]); sal = 1 - cl((t - VIAJE[0] + .1) / .3)
-    m = 2.25 - .16 * t; macro = (m, 540 - m * 822, 1000 - m * 442); e = mezcla(macro, POS, io((t - 1.15) / 1.5)); msk = None
-    if 4.0 < t < 5.35: v = 1.31 * io((t - 4.0) / .9); msk = np.clip((RUIDO - v) / .3 + 1, 0, 1) if v < 1.309 else np.zeros((H, W), np.float32)
-    if t >= 4.75:
-        p = (t - 5.25) / .42; e = (POS[0], POS[1], POS[2] - 1750 * (1 - cl(p) ** 1.7) + (34 * math.sin((p - 1) * 3.4) * math.exp(-(p - 1) * 2.4) if p > 1 else 0)); msk = None
+    m = 2.25 - .2 * t; macro = (m, 540 - m * 822, 1000 - m * 442); e = mezcla(macro, POS, io((t - .7) / 1.5)); msk = None
+    if 5.6 < t < 7.3: v = 1.31 * io((t - 5.6) / .9); msk = np.clip((RUIDO - v) / .3 + 1, 0, 1) if v < 1.309 else np.zeros((H, W), np.float32)
+    if t >= 6.8:
+        p = (t - 7.2) / .42; e = (POS[0], POS[1], POS[2] - 1750 * (1 - cl(p) ** 1.7) + (34 * math.sin((p - 1) * 3.4) * math.exp(-(p - 1) * 2.4) if p > 1 else 0)); msk = None
     if ida > 0:
         e = mezcla(POS, CARD, ida); k = ida; R = [a * (1 - k) + b * k for a, b in ((0, 64), (0, 534), (W, 274), (H, 744))]
         c = Image.new('L', (W * 2, H * 2), 0); ImageDraw.Draw(c).rounded_rectangle([v * 2 for v in R], 44 * k, fill=255); msk = np.asarray(c.resize((W, H), Image.BILINEAR), np.float32) / 255
-    if t < 4.75 or t > 5.25: im = santa(im, *e, msk)
+    if t < 6.8 or t > 7.2: im = santa(im, *e, msk)
     if fondo is None:
-        im = nieve(im, t); h = cl((t - 1.9) / .5)
+        im = nieve(im, t); h = cl((t - 1.5) / .5)
         if h > 0: c = im.copy(); cabeza(c); im = Image.blend(im, c, h)
     if sal > 0 and fondo is None:
         up = -60 * (1 - sal) ** 2; C = lambda c: mz(BG, c, sal)
-        for y, a, px, pe, c, t0 in ((372, 'Santa Claus,', 116, 'ExtraBold', INK, 1.75), (500, 'el refuerzo ideal', 116, 'ExtraBold', INK, 1.9), (586, 'para cualquier equipo de futbol', 42, 'Bold', SUB, 2.2)): txt(im, 58 if px > 99 else 64, y + up, a, px, pe, C(c), k=(t - t0) / .9)
-        for i, (a, b, t0) in enumerate((('Llega', 'por arriba.', 2.8), ('Nadie', 'lo ve.', 3.85), ('Nunca', 'falla.', 5.45))):
+        for y, a, px, pe, c, t0 in ((372, 'Santa Claus,', 116, 'ExtraBold', INK, 1.15), (500, 'el refuerzo ideal', 116, 'ExtraBold', INK, 1.3), (586, 'para cualquier equipo de futbol', 42, 'Bold', SUB, 1.85)): txt(im, 58 if px > 99 else 64, y + up, a, px, pe, C(c), k=(t - t0) / .9)
+        for i, (a, b, t0) in enumerate((('Llega', 'por arriba.', 4.35), ('Nadie', 'lo ve.', 5.5), ('Nunca', 'falla.', 7.35))):
             y = 800 + 150 * i + up; txt(im, 64, y, a, 50, c=C(INK), k=(t - t0) / .8); txt(im, 64, y + 58, b, 50, c=C(INK), k=(t - t0 - .08) / .8)
     return im
 
 
 E = [('Entrega', 100, 'nunca falla', 90), ('Desmarque', 99, 'nadie lo ve llegar', 30), ('Dieta', 2, 'puras galletas', -30), ('Regularidad', 5, 'juega una noche', -90), ('Retorno', 60, 'por la chimenea', 210), ('Velocidad', 98, 'con nueve renos', 150)]
-ORDEN = ['Entrega', 'Desmarque', 'Velocidad', 'Retorno', 'Dieta', 'Regularidad']; T0, PASO = 1.35, .7
+ORDEN = ['Entrega', 'Desmarque', 'Velocidad', 'Retorno', 'Dieta', 'Regularidad']; C1 = 8.85  # nombre, número y nota de cada dato, amarrados a la voz
+T = {'Entrega': (11.0, 11.8, 12.1), 'Desmarque': (12.7, 13.25, 13.6), 'Velocidad': (14.5, 15.4, 16.45), 'Retorno': (17.2, 17.3, 17.45), 'Dieta': (17.95, 18.95, 19.85), 'Regularidad': (21.25, 22.4, 23.3)}; DIEZ, MALO = 25.75, 27.1
 
 
 def dos(t, q_=1.):
@@ -104,7 +105,7 @@ def dos(t, q_=1.):
     txt(im, 58, 362, 'El informe', 104, k=t / .8); txt(im, 58, 478, 'del Polo Norte', 104, k=(t - .12) / .8)
     for i, (a, b) in enumerate((('Club', 'Polo Norte'), ('Posición', 'Llega por arriba'), ('Partidos', 'Uno al año'), ('Contrato', 'Vence hoy'))):
         x, y, k = 304 + (i % 2) * 238, 578 + (i // 2) * 104, (t - .3 - .1 * i) / .7; txt(im, x, y, a, 25, 'Medium', SUB, k=k); txt(im, x, y + 40, b, 31, k=k)
-    fin = T0 + 6 * PASO + .3; caja(im, 812, 534, 204, 210, AZUL, (227, 236, 251), 4, k=(t - .6) / .6); txt(im, 914, 588, 'Encaje', 28, 'Bold', a='ms', k=(t - .7) / .6)
+    fin = DIEZ - C1; caja(im, 812, 534, 204, 210, AZUL, (227, 236, 251), 4, k=(t - .6) / .6); txt(im, 914, 588, 'Encaje', 28, 'Bold', a='ms', k=(t - .7) / .6)
     if t > fin: txt(im, 914, 698, str(round(10 * sale((t - fin) / .8))), 110, c=AZUL, a='ms')
     elif t > .8: txt(im, 914, 698, '?', 110, c=(170, 188, 220), a='ms', k=(t - .8) / .6)
     caja(im, 64, 776, 952, 594, (226, 221, 211), (253, 252, 248), 2, k=(t - .7) / .6)
@@ -113,32 +114,32 @@ def dos(t, q_=1.):
         P = lambda v, a: ((cx + R * v / 100 * math.cos(math.radians(a))) * n, (cy - R * v / 100 * math.sin(math.radians(a))) * n); d = ImageDraw.Draw(q)
         for r, c in ((100, (207, 200, 187)), (50, (214, 208, 197))): h = [P(r, a) for *_, a in E]; d.line(h + h[:2], fill=c, width=2 * n, joint='curve')
         for *_, a in E: d.line([P(0, 0), P(100, a)], fill=(227, 221, 209), width=round(1.5 * n))
-        pts = [P(v * sale((t - T0 - PASO * ORDEN.index(nm)) / .9), a) for nm, v, _, a in E]
-        if t > T0:
+        pts = [P(v * sale((t + C1 - T[nm][1]) / .9), a) for nm, v, _, a in E]
+        if t + C1 > T['Entrega'][1]:
             o = Image.new('L', q.size, 0); ImageDraw.Draw(o).polygon(pts, fill=52); q.paste(AZUL, (0, 0), o); d.line(pts + pts[:2], fill=AZUL, width=4 * n, joint='curve')
             for a, b in pts: d.ellipse((a - 7 * n, b - 7 * n, a + 7 * n, b + 7 * n), fill=(255, 255, 255)); d.ellipse((a - 5.5 * n, b - 5.5 * n, a + 5.5 * n, b + 5.5 * n), fill=AZUL)
         q = q.resize((round(560 * Q), round(480 * Q)), Image.LANCZOS); k = sale((t - 1) / .6); im.paste(Image.blend(Image.new('RGB', q.size, (253, 252, 248)), q, k), (round(260 * Q), round(832 * Q)))
         for nm, v, no, a in E:
-            t1 = T0 + PASO * ORDEN.index(nm); k = (t - t1) / .7; c = AZUL if v > 50 else NAR; n_ = str(round(v * sale((t - t1) / .9)))
+            t1, kn = T[nm][1] - C1, (t + C1 - T[nm][2]) / .7; k = (t + C1 - T[nm][0]) / .7; kv = (t - t1) / .5; c = AZUL if v > 50 else NAR; n_ = str(round(v * sale((t - t1) / .9)))
             x, y = 540 + R * math.cos(math.radians(a)), 1072 - R * math.sin(math.radians(a))
             if abs(a) == 90:
-                y = y - 26 if a > 0 else y + 58; txt(im, 532, y, n_, 46, c=c, a='rs', k=k); txt(im, 548, y - 2, nm, 30, 'Bold', k=k); txt(im, 548 + fu('Bold', 30).getlength(nm) + 14, y - 2, no, 25, 'Regular', SUB, k=k - .22)
+                y = y - 26 if a > 0 else y + 58; txt(im, 532, y, n_, 46, c=c, a='rs', k=kv); txt(im, 548, y - 2, nm, 30, 'Bold', k=k); txt(im, 548 + fu('Bold', 30).getlength(nm) + 14, y - 2, no, 25, 'Regular', SUB, k=kn)
             else:
                 g = 1 if x > 540 else -1; h = 'ls' if g > 0 else 'rs'; x += 24 * g
-                txt(im, x, y - 14, nm, 30, 'Bold', a=h, k=k); txt(im, x, y + 34, n_, 48, c=c, a=h, k=k); txt(im, x, y + 68, no, 25, 'Regular', SUB, a=h, k=k - .22)
-    t2 = fin + 1.1; caja(im, 64, 1398, 952, 142, AZUL, (227, 236, 251), 4, k=(t - t2) / .6)
-    txt(im, 94, 1456, 'Lo único malo:', 38, k=(t - t2 - .1) / .7); txt(im, 94 + fu('ExtraBold', 38).getlength('Lo único malo: '), 1456, 'ocupa plaza de extranjero.', 38, k=(t - t2 - .9) / .7)
-    txt(im, 94, 1508, 'Pero esta noche no falla.', 34, 'Medium', SUB, k=(t - t2 - 1.9) / .7)
+                txt(im, x, y - 14, nm, 30, 'Bold', a=h, k=k); txt(im, x, y + 34, n_, 48, c=c, a=h, k=kv); txt(im, x, y + 68, no, 25, 'Regular', SUB, a=h, k=kn)
+    t2 = MALO - C1; caja(im, 64, 1398, 952, 142, AZUL, (227, 236, 251), 4, k=(t - t2) / .6)
+    txt(im, 94, 1456, 'Lo único malo:', 38, k=(t - t2 - .1) / .7); txt(im, 94 + fu('ExtraBold', 38).getlength('Lo único malo: '), 1456, 'ocupa plaza de extranjero.', 38, k=(t - t2 - 1.25) / .7)
+    txt(im, 94, 1508, 'Pero esta noche no falla.', 34, 'Medium', SUB, k=(t - t2 - 1.7) / .6)
     Q = 1.
     return im
 
 
-C1, C2 = 7.35, 18.0; VERDE = logo.getpixel((260, 24))[:3]
+C2 = 30.1; VERDE = logo.getpixel((260, 24))[:3]
 
 
 def informe(t):
     """El informe con cámara: se acerca al radar mientras se arma y se aleja para el 10."""
-    u = t - C1; z = 1 + .06 * (io((u - .9) / 1.1) - io((u - T0 - 6 * PASO + .25) / 1.0)); z += .012 * cl(u / 10); im = dos(u, 1.25)
+    u = t - C1; z = 1 + .06 * (io((u - .9) / 1.1) - io((t - 24.9) / 1.1)); z += .012 * cl(u / 21); im = dos(u, 1.25)
     cy = 960 + 125 * min(1, (z - 1) / .06); w, h = W * 1.25 / z, H * 1.25 / z; x0, y0 = 540 * 1.25 - w / 2, min(max(0, cy * 1.25 - h / 2), H * 1.25 - h)
     return im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h)), (z / 1, x0 / 1.25, y0 / 1.25)
 
@@ -163,7 +164,7 @@ def cuadro(t):
     return im
 
 
-MOV = [(1.2, 2.6, 6), (5.2, 5.75, 14), (6.9, 7.95, 6), (8.3, 9.4, 4), (12.5, 13.8, 4)]      # tramos con desenfoque de movimiento
+MOV = [(.7, 2.2, 6), (7.15, 7.7, 14), (8.4, 9.45, 6), (9.75, 10.85, 3), (24.9, 26, 3)]      # tramos con desenfoque de movimiento
 
 
 def cuadro_b(t):
@@ -179,7 +180,7 @@ if __name__ == '__main__':
         for i, t in enumerate(ts): g.paste(Image.frombytes('RGB', (W, H), cuadro_b(t)).resize((400, 711), Image.LANCZOS), (i % n * 405, i // n * 720))
         g.save(A[0]); sys.exit()
     from multiprocessing import Pool
-    o = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-movflags', '+faststart', A[0]], stdin=subprocess.PIPE)
+    o = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', 'navidad/voz/mezcla.wav', '-af', 'apad', '-t', str(FIN), '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', A[0]], stdin=subprocess.PIPE)
     with Pool(4) as p:
         for f in p.imap(cuadro_b, [i / FPS for i in range(round(FIN * FPS))], 8): o.stdin.write(f)
     o.stdin.close(); o.wait()
